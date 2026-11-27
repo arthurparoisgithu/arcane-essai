@@ -1,0 +1,25 @@
+/* Arcanes · Magie : la liste des gravures (Wellcome Collection, Public Domain Mark). Chaque image est un fichier de magie/img, chargé à l’affichage. */
+window.MAGIE_IMG = {
+"ecr": "magie/img/ecritures.webp", "herbier": "magie/img/herbier.webp", "songes": "magie/img/songes.webp",
+"pt_soleil": "magie/img/pt_soleil.webp", "pt_saturne5": "magie/img/pt_saturne5.webp", "pt_mars6": "magie/img/pt_mars6.webp", "pt_carre": "magie/img/pt_carre.webp",
+"pt_jeudi": "magie/img/pt_jeudi.webp", "pt_dimanche": "magie/img/pt_dimanche.webp", "pt_jupiter": "magie/img/pt_jupiter.webp", "pt_amulette": "magie/img/pt_amulette.webp",
+"homme": "magie/img/homme.webp",
+"influences": "magie/img/influences.webp",
+"necessite": "magie/img/necessite.webp",
+"tmercure": "magie/img/tmercure.webp",
+"ktitre": "magie/img/ktitre.webp",
+"pentacles": "magie/img/pentacles.webp",
+"hibou": "magie/img/hibou.webp",
+"lab": "magie/img/lab.webp",
+"p_agrippa": "magie/img/p_agrippa.webp",
+"p_dee": "magie/img/p_dee.webp",
+"grimoire": "magie/img/grimoire.webp",
+"monocorde": "magie/img/monocorde.webp",
+"geomancie": "magie/img/geomancie.webp",
+"alchimie": "magie/img/alchimie.webp",
+"chateau": "magie/img/chateau.webp",
+"hermes": "magie/img/hermes.webp",
+"singe": "magie/img/singe.webp",
+"monas": "magie/img/monas.webp",
+"kircher": "magie/img/kircher.webp"
+};

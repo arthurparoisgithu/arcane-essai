@@ -1,0 +1,84 @@
+/* ===== Arcanes · Le chemin ===== */
+.chm-chip{display:inline-flex;align-items:center;gap:9px;margin:18px 0 4px 8px;padding:4px 14px 4px 5px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel-solid) 60%,transparent);color:inherit;cursor:pointer;vertical-align:top;transition:border-color .2s}
+.chm-chip:hover{border-color:var(--or)}
+.chm-chip span:last-child{display:grid;text-align:left;line-height:1.1}
+.chm-chip small{font:700 9.5px var(--f-ui);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
+.chm-chip b{font:400 15.5px var(--f-display)}
+.chm-seal{position:relative;display:grid;place-items:center;width:86px;height:86px;flex:none;color:var(--or)}
+.chm-seal svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4}
+.chm-seal svg path{stroke-width:1;opacity:.6}
+.chm-seal b{position:relative;font:400 17px var(--f-display);color:var(--ink);background:var(--panel-solid);padding:1px 5px;border-radius:4px}
+.chm-seal.xs{width:28px;height:28px}
+.chm-seal.xs svg{stroke-width:4} .chm-seal.xs svg path{display:none}
+.chm-seal.xs b{font-size:8.5px;padding:0;background:none}
+.chm-head{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:4px 0 18px}
+.chm-head h2{font-family:var(--f-display);font-weight:400;font-size:36px;margin:2px 0 4px;line-height:1}
+.chm-head p:last-child{margin:0;color:var(--ink-soft);line-height:1.45}
+.chm-steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 0 20px;padding:0}
+.chm-steps li{display:grid;gap:6px;font:700 9px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);opacity:.5;min-width:0}
+.chm-steps li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chm-steps li i{display:block;height:5px;border-radius:3px;background:var(--line)}
+.chm-steps li.done{opacity:1} .chm-steps li.done i{background:var(--or)}
+.chm-steps li.cur{opacity:1;color:var(--ink)} .chm-steps li.cur i{background:linear-gradient(90deg,var(--or),var(--line))}
+.chm-arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chm-art{display:grid;gap:9px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .15s}
+.chm-art:hover{border-color:var(--or)} .chm-art:active{transform:scale(.985)}
+.chm-art.ok{border-color:color-mix(in srgb,var(--or) 60%,var(--line));background:color-mix(in srgb,var(--or) 8%,var(--panel-solid))}
+.chm-art-h{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline}
+.chm-art-h b{font:400 22px/1.1 var(--f-display)}
+.chm-art-h small{grid-column:1;font:italic 400 14px var(--f-text);color:var(--ink-soft)}
+.chm-art-h em{grid-column:2;grid-row:1/3;align-self:center;font:700 10px var(--f-ui);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+.chm-bar{position:relative;display:block;height:7px;border-radius:4px;background:var(--line)}
+.chm-bar i{display:block;height:100%;border-radius:4px;background:var(--or)}
+.chm-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);opacity:.45;border-radius:1px}
+.chm-art-f{font:500 12.5px var(--f-ui);color:var(--ink-soft)}
+.chm-next{margin:18px 0;padding:14px 16px;border-left:3px solid var(--or);background:color-mix(in srgb,var(--or) 7%,transparent);line-height:1.5;border-radius:0 8px 8px 0}
+.chm-next .btn{margin-left:6px;vertical-align:baseline}
+.chm-note{font-size:15.5px;line-height:1.55;color:var(--ink-soft);display:grid;gap:8px}
+.chm-note p{margin:0} .chm-note b{color:var(--ink)}
+.chm-tag{display:inline-block;font:700 10px var(--f-ui);letter-spacing:.11em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:999px;color:var(--or);margin-right:4px;vertical-align:.1em}
+@media (max-width:560px){ .chm-arts{grid-template-columns:minmax(0,1fr)} .chm-head h2{font-size:30px} .chm-seal{width:70px;height:70px} .chm-chip{margin-left:0} .chm-steps li span{font-size:8px;letter-spacing:0} }
+
+/* ===== Le grand chelem ===== */
+.chm-chelem{margin:0 0 20px;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--or) 5%,var(--panel-solid))}
+.chm-chelem.tout{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 18%,transparent)}
+.chm-chelem h3{font:400 24px var(--f-display);margin:0}.chm-chelem h3 small{font:600 12px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-left:6px}
+.chm-chelem .help{margin:4px 0 12px}
+.chm-jeux{display:grid;gap:6px}
+.chm-jeu{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel-solid);color:var(--ink);cursor:pointer;font:13.5px var(--f-ui)}
+.chm-jeu i{font-style:normal;font-size:18px;color:var(--ink-soft);text-align:center}
+.chm-jeu.ok i{color:var(--or)}
+.chm-jeu small{display:block;font:700 9.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.chm-jeu b{display:block;font:400 18px/1.2 var(--f-display)}.chm-jeu em{font-style:normal;color:var(--ink-soft)}
+.chm-jeu:hover{border-color:var(--or)}
+.chg h2{font:400 32px/1.05 var(--f-display);margin:4px 0 12px}
+.chg-back{border:0;background:none;padding:6px 0;margin-bottom:6px;font:600 14px var(--f-ui);color:var(--or);cursor:pointer}
+.chg-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.chg-top p{margin:0;line-height:1.5}
+.chg-t{font:600 20px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--cloth-2);padding:4px 10px;border-radius:8px}
+.chg-next{min-height:1.4em;margin:10px 0}
+.chg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.chg-card{position:relative;padding:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel-solid);cursor:pointer;aspect-ratio:480/945}
+.chg-card img{width:100%;height:100%;object-fit:cover;display:block}
+.chg-card.ok{opacity:.32;cursor:default}.chg-card.ok span{position:absolute;inset:auto 0 0;background:var(--ink);color:var(--panel-solid);font:600 11px var(--f-ui);text-align:center;padding:2px 0}
+.chg-card.ko,.chg-sign.ko{animation:chg-ko .35s}
+@keyframes chg-ko{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.chg-wheel svg{display:block;width:100%;max-width:280px;margin:6px auto 12px}
+.chg-wheel svg circle,.chg-wheel svg path{fill:none;stroke:var(--ink-soft);stroke-width:.8}
+.chg-wheel text{font-size:17px;text-anchor:middle;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif}
+.el-feu{--e:#b3401f}.el-terre{--e:#3f6b3a}.el-air{--e:#b08a1a}.el-eau{--e:#2a5a8f}
+.chg-wheel text{fill:var(--e)}
+.chg-signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.chg-sign{display:grid;gap:1px;justify-items:center;padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:var(--panel-solid);cursor:pointer;color:var(--e)}
+.chg-sign b{font:400 22px "Segoe UI Symbol","Noto Sans Symbols 2",serif}.chg-sign small{font:12px var(--f-ui);color:var(--ink)}
+.chg-sign.ok{opacity:.3;cursor:default}
+.chg-sq{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:250px;margin:14px auto}
+.chg-cell{aspect-ratio:1;border-radius:8px;border:1.5px solid var(--line);background:var(--panel-solid);font:400 34px var(--f-display);color:var(--ink);cursor:pointer}
+.chg-cell.sel{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 22%,transparent)}
+.chg-cell.bad{color:var(--vermillon)}
+.chg-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:300px;margin:0 auto}
+.chg-pad button{padding:10px 0;border-radius:8px;border:1px solid var(--line);background:var(--cloth);font:600 17px var(--f-ui);color:var(--ink);cursor:pointer}
+.chg-pad button.used{opacity:.4}
+.chg-msg{text-align:center}
+.chg-win{text-align:center;padding:10px 0}.chg-win h3{font:400 28px var(--f-display);margin:4px 0 8px}.chg-win p{line-height:1.5}
+.chg-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
