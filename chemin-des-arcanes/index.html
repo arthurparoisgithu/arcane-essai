@@ -346,7 +346,7 @@ function flame(parent,y,s=1){const f=new THREE.Group();f.position.y=y;parent.add
  const h=new THREE.Sprite(new THREE.SpriteMaterial({map:haloT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.38}));h.scale.set(.42*s,.5*s,1);h.position.y=.08*s;f.add(h);f.userData.sp=sp;FL.push(f);return f}
 const FL=[];
 // ---------- layout of the tronçon ----------
-const A1={x:-291.06,z:396.36},B1={x:-227.7,z:294.48},V={x:-188.1,z:230.8},ENDP={x:-167,z:197},PDIR={x:.528,z:-.849},PN={x:.849,z:.528};const SORCFX=[];const SROADA=[[-305, 471], [-306.5, 463], [-311.5, 451.5], [-314.06, 440.92], [-316.01, 423.23], [-297.58, 418.21], [-297.51, 402.95], [-291.06, 396.36], [-288.86, 387.14], [-292.27, 375.59], [-282.95, 371.97], [-274.69, 370.04]];
+const A1={x:-291.06,z:396.36},B1={x:-227.7,z:294.48},V={x:-188.1,z:230.8},ENDP={x:-167,z:197},PDIR={x:.528,z:-.849},PN={x:.849,z:.528};const SORCFX=[],FORCH=[];const SROADA=[[-305, 471], [-306.5, 463], [-311.5, 451.5], [-314.06, 440.92], [-316.01, 423.23], [-297.58, 418.21], [-297.51, 402.95], [-291.06, 396.36], [-288.86, 387.14], [-292.27, 375.59], [-282.95, 371.97], [-274.69, 370.04]];
 const aIn=Math.atan2(B1.x-V.x,B1.z-V.z);
 MR.side=THREE.DoubleSide;
 const LAMPS=[];
@@ -367,23 +367,23 @@ const FOLIAGE={};
  const MF=lamUV(needles,{alphaTest:.5,side:THREE.DoubleSide}),MB=lamUV(barkT),MDead=lamUV(barkT,{color:0x8a7a70});FOLIAGE.t=needles;FOLIAGE.b=barkT;
  function merge(list){const pos=[],nor=[],uv=[];for(const g0 of list){const g=g0.index?g0.toNonIndexed():g0;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);uv.push(...g.attributes.uv.array)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g}
- function pine(n,R,step,base,droop){const tiers=[];for(let i=0;i<n;i++){const r=R*(1-i/(n+.7)),h=step*(1.55-i*.05);const c=new THREE.ConeGeometry(r,h,8,1,true);c.rotateY(i*.7);c.translate(0,base+i*step+h/2-droop,0);tiers.push(c)}
+ function pine(n,R,step,base,droop,sd=8){const tiers=[];for(let i=0;i<n;i++){const r=R*(1-i/(n+.7)),h=step*(1.55-i*.05);const c=new THREE.ConeGeometry(r,h,sd,1,true);c.rotateY(i*.7);c.translate(0,base+i*step+h/2-droop,0);tiers.push(c)}
   const top=new THREE.ConeGeometry(R*.18,step*1.3,6,1,true);top.translate(0,base+n*step+step*.4,0);tiers.push(top);return merge(tiers)}
  function cyl(r0,r1,a,b,sides=5){const d=new THREE.Vector3().subVectors(b,a),L=d.length();const c=new THREE.CylinderGeometry(r1,r0,L,sides,1,true);c.translate(0,L/2,0);c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()));c.translate(a.x,a.y,a.z);return c}
- function gnarl(seed,H,spread){let s0=seed;const r=()=>(s0=s0*16807%2147483647)/2147483647;const parts=[];
-  function grow(p,dir,len,rad,depth){const segs=depth===0?5:3;let cur=p.clone(),d=dir.clone();for(let i=0;i<segs;i++){d.x+=(r()-.5)*.55;d.z+=(r()-.5)*.55;d.y+=depth?-.05:.1;d.normalize();const nx=cur.clone().addScaledVector(d,len/segs);const r1=rad*(1-(i+1)/(segs*1.6));parts.push(cyl(rad*(1-i/(segs*1.6)),r1,cur,nx,depth?4:6));cur=nx}
+ function gnarl(seed,H,spread,low){let s0=seed;const r=()=>(s0=s0*16807%2147483647)/2147483647;const parts=[];
+  function grow(p,dir,len,rad,depth){const segs=depth===0?5:3;let cur=p.clone(),d=dir.clone();for(let i=0;i<segs;i++){d.x+=(r()-.5)*.55;d.z+=(r()-.5)*.55;d.y+=depth?-.05:.1;d.normalize();const nx=cur.clone().addScaledVector(d,len/segs);const r1=rad*(1-(i+1)/(segs*1.6));if(!(low&&depth===3))parts.push(cyl(rad*(1-i/(segs*1.6)),r1,cur,nx,low?3:depth?4:6));cur=nx}
    if(depth<3){const n=depth===0?3+(r()*2|0):2;for(let k=0;k<n;k++){const a=r()*6.28;const nd=new THREE.Vector3(Math.cos(a)*spread,.55+r()*.5,Math.sin(a)*spread).normalize();grow(cur,nd,len*(.5+r()*.25),rad*.45,depth+1)}}}
   grow(new THREE.Vector3(0,-.5,0),new THREE.Vector3(0,1,0),H,.42,0);return merge(parts)}
- function pine2(n,R,step,base,seed,gaps){let s0=seed;const r=()=>(s0=s0*16807%2147483647)/2147483647;const tiers=[];
-  for(let i=0;i<n;i++){if(gaps&&r()<.22)continue;const rr=R*(1-i/(n+.7))*(.75+r()*.45),h=step*(1.4+r()*.4);const c=new THREE.ConeGeometry(rr,h,7,1,true);c.rotateY(r()*6);c.rotateZ((r()-.5)*.18);c.translate((r()-.5)*rr*.25,base+i*step+h/2,(r()-.5)*rr*.25);tiers.push(c)}
+ function pine2(n,R,step,base,seed,gaps,sd=7){let s0=seed;const r=()=>(s0=s0*16807%2147483647)/2147483647;const tiers=[];
+  for(let i=0;i<n;i++){if(gaps&&r()<.22)continue;const rr=R*(1-i/(n+.7))*(.75+r()*.45),h=step*(1.4+r()*.4);const c=new THREE.ConeGeometry(rr,h,sd,1,true);c.rotateY(r()*6);c.rotateZ((r()-.5)*.18);c.translate((r()-.5)*rr*.25,base+i*step+h/2,(r()-.5)*rr*.25);tiers.push(c)}
   if(!gaps){const top=new THREE.ConeGeometry(R*.16,step*1.4,5,1,true);top.translate(0,base+n*step+step*.4,0);tiers.push(top)}return merge(tiers)}
- const TYPES=[{fol:pine(6,3.1,2.3,3,0),trunk:new THREE.CylinderGeometry(.22,.38,4.2,6).translate(0,2.1,0),fw:.26,mw:.12},
-  {fol:pine(8,2.4,1.9,2.2,.2),trunk:new THREE.CylinderGeometry(.18,.3,3.4,6).translate(0,1.7,0),fw:.18,mw:.1},
+ const TYPES=[{fol:pine(6,3.1,2.3,3,0),lo:pine(6,3.1,2.3,3,0,4),trunk:new THREE.CylinderGeometry(.22,.38,4.2,6).translate(0,2.1,0),fw:.26,mw:.12},
+  {fol:pine(8,2.4,1.9,2.2,.2),lo:pine(8,2.4,1.9,2.2,.2,4),trunk:new THREE.CylinderGeometry(.18,.3,3.4,6).translate(0,1.7,0),fw:.18,mw:.1},
   {fol:null,trunk:(()=>{const parts=[new THREE.CylinderGeometry(.12,.34,13,6).translate(0,6.5,0)];for(let i=0;i<7;i++){const b=new THREE.CylinderGeometry(.04,.1,2.6-i*.18,4);b.translate(0,1.3-i*.09,0);b.rotateZ(.9+rn()*.4);b.rotateY(i*2.1);b.translate(0,4.5+i*1.2,0);parts.push(b)}return merge(parts)})(),fw:.06,mw:.18},
-  {fol:pine2(10,2.0,1.75,2.6,11,false),trunk:new THREE.CylinderGeometry(.16,.3,3.6,6).translate(0,1.8,0),fw:.24,mw:.08},
-  {fol:pine2(7,3.4,2.5,4.2,23,true),trunk:(()=>{const a=new THREE.Vector3(0,-.4,0),b=new THREE.Vector3(.5,6,.2),c=new THREE.Vector3(.2,13,-.3);return merge([cyl(.45,.3,a,b,6),cyl(.3,.12,b,c,6)])})(),fw:.16,mw:.06},
-  {fol:null,trunk:gnarl(41,5.5,1.1),fw:.04,mw:.2},
-  {fol:null,trunk:gnarl(97,7,.8),fw:.03,mw:.16},
+  {fol:pine2(10,2.0,1.75,2.6,11,false),lo:pine2(10,2.0,1.75,2.6,11,false,4),trunk:new THREE.CylinderGeometry(.16,.3,3.6,6).translate(0,1.8,0),fw:.24,mw:.08},
+  {fol:pine2(7,3.4,2.5,4.2,23,true),lo:pine2(7,3.4,2.5,4.2,23,true,4),trunk:(()=>{const a=new THREE.Vector3(0,-.4,0),b=new THREE.Vector3(.5,6,.2),c=new THREE.Vector3(.2,13,-.3);return merge([cyl(.45,.3,a,b,6),cyl(.3,.12,b,c,6)])})(),fw:.16,mw:.06},
+  {fol:null,trunk:gnarl(41,5.5,1.1),tlo:gnarl(41,5.5,1.1,1),fw:.04,mw:.2},
+  {fol:null,trunk:gnarl(97,7,.8),tlo:gnarl(97,7,.8,1),fw:.03,mw:.16},
   {fol:null,trunk:merge([new THREE.CylinderGeometry(.5,.62,1.1,7).translate(0,.3,0)]),fw:.03,mw:.1}];
  const pick=(w)=>{const tot=TYPES.reduce((s,T)=>s+T[w],0);let x=rn()*tot;for(let i=0;i<TYPES.length;i++){x-=TYPES[i][w];if(x<=0)return i}return 0};
  const N=2300,cnt=TYPES.map(()=>0),ims=TYPES.map(T=>({f:T.fol?new THREE.InstancedMesh(T.fol,MF,N):null,t:new THREE.InstancedMesh(T.trunk,T.fol?MB:MDead,N)}));
@@ -392,7 +392,9 @@ const FOLIAGE={};
   if(forest){if(rn()>(d<12?.85:.42))continue}else{const fade=sa<128?(128-sa)/16:0;if(rn()>Math.max(fade*.6,d>40?.05:(d>6?.018:0)))continue}
   const ty=forest?pick('fw'):pick('mw');if(cnt[ty]>=N)continue;const h=ground(x,z);const big=d<14?1.25:1;const sz=(.75+rn()*.7)*big;
   ps.set(x,h-.4,z);eu.set((rn()-.5)*.12,rn()*6.28,(rn()-.5)*.12);q.setFromEuler(eu);sc.set(sz*(.85+rn()*.3),sz*(.8+rn()*.5),sz*(.85+rn()*.3));m4.compose(ps,q,sc);{const dx=x+250.93,dz=z-331.84,lx=.8492*dx+.5281*dz,lz=-.5281*dx+.8492*dz;if(Math.hypot(dx,dz)<17||(lz>10&&lz<37&&Math.abs(lx)<10.5))continue}const I=ims[ty];if(I.f)I.f.setMatrixAt(cnt[ty],m4);I.t.setMatrixAt(cnt[ty],m4);cnt[ty]++}
- ims.forEach((I,i)=>{if(I.f){I.f.count=cnt[i];scene.add(I.f)}I.t.count=cnt[i];scene.add(I.t)})}
+ {const m=new THREE.Matrix4(),v=new THREE.Vector3(),CS=36,split=(im,n,trunk,lo)=>{const cells=new Map();for(let k=0;k<n;k++){im.getMatrixAt(k,m);v.setFromMatrixPosition(m);const key=Math.floor(v.x/CS)+','+Math.floor(v.z/CS);let a=cells.get(key);if(!a)cells.set(key,a=[]);a.push(m.clone())}
+   for(const a of cells.values()){const c=new THREE.InstancedMesh(im.geometry,im.material,a.length);a.forEach((q,k)=>c.setMatrixAt(k,q));c.instanceMatrix.needsUpdate=true;c.computeBoundingSphere();c.computeBoundingBox();scene.add(c);let c2=null;if(lo){c2=new THREE.InstancedMesh(lo,im.material,a.length);a.forEach((q,k)=>c2.setMatrixAt(k,q));c2.instanceMatrix.needsUpdate=true;c2.boundingSphere=c.boundingSphere.clone();c2.boundingBox=c.boundingBox.clone();c2.userData.noSh=1;c2.receiveShadow=true;c2.layers.mask=0;scene.add(c2)}FORCH.push([c,c.boundingSphere.center.x,c.boundingSphere.center.z,c.boundingSphere.radius,trunk?(COARSE?110:150):(COARSE?230:300),c2])}};
+  ims.forEach((I,i)=>{if(I.f)split(I.f,cnt[i],0,TYPES[i].lo);split(I.t,cnt[i],I.f?1:0,TYPES[i].tlo)})}}
 // ---------- the fields between the forest and the village ----------
 {let sd=77;const rn=()=>(sd=sd*16807%2147483647)/2147483647;const at=(s,o)=>[B1.x+PDIR.x*s+PN.x*o,B1.z+PDIR.z*s+PN.z*o];const ang=Math.atan2(PDIR.x,PDIR.z);
  for(const side of[-1,1]){let s=4;while(s<70){const len=4+rn()*7;const [x,z]=at(s+len/2,side*24.5);const y=ground(x,z);const w=mesh(new THREE.BoxGeometry(.7,.8+rn()*.4,len),MC,G,x,y+.4,z);w.rotation.y=ang+(rn()-.5)*.08;s+=len+(rn()<.25?3:0)}
@@ -1161,7 +1163,7 @@ const SORC=(()=>{const CX=-250.93,CZ=331.84,RY=Math.atan2(-PDIR.x,-PDIR.z),cR=Ma
  I(0,-.3,3.3,0,"S'asseoir à la table",ritual);
  I(0,-7.2,2.6,0,'Sortir par la porte du fond',async()=>{if(ST.birth){const A=DREAMS.astral,B=ST.birth,k=[B.d,B.m,B.y,B.h,B.mi,B.city].join('/');if(A.scene&&A.key!==k)A.scene=null;A.intro=ST.astral===k?null:["La porte du fond ne donne pas sur la forêt.","Du sable à perte de vue, et un soleil qui n'en finit pas de se coucher.","Regarde-le."];
   busy=true;fadeEl.style.opacity=1;await wait(900);[P.x,P.z]=toW(0,-16);P.yaw=RY;P.pitch=.04;S.in=false;await enterDream('astral',{up:0});return}
-  busy=true;fadeEl.style.opacity=1;await wait(950);[P.x,P.z]=toW(0,-16);P.yaw=RY;P.pitch=.04;S.in=false;fadeEl.style.opacity=0;await wait(700);busy=false});
+  toast("La porte du fond reste close. La Papesse t'attend à la table.",4200)});
  {const [x,z]=toW(0,-13.6);INT.push({x,z,r:3,label:()=>S.in?null:"Entrer dans l'arbre",act:async()=>{busy=true;fadeEl.style.opacity=1;await wait(950);[P.x,P.z]=toW(0,-6.4);P.yaw=RY+Math.PI;S.in=true;S.lvl=0;fadeEl.style.opacity=0;await wait(700);busy=false}})}
  const _v=new THREE.Vector3();
  const COLD={h:new THREE.Color('#56708e'),f:new THREE.Color('#1a232e'),fd:new THREE.Color('#222e3a')},_c=new THREE.Color();let warm=-1,arch=0;
@@ -1455,11 +1457,11 @@ loadArt().then(applyArt).catch(e=>console.warn(e)).then(lookApply);
 // ---------- look : shadows, cool/warm light, pixel post-process ----------
 const PX=!/[?&]px=0/.test(location.search);
 const SUND=(()=>{const a=Math.atan2(.397,.918)+1.93;return new THREE.Vector3(Math.sin(a)*500,170,Math.cos(a)*500).normalize()})();
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;
 sun.castShadow=true;{const s=sun.shadow,c=s.camera,E=COARSE?55:80;s.mapSize.set(COARSE?1024:2048,COARSE?1024:2048);c.left=-E;c.right=E;c.top=E;c.bottom=-E;c.near=1;c.far=520;s.bias=-.0006;s.normalBias=.06}
 scene.add(sun.target);
 function shadowSetup(){scene.traverse(o=>{if(!o.isMesh)return;if(o===sky||o===roadMesh||o.userData.noSh)return;let p=o,inHand=false;while(p){if(p===cam){inHand=true;break}p=p.parent}if(inHand)return;
- o.receiveShadow=true;if(o!==terrainMesh)o.castShadow=true})}
+ o.receiveShadow=true;if(o!==terrainMesh){if(!o.isInstancedMesh&&!o.isSkinnedMesh){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.updateWorldMatrix(true,false);if(o.geometry.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()<.3)return}o.castShadow=true}})}
 // embers: glowing sparks rising from the torch and lamps
 const EMB=90,embG=new THREE.BufferGeometry(),embP=new Float32Array(EMB*3),embV=[];for(let i=0;i<EMB;i++){embV.push([Math.random()*6.28,Math.random(),.4+Math.random()*.8,0,-99,0]);embP[i*3+1]=-99}
 embG.setAttribute('position',new THREE.BufferAttribute(embP,3));const emb=new THREE.Points(embG,new THREE.PointsMaterial({color:0xffb060,size:2,sizeAttenuation:false,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));emb.frustumCulled=false;scene.add(emb);
@@ -1831,8 +1833,10 @@ function combatFrame(dt){POW.frame(dt);FX.tick(dt);SMK.tick(dt);const sc=SC();if
 // refill the cup at the well
 INT.push({x:V.x,z:V.z,r:3.2,label:()=>PL.cups<3?'Remplir la coupe':null,act:()=>{PL.cups=3;HUD.hp();tone([392,494,587],'sine',1.2,.06,.08);toast('La coupe est pleine : trois gorgées.',1800)}});
 const _fv=new THREE.Vector3();
-function lookFrame(dt){combatFrame(dt);if(!DREAM)for(const f of SORCFX)f(T0);VM.frame(dt);batAnim(T0);dustFrame(T0);decorFrame(dt);for(const f of FL){f.getWorldPosition(_fv);const d=_fv.distanceTo(cam.position),k=d<26?1:Math.max(0,1-(d-26)/20);f.visible=k>.02;if(f.visible)for(const o of f.children)if(o.material){if(o.userData.o0===undefined)o.userData.o0=o.material.opacity;o.material.opacity=o.userData.o0*k}}sun.target.position.set(P.x,P.y,P.z);sun.position.copy(SUND).multiplyScalar(260).add(sun.target.position);embers(dt)}
-function lookApply(){SKY.mood();shadowSetup();
+function lookFrame(dt){combatFrame(dt);if(!DREAM)for(const f of SORCFX)f(T0);VM.frame(dt);batAnim(T0);dustFrame(T0);decorFrame(dt);for(const f of FL){f.getWorldPosition(_fv);const d=_fv.distanceTo(cam.position),k=d<26?1:Math.max(0,1-(d-26)/20);f.visible=k>.02;if(f.visible)for(const o of f.children)if(o.material){if(o.userData.o0===undefined)o.userData.o0=o.material.opacity;o.material.opacity=o.userData.o0*k}}{const gx=Math.round(P.x/6)*6,gz=Math.round(P.z/6)*6;lookFrame.n=(lookFrame.n||0)+1;if(gx!==lookFrame.gx||gz!==lookFrame.gz||lookFrame.n%4===0){lookFrame.gx=gx;lookFrame.gz=gz;sun.target.position.set(gx,P.y,gz);sun.position.copy(SUND).multiplyScalar(260).add(sun.target.position);R.shadowMap.needsUpdate=true}}if(lookFrame.n%24===1)farCull();embers(dt)}
+const FAR=[];function farBuild(){FAR.length=0;scene.updateMatrixWorld(true);const sp=new THREE.Sphere();scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o===sky||o===roadMesh||o===terrainMesh)return;let p=o;while(p){if(p===cam||p.isSkinnedMesh||p.userData.dyn)return;p=p.parent}if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();sp.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);const mm=o.material,br=mm&&(mm.isMeshBasicMaterial||(mm.emissive&&Math.max(mm.emissive.r,mm.emissive.g,mm.emissive.b)>.45));if(sp.radius<9)FAR.push([o,sp.center.x,sp.center.z,sp.radius,o.layers.mask,br?.004:.014])})}
+function farCull(){if(DREAM)return;for(const f of FORCH){const d=Math.hypot(f[1]-P.x,f[2]-P.z)-f[3],lo=f[5]&&d>(COARSE?8:16);f[0].layers.mask=d>f[4]||lo?0:1;if(f[5])f[5].layers.mask=d<=f[4]&&lo?1:0}for(const f of FAR){const d=Math.hypot(f[1]-P.x,f[2]-P.z);f[0].layers.mask=d>45&&f[3]<d*f[5]?0:f[4]}}
+function lookApply(){SKY.mood();shadowSetup();farBuild();
  if(FOLIAGE.t)FOLIAGE.t.needsUpdate=true}
 // ---------- player ----------
 const P={x:-306.6,z:462,yaw:0,pitch:.04,y:0,bob:0};P.yaw=Math.atan2(-(-311.5-P.x),-(451.5-P.z));P.y=ground(P.x,P.z)+1.7;
