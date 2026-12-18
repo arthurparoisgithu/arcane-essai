@@ -319,7 +319,7 @@ bridgeDeck.forEach((d,k)=>{const b=d.b,dx=b[2]-b[0],dz=b[3]-b[1],l=Math.hypot(dx
  im.count=c;scene.add(im)}
 // ================= GAME (tronçon 1) =================
 function T1D0(x,z){const cap=(ax,az,bx,bz,r)=>{const dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz;let t=((x-ax)*dx+(z-az)*dz)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(x-ax-dx*t,z-az-dz*t)-r};
- return Math.min(cap(-306.5,463,-311.5,451.5,4.5),cap(-311.5,451.5,-314.06,440.92,4.5),cap(-314.06,440.92,-316.01,423.23,4.5),cap(-316.01,423.23,-297.58,418.21,4.5),cap(-297.58,418.21,-297.51,402.95,4.5),cap(-297.51,402.95,-291.06,396.36,4.5),cap(-291.06,396.36,-288.86,387.14,4.5),cap(-288.86,387.14,-292.27,375.59,4.5),cap(-292.27,375.59,-282.95,371.97,4.5),cap(-282.95,371.97,-274.69,370.04,4.5),cap(-274.69,370.04,-227.7,294.48,4.5),cap(-227.7,294.48,-188.1,230.8,23),Math.hypot(x+188.1,z-230.8)-37,cap(-188.1,230.8,-167,197,5))}
+ return Math.min(Math.hypot(x+352,z-468)-5,cap(-352,468,-346,476.5,4.5),cap(-346,476.5,-337,480.5,4.5),cap(-337,480.5,-327.5,476.5,4.5),cap(-327.5,476.5,-320.5,469.5,4.5),cap(-320.5,469.5,-313.5,473,4.5),cap(-313.5,473,-308,469.5,4.5),cap(-308,469.5,-306.5,463,4.5),cap(-306.5,463,-311.5,451.5,4.5),cap(-311.5,451.5,-314.06,440.92,4.5),cap(-314.06,440.92,-316.01,423.23,4.5),cap(-316.01,423.23,-297.58,418.21,4.5),cap(-297.58,418.21,-297.51,402.95,4.5),cap(-297.51,402.95,-291.06,396.36,4.5),cap(-291.06,396.36,-288.86,387.14,4.5),cap(-288.86,387.14,-292.27,375.59,4.5),cap(-292.27,375.59,-282.95,371.97,4.5),cap(-282.95,371.97,-274.69,370.04,4.5),cap(-274.69,370.04,-227.7,294.48,4.5),cap(-227.7,294.48,-188.1,230.8,23),Math.hypot(x+188.1,z-230.8)-37,cap(-188.1,230.8,-167,197,5))}
 function T1D(x,z){return Math.min(T1D0(x,z),Math.hypot(x+250.93,z-331.84)-8.9)}
 function T1F(x,z,h){if(T1F.L===undefined){T1F.L=0;T1F.L=terrain(-188.1,230.8,1)}const L=T1F.L,d=T1D(x,z);let w2=1-Math.min(1,Math.max(0,(d+10)/120));w2=w2*w2*(3-2*w2);const h2=L+(h-L)*(1-.88*w2);const t=Math.min(1,Math.max(0,(d+2)/26)),w=1-t*t*(3-2*t);return h2*(1-w)+L*w}
 function decor(x,z,w,d,h,ry){const c=decor.m||(decor.m={lit:new THREE.MeshBasicMaterial({color:0xffb24a}),dark:new THREE.MeshBasicMaterial({color:0x1e120d}),beam:new THREE.MeshLambertMaterial({color:0x2a1a12})});
@@ -346,7 +346,7 @@ function flame(parent,y,s=1){const f=new THREE.Group();f.position.y=y;parent.add
  const h=new THREE.Sprite(new THREE.SpriteMaterial({map:haloT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.38}));h.scale.set(.42*s,.5*s,1);h.position.y=.08*s;f.add(h);f.userData.sp=sp;FL.push(f);return f}
 const FL=[];
 // ---------- layout of the tronçon ----------
-const A1={x:-291.06,z:396.36},B1={x:-227.7,z:294.48},V={x:-188.1,z:230.8},ENDP={x:-167,z:197},PDIR={x:.528,z:-.849},PN={x:.849,z:.528};const SORCFX=[],FORCH=[];const SROADA=[[-305, 471], [-306.5, 463], [-311.5, 451.5], [-314.06, 440.92], [-316.01, 423.23], [-297.58, 418.21], [-297.51, 402.95], [-291.06, 396.36], [-288.86, 387.14], [-292.27, 375.59], [-282.95, 371.97], [-274.69, 370.04]];
+const A1={x:-291.06,z:396.36},B1={x:-227.7,z:294.48},V={x:-188.1,z:230.8},ENDP={x:-167,z:197},PDIR={x:.528,z:-.849},PN={x:.849,z:.528};const SORCFX=[],FORCH=[];const SROADA=[[-352,468],[-346,476.5],[-337,480.5],[-327.5,476.5],[-320.5,469.5],[-313.5,473],[-308,469.5],[-306.5,463], [-311.5, 451.5], [-314.06, 440.92], [-316.01, 423.23], [-297.58, 418.21], [-297.51, 402.95], [-291.06, 396.36], [-288.86, 387.14], [-292.27, 375.59], [-282.95, 371.97], [-274.69, 370.04]];
 const aIn=Math.atan2(B1.x-V.x,B1.z-V.z);
 MR.side=THREE.DoubleSide;
 const LAMPS=[];
@@ -515,7 +515,7 @@ scene.add(cam);const hand=new THREE.Group();cam.add(hand);
 const torchG=new THREE.Group();torchG.position.set(-.34,-.36,-.72);torchG.rotation.set(.12,0,.16);torchG.scale.setScalar(.62);hand.add(torchG);
 mesh(new THREE.CylinderGeometry(.03,.04,.62,6),lam(0x4a2e1c),torchG,0,0,0);mesh(new THREE.CylinderGeometry(.055,.045,.12,6),lam(0x2a1a10),torchG,0,.3,0);const tFlame=flame(torchG,.34,1.1);
 mesh(new THREE.BoxGeometry(.16,.3,.16),lam(0x581a14),torchG,0,-.36,.04);mesh(new THREE.BoxGeometry(.13,.13,.15),lam(0x3a2418),torchG,0,-.14,0);
-const torchL=new THREE.PointLight(0xff9a50,22,24,1.5);torchL.position.set(-.3,.2,-1.0);cam.add(torchL);
+const torchL=new THREE.PointLight(0xff9a50,22,24,1.5);torchL.position.set(-.3,.2,-1.0);cam.add(torchL);const nightL=new THREE.PointLight(0x7088b8,0,20,1.2);nightL.position.set(0,1.5,-2);cam.add(nightL);
 const cardCv=document.createElement('canvas');cardCv.width=70;cardCv.height=120;const cardTx=new THREE.CanvasTexture(cardCv);cardTx.colorSpace=THREE.SRGBColorSpace;cardTx.magFilter=THREE.NearestFilter;
 const cardM=new THREE.Mesh(new THREE.PlaneGeometry(.17,.29),new THREE.MeshBasicMaterial({map:cardTx}));cardM.position.set(.33,-.27,-.66);cardM.rotation.set(-.2,-.4,-.1);cardM.scale.setScalar(.72);hand.add(cardM);
 const gloveR=mesh(new THREE.BoxGeometry(.09,.09,.1),lam(0x3a2418),hand,.35,-.37,-.64);
@@ -546,7 +546,7 @@ $('bSnd').onclick=()=>{SND.on=!SND.on;$('bSnd').setAttribute('aria-pressed',SND.
 // ---------- state ----------
 const ST={mat:false,bat:false,talked:false,placed:{},carry:null,intent:'',end:false,lessons:[],found:{}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem('arcanes-t1')||'{}'));ST.carry=null}catch(e){}
-const save=()=>{try{localStorage.setItem('arcanes-t1',JSON.stringify({...ST,carry:null}))}catch(e){}};ST.pw=ST.pw||{};const FLAME={on:true,k:ST.pw.flame?1:0,away:0};
+const save=()=>{try{localStorage.setItem('arcanes-t1',JSON.stringify({...ST,carry:null}))}catch(e){}};ST.pw=ST.pw||{};if(ST.torch===undefined)ST.torch=!!(ST.mat||ST.pw.flame);const FLAME={on:true,k:ST.pw.flame?1:0,away:0};
 const IMG={};function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r(i)};i.onerror=()=>r(null);i.src=src})}
 const CARDS={mat:{n:"0",t:"Le Mat",src:"img/01.jpg"},bat:{n:"I",t:"Le Bateleur",src:"img/02.jpg"}};
 // ---------- UI ----------
@@ -1201,9 +1201,21 @@ const KNIGHT=(()=>{const TX=-291.6,TZ=410.6,dx=-.8,dz=.6,x=TX+dx*1.68,z=TZ+dz*1.
  loadModel('models/knight.json').then(gl=>{const m=gl.scene;m.scale.setScalar(2.4);m.traverse(o=>{if(!o.isMesh)return;o.material=KM;o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false});g.add(m);g.userData.m=m}).catch(e=>console.error('knight',e));
  let n=0;const L=[["…","Ne t'arrête pas pour moi. J'ai porté cette épée jusqu'ici, et elle ne tranche pas ce que je suis venu combattre.","Dix épées dans le dos : c'est la dernière lame de la suite. On ne tombe pas plus bas. Alors la nuit ne peut que finir.","Deux arbres gardent la porte : la rigueur et la clémence. Passe entre les deux. Celui qui penche d'un côté ne voit plus l'entrée."],
   ["Elle te demandera le jour de ta naissance. Réponds juste.","Ce que tu es venu chercher, tu l'as apporté avec toi."],["Va. Je garde le chemin derrière toi."]];
- INT.push({x:x+dx*.9,z:z+dz*.9,r:3.3,label:()=>'Parler au chevalier',act:async()=>{const k=Math.min(n,2);await say('Le chevalier',L[k],{voice:[[null,'voice/kn0.mp3','voice/kn1.mp3','voice/kn2.mp3'],['voice/kn3.mp3','voice/kn4.mp3'],['voice/kn5.mp3']][k]});n++}});
- SORCFX.push(t=>{const m=g.userData.m;if(m)m.scale.y=2.4*(1+Math.sin(t*1.05)*.006)});
- return{g,T}})();
+ // sa torche, plantée dans la terre à côté de lui : la seule lumière du bois
+ const TH=window.__TH||{x:.3,y:.55,z:.75,rx:.25,rz:-.2},tg=new THREE.Group();tg.position.set(TH.x,TH.y,TH.z);tg.rotation.set(TH.rx,0,TH.rz);g.add(tg);const tq={x:x+dx*.75,z:z+dz*.75};
+ {const MW=lam(0x3a2418),MI=lam(0x1c1816);mesh(new THREE.CylinderGeometry(.045,.055,.95,6),MW,tg,0,.3,0);mesh(new THREE.CylinderGeometry(.09,.07,.2,7),MI,tg,0,.82,0);for(const a of[0,2.1,4.2]){const b=mesh(new THREE.BoxGeometry(.03,.2,.03),MI,tg,Math.cos(a)*.08,.9,Math.sin(a)*.08);b.rotation.set(Math.sin(a)*.3,0,-Math.cos(a)*.3)}}
+ const tf=flame(tg,.98,1.15);const tl=new THREE.PointLight(0xff9448,70,44,1.35);tl.position.set(0,1.3,.3);tg.add(tl);
+ const th=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xff9a50,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));th.position.set(0,1.08,0);th.scale.set(4,5,1);tg.add(th);
+ const tb=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xff8a40,transparent:true,opacity:.0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,fog:false}));tb.position.set(tq.x,ground(tq.x,tq.z)+3.2,tq.z);tb.scale.set(30,22,1);tb.renderOrder=3;scene.add(tb);
+ tg.visible=!ST.torch;let give=null;
+ const GIVE=["Tu n'as pas de lumière.","Prends ma torche. Là où je vais, je n'en aurai plus besoin."];
+ INT.push({x:x+dx*.9,z:z+dz*.9,r:3.3,label:()=>'Parler au chevalier',act:async()=>{const k=Math.min(n,2),first=!ST.torch;
+  await say('Le chevalier',first?[...L[0],...GIVE]:L[k],{voice:first?[null,'voice/kn0.mp3','voice/kn1.mp3','voice/kn2.mp3',null,null]:[[null,'voice/kn0.mp3','voice/kn1.mp3','voice/kn2.mp3'],['voice/kn3.mp3','voice/kn4.mp3'],['voice/kn5.mp3']][k]});
+  if(first){busy=true;give=performance.now()/1000;VM.give=1;sfxNoise(.6,700,2400,.1);tone([196,293.7,392],'sine',2.4,.05,.18);await wait(1700);ST.torch=true;save();await wait(1500);VM.give=0;busy=false;n=Math.max(n,1);toast("La torche est à toi. Le chevalier reste dans le noir.",4200);obj("Approche-toi de la pierre gravée, au bord du chemin.")}else n++}});
+ SORCFX.push(t=>{const m=g.userData.m;if(m)m.scale.y=2.4*(1+Math.sin(t*1.05)*.006);
+  if(tg.visible){const T=performance.now()/1000,f=1+.08*Math.sin(T*13)+.05*Math.sin(T*23.7)+Math.random()*.04;let k=1;if(give){k=Math.max(0,1-(T-give)/1.6);if(k<=0){tg.visible=false;give=null}}
+   tl.intensity=70*f*k;th.material.opacity=.55*f*k;tf.visible=k>.05;tf.scale.setScalar(.3+.7*k);const dP=Math.hypot(P.x-tq.x,P.z-tq.z);tb.material.opacity=.07*k*Math.min(1,Math.max(0,(dP-14)/30))*f}else tb.visible=false});
+ return{g,T,stopZ:z-4,tn:0}})();
 
 // ---------- the sky of your birth : a clearing behind the tree, four halts along the path ----------
 const ASTRO=(()=>{const R=Math.PI/180,n360=a=>((a%360)+360)%360;
@@ -1415,8 +1427,22 @@ DREAMS.astral={title:"Le désert de l'éclipse",bg:0x120a08,dens:.0019,fog:'#c86
    const p=mesh(new THREE.PlaneGeometry(1.5,3),new THREE.MeshBasicMaterial({color:lit?0xffc878:0x0a0605,side:THREE.DoubleSide,fog:false}),g,0,1.52,0);if(lit){const h=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xffb060,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.55}));h.position.set(0,1.6,0);h.scale.set(7,8,1);g.add(h);const l=new THREE.PointLight(0xffb060,14,16,1.5);l.position.set(0,1.8,.8);g.add(l)}return g};
   door(0,2.6,0,false);const ex=LX,ez=LZ-LR+5.2;door(ex,ez,0,true);
   D.ints.push({x:ex,z:ez+1.2,r:2.6,label:()=>D.seq===1?null:'Pousser la porte',act:async()=>{if(!ST.pw.cup){toast("Pas encore. Quelque chose t'attend au milieu de l'eau.",4200);return}D.fi.style.opacity=0;D.ro.style.display='none';D.roOn=null;FLAME.on=false;await hopDream('temple')}});D.ints.push({x:0,z:1.8,r:1.9,label:()=>D.ec>0&&D.ec<1?null:"Revenir par la porte de l'arbre",act:()=>{D.fi.style.opacity=0;D.ro.style.display='none';D.roOn=null;exitDream()}});
+  // le chevalier, passé de l'autre côté : debout, de dos, il regarde le soleil
+  {const kz=-48,kx=cx(kz)+2.7,ky=H(kx,kz),kh=2.2,t=new THREE.TextureLoader().load('tex/kn_back.webp');t.colorSpace=THREE.SRGBColorSpace;
+   const ge=new THREE.PlaneGeometry(kh*.625,kh,1,8);ge.translate(0,kh/2,0);D.knP=ge.attributes.position.array.slice();
+   const m=new THREE.Mesh(ge,new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,side:THREE.DoubleSide}));m.position.set(kx,ky-.04,kz);S.add(m);
+   const sh=new THREE.Mesh(new THREE.CircleGeometry(.55,16),new THREE.MeshBasicMaterial({color:0x2a0e06,transparent:true,opacity:.35,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(1,1.8,1);sh.position.set(kx,ky+.03,kz-.5);S.add(sh);
+   D.kn={m,sh,x:kx,z:kz,a:1,gone:false,said:0};
+   D.ints.push({x:kx-1.4,z:kz+1.6,r:3,label:()=>D.kn.gone||D.kn.a<.9?null:'Le chevalier',act:async()=>{const K=D.kn;
+    if(!K.said){await say('',["Il ne se retourne pas. Sa cape bouge, alors qu'il n'y a pas de vent."]);await say('Le chevalier',["Tu as gardé la lumière jusqu'ici. Je le savais.","Là-bas, sous l'arbre, je ne pouvais plus me lever. Ici, rien ne pèse.","Je ne sais pas si je dors, ou si c'est fini. Ça n'a plus d'importance.","Regarde le soleil. Il ne se montre qu'à ceux qui lèvent les yeux."]);K.said=1}
+    else await say('Le chevalier',["Va. Je regarde encore un peu."])}})}
   if(ST.astral===D.key){D.e0=-99;D.w=1;for(const e of D.EV)e.f(1);D.ei=D.EV.length;D.ct0=-99;D.ch0=-99;D.seq=2}},
  tick(D,t,dt){D.t=t;const sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));D.floorY=D.H(P.x,P.z);
+  // le chevalier : vivant, il respire, sa cape ondule ; quand on le dépasse, il se défait comme un mirage
+  if(D.kn&&!D.kn.gone){const K=D.kn,m=K.m;m.rotation.y=Math.atan2(cam.position.x-K.x,cam.position.z-K.z);
+   const pa=m.geometry.attributes.position,b=D.knP;for(let i=0;i<pa.count;i++){const y=b[i*3+1],u=y/2.2,x0=b[i*3];pa.array[i*3]=x0+(1-u)*(1-u)*.06*Math.sin(t*1.6+u*4)+(x0>0?.03*(1-u)*Math.sin(t*2.3+u*7):0);pa.array[i*3+1]=y*(1+.006*Math.sin(t*1.1))}pa.needsUpdate=true;
+   const c=D.hemi.color,sh=.42+.3*D.hemi.intensity/2;m.material.color.setRGB(Math.min(1,c.r*sh+.32),Math.min(1,c.g*sh+.24),Math.min(1,c.b*sh+.22));
+   if(P.z<K.z-.8)K.a=Math.max(0,K.a-dt*.45);m.material.opacity=K.a;K.sh.material.opacity=.35*K.a;if(K.a<=0){K.gone=true;m.visible=false;K.sh.visible=false;tone([784,1046.5],'sine',2.2,.03,.4)}}
   D.SKG.position.copy(cam.position);const nearL=P.z<(COARSE?-60:40);D.RF.visible=nearL;if(nearL){D.RF.position.set(cam.position.x,2*D.YL-cam.position.y,cam.position.z);D.RF.scale.set(6,-6,6);for(const [a,b] of D.sync){b.position.copy(a.position);b.scale.copy(a.scale)}D.SK2.quaternion.copy(D.SK.quaternion)}
   D.mote.position.set(P.x,D.floorY,P.z);D.mote.userData.tick&&D.mote.userData.tick(t);
   // the eclipse : one look at the sun starts it
@@ -2556,7 +2582,7 @@ const POW=(()=>{const g=new THREE.Group();cam.add(g);const S={},D={palm:[94,95],
   if(st.cur&&st.cur!=='sword'&&!st.act&&!Object.keys(st.held).length){st.idle=(st.idle||0)+dt;if(st.idle>(st.cur==='dag'?3.5:1.2))st.cur=null}else st.idle=0;
   if(st.held.sword&&performance.now()-st.held.sword>230&&st.cur==='sword'){st.parry=true}
   if(st.cur){st.raise=Math.min(1,st.raise+dt*5.5);st.lastKey=st.cur}else{st.raise=Math.max(0,st.raise-dt*5);if(st.raise<=0)VM.rb=0}
-  if(ST.pw.flame){FLAME.away=Math.max(st.act==='charge'?.3:0,FLAME.away-dt);const tg=FLAME.on&&FLAME.away<=0&&st.cur!=='sword'?1:0;FLAME.k+=(tg-FLAME.k)*Math.min(1,dt*(tg?4.5:11));VM.th=0}else VM.th=Math.max(0,Math.min(1,(VM.th||0)+dt*(!VM.cine&&(st.cur==='sword'||SORC.S.in||DREAM===DREAMS.astral)?4.5:-3)));SWA.update(dt,st.cur==='sword',st.parry&&st.cur==='sword',d,hh,hw);
+  if(ST.pw.flame){FLAME.away=Math.max(st.act==='charge'?.3:0,FLAME.away-dt);const tg=FLAME.on&&FLAME.away<=0&&st.cur!=='sword'?1:0;FLAME.k+=(tg-FLAME.k)*Math.min(1,dt*(tg?4.5:11));VM.th=0}else VM.th=Math.max(0,Math.min(1,(VM.th||0)+dt*(!VM.cine&&(!ST.torch||st.cur==='sword'||SORC.S.in||DREAM===DREAMS.astral)?(ST.torch?4.5:9):-(VM.give?1.1:3))));SWA.update(dt,st.cur==='sword',st.parry&&st.cur==='sword',d,hh,hw);
   const bx=Math.sin(P.bob*.5)*.012,by=Math.abs(Math.cos(P.bob*.5))*.012;
   TRACE.tick(dt);{const tr=TRACE.on;st.tR=Math.max(0,Math.min(1,(st.tR||0)+dt*(tr?5:-6)));DTm.visible=st.tR>.01&&!!DTT;if(DTm.visible){let sh=h*.72,sw=sh*94/95;if(sw>mx){sh*=mx/sw;sw=mx}const pxh=sh/95,e=eob(st.tR),tx=TRACE.x,ty=TRACE.y;let f=tx>.2?3:tx<-.14?(ty>-.05?1:2):ty>.3?1:ty<-.42?2:0;if(f!==st.tfw){st.tfw=f;st.tft=0}st.tft=(st.tft||0)+dt;if(st.tf===undefined||st.tft>.07)st.tf=f;f=st.tf;const tp=HMT.tips[f],ax=tx*hw-tp[0]*pxh,ay=ty*hh+tp[1]*pxh,q=Math.min(1,dt*20);st.tax=st.tax===undefined?ax:st.tax+(ax-st.tax)*q;st.tay=st.tay===undefined?ay:st.tay+(ay-st.tay)*q;DTT.offset.x=f*.25;DTm.scale.set(HMT.cw*pxh,HMT.ch*pxh,1);DTm.position.set(st.tax,st.tay-(1-e)*sh*1.7,-d);DTm.material.color.copy(DREAM&&DREAM.hand?DREAM.hand:WHT)}else{st.tax=st.tay=undefined}}
   {const on=st.cur==='dag'&&!TRACE.on;st.dR=Math.max(0,Math.min(1,(st.dR||0)+dt*(on?6:-5)));DGm.visible=st.dR>.01&&!!DGT;if(st.dA===undefined)st.dA=-1;if(DGm.visible){let f=0,ox=0,oy=0,rz=0;if(st.dA>=0){st.dA+=dt;const a=st.dA;if(a<.07){f=1;ox=.07;oy=.07;rz=-.06}else if(a<.17){f=2;const u=(a-.07)/.1;ox=-.1-.4*u;oy=.34-.06*u;rz=.04;if(!st.dHit&&a>.1){st.dHit=true;SWA.st.onHit&&SWA.st.onHit()}}else if(a<.32){f=3;const u=(a-.17)/.15;ox=-.56-.08*u;oy=.5-.12*u;rz=.06}else if(a<.48){f=0;const u=(a-.32)/.16;ox=-.2*(1-u)*(1-u);oy=-.1*(1-u);rz=.1*(1-u)}else{st.dA=-1;st.act=null}}
@@ -2641,7 +2667,7 @@ function farCull(){if(DREAM)return;for(const f of FORCH){const d=Math.hypot(f[1]
 function lookApply(){SKY.mood();shadowSetup();farBuild();
  if(FOLIAGE.t)FOLIAGE.t.needsUpdate=true}
 // ---------- player ----------
-const P={x:-306.6,z:462,yaw:0,pitch:.04,y:0,bob:0};P.yaw=Math.atan2(-(-311.5-P.x),-(451.5-P.z));P.y=ground(P.x,P.z)+1.7;
+const P={x:-351,z:469.2,yaw:0,pitch:.04,y:0,bob:0};P.yaw=Math.atan2(-(-346-P.x),-(476.5-P.z));P.y=ground(P.x,P.z)+1.7;
 const keys=new Set();addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys.add(e.code);if((e.code==='KeyE'||e.code==='Enter')&&!busy)doAct()});addEventListener('keyup',e=>keys.delete(e.code));
 const joy={id:null,ox:0,oy:0,x:0,y:0},look={id:null,lx:0,ly:0},cv=R.domElement,stick=$('stick');
 const TAPS=new Map();cv.addEventListener('pointerdown',e=>{audioStart();if(TRACE.on||busy)return;TAPS.set(e.pointerId,[e.clientX,e.clientY,performance.now()]);cv.setPointerCapture(e.pointerId);
@@ -2658,13 +2684,13 @@ let last=performance.now(),T0=0;const fwd=new THREE.Vector3();
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;T0+=dt;
  if(!busy){let f=0,s=0;if(keys.has('KeyW')||keys.has('ArrowUp'))f+=1;if(keys.has('KeyS')||keys.has('ArrowDown'))f-=1;if(keys.has('KeyA')||keys.has('ArrowLeft'))s-=1;if(keys.has('KeyD')||keys.has('ArrowRight'))s+=1;f-=joy.y;s+=joy.x;
   const sp=(keys.has('ShiftLeft')||keys.has('ShiftRight')?9:4.6)*(Math.hypot(joy.x,joy.y)>.95?1.6:1);const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);const mv=Math.min(1,Math.hypot(f,s));
-  let nx=P.x+(-sy*f+cy*s)*sp*dt,nz=P.z+(-cy*f-sy*s)*sp*dt;if(DREAM){[nx,nz]=dreamMove(P.x,P.z,nx,nz)}else{if(T1D(nx,nz)>0){if(T1D(nx,P.z)<=0)nz=P.z;else if(T1D(P.x,nz)<=0)nx=P.x;else{nx=P.x;nz=P.z}const sa=(P.x-A1.x)*PDIR.x+(P.z-A1.z)*PDIR.z;if(sa>120&&!toast.f){toast.f=1;toast('Les champs sont clos. Le chemin mène au village.');setTimeout(()=>toast.f=0,6000)}}[nx,nz]=houseCollide(P.x,P.z,nx,nz);[nx,nz]=houseStairs(P.x,P.z,nx,nz);[nx,nz]=SORC.move(P.x,P.z,nx,nz);
+  let nx=P.x+(-sy*f+cy*s)*sp*dt,nz=P.z+(-cy*f-sy*s)*sp*dt;if(DREAM){[nx,nz]=dreamMove(P.x,P.z,nx,nz)}else{if(T1D(nx,nz)>0){if(T1D(nx,P.z)<=0)nz=P.z;else if(T1D(P.x,nz)<=0)nx=P.x;else{nx=P.x;nz=P.z}const sa=(P.x-A1.x)*PDIR.x+(P.z-A1.z)*PDIR.z;if(sa>120&&!toast.f){toast.f=1;toast('Les champs sont clos. Le chemin mène au village.');setTimeout(()=>toast.f=0,6000)}}if(!ST.torch&&nz<KNIGHT.stopZ&&nz<P.z){nz=P.z;if(!(T0<KNIGHT.tn)){KNIGHT.tn=T0+6;toast("Plus loin, il fait trop noir. Le chevalier tient la seule lumière.",4200)}}[nx,nz]=houseCollide(P.x,P.z,nx,nz);[nx,nz]=houseStairs(P.x,P.z,nx,nz);[nx,nz]=SORC.move(P.x,P.z,nx,nz);
   for(const [cx,cz,rr] of [...COL,[MAT.x,MAT.z,1.2],[CIR.x,CIR.z,1.8],...Object.values(PIL).map(p=>[p.x,p.z,.8])]){const d=Math.hypot(nx-cx,nz-cz);if(d<rr){nx=cx+(nx-cx)/d*rr;nz=cz+(nz-cz)/d*rr}}}
   P.x=nx;P.z=nz;P.bob+=mv*dt*sp*1.6}
  const gy=(DREAM?(DREAM.floorY||0):(HY!==null?HY:ground(P.x,P.z)))+1.7;P.y+=(gy-P.y)*Math.min(1,dt*10);cam.position.set(P.x,P.y+Math.sin(P.bob)*.04,P.z);cam.rotation.set(P.pitch,P.yaw,0,'YXZ');
  hand.position.set(Math.sin(P.bob*.5)*.012,Math.abs(Math.cos(P.bob*.5))*.014,0);
  // flames
- FLF.offset.x=(Math.floor(T0*11)%4)*.25;for(const sp of SMOKE){const t=(T0*.12+sp.userData.k)%1;sp.position.y=(sp.userData.y0||6.8)+t*7;sp.position.x=(sp.userData.x0??-1.65)+t*1.6;const sc=1.2+t*3.5;sp.scale.set(sc,sc,1);sp.material.opacity=.5*Math.sin(t*Math.PI)}FL.forEach((f,i)=>{const k=.9+Math.random()*.15;f.scale.set(k,k*(1+Math.random()*.12),k)});if(SND.music){const A=DREAM===DREAMS.astral,TP=DREAM===DREAMS.temple,EX=DREAM===DREAMS.eaux,e=A?(DREAM.ec||0):0,q=A?DREAM.seq:0,c=SND.ctx.currentTime,st=(g,v,k)=>g&&g.gain.setTargetAtTime(v,c,k);st(SND.music,A||TP||EX?0:.42,A?2.2:2);{const hs=A?(DREAM.hush??1):1,cl=x=>Math.max(0,Math.min(1,x));st(SND.air,TP?.1:EX?.07:!A?0:hs*(q>=1?.07:e>=1?.12:.44-.34*cl(e/.6)),hs<1?.05:A?2.5:1.5);st(SND.drone,TP?.2:EX?.1:!A?0:hs*(q>=1?.2:.3*cl((e-.66)/.12)),hs<1?.05:A?2.2:1.5)}st(SND.bell,EX?.2:A&&q>=1?.36:0,A?4:1.5)}torchL.intensity=((inHouse?7:20)+Math.sin(T0*13)*(inHouse?1:3)+Math.random()*(inHouse?1.5:4))*(DREAM===DREAMS.astral?.18:DREAM===DREAMS.temple?.4:DREAM===DREAMS.eaux?.55:DREAM===DREAMS.jardin?.5:DREAM===DREAMS.village?.6:SORC.S.in?.05:1)*(ST.pw.flame?FLAME.k:1);{const tp=DREAM===DREAMS.temple;torchL.distance=tp?64:24;torchL.decay=tp?.5:1.5}
+ FLF.offset.x=(Math.floor(T0*11)%4)*.25;for(const sp of SMOKE){const t=(T0*.12+sp.userData.k)%1;sp.position.y=(sp.userData.y0||6.8)+t*7;sp.position.x=(sp.userData.x0??-1.65)+t*1.6;const sc=1.2+t*3.5;sp.scale.set(sc,sc,1);sp.material.opacity=.5*Math.sin(t*Math.PI)}FL.forEach((f,i)=>{const k=.9+Math.random()*.15;f.scale.set(k,k*(1+Math.random()*.12),k)});if(SND.music){const A=DREAM===DREAMS.astral,TP=DREAM===DREAMS.temple,EX=DREAM===DREAMS.eaux,e=A?(DREAM.ec||0):0,q=A?DREAM.seq:0,c=SND.ctx.currentTime,st=(g,v,k)=>g&&g.gain.setTargetAtTime(v,c,k);st(SND.music,A||TP||EX?0:.42,A?2.2:2);{const hs=A?(DREAM.hush??1):1,cl=x=>Math.max(0,Math.min(1,x));st(SND.air,TP?.1:EX?.07:!A?0:hs*(q>=1?.07:e>=1?.12:.44-.34*cl(e/.6)),hs<1?.05:A?2.5:1.5);st(SND.drone,TP?.2:EX?.1:!A?0:hs*(q>=1?.2:.3*cl((e-.66)/.12)),hs<1?.05:A?2.2:1.5)}st(SND.bell,EX?.2:A&&q>=1?.36:0,A?4:1.5)}torchL.intensity=((inHouse?7:20)+Math.sin(T0*13)*(inHouse?1:3)+Math.random()*(inHouse?1.5:4))*(DREAM===DREAMS.astral?.18:DREAM===DREAMS.temple?.4:DREAM===DREAMS.eaux?.55:DREAM===DREAMS.jardin?.5:DREAM===DREAMS.village?.6:SORC.S.in?.05:1)*(ST.pw.flame?FLAME.k:ST.torch?1:0);nightL.intensity+=(((!ST.torch&&!DREAM)?7:0)-nightL.intensity)*Math.min(1,.05);{const tp=DREAM===DREAMS.temple;torchL.distance=tp?64:24;torchL.decay=tp?.5:1.5}
  LAMPS.forEach((L,i)=>{if(L)L.intensity=24+Math.sin(T0*7+i)*3});
  // ash & fireflies
  const ap=ashG.attributes.position;for(let i=0;i<ASH;i++){let y=ap.getY(i)-dt*(.6+(i%5)*.15),x=ap.getX(i)+dt*.5;if(y<0)y+=24;ap.setXYZ(i,x>30?x-60:x,y,ap.getZ(i))}ap.needsUpdate=true;ash.position.set(P.x,P.y-8,P.z);
@@ -2690,11 +2716,11 @@ async function finale(){busy=true;await say('',["La grand-rue s'ouvre devant toi
 // ---------- start ----------
 if(COARSE)$('ctl').textContent='Pouce gauche pour marcher, glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
 Promise.all(Object.entries(CARDS).map(([k,c])=>ST[k]?loadImg(k,c.src):null)).then(()=>{restore();if(ST.bat&&IMG.bat)drawHandCard(IMG.bat,'I · Le Bateleur')});
-const START_AT='village';
+const START_AT=null;
 $('go').onclick=()=>{audioStart();$('start').hidden=true;
  // essai : on démarre directement au Deux de bâtons, tous les artefacts en main, le niveau remis à zéro
  if(START_AT){Object.assign(ST.pw,{flame:true,cup:true,throw:true,scarab:true,sword:true});ST.mat=true;delete ST.b2;delete ST.intent2;save();PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;obj("Deux de bâtons : descends au village.");enterDream(START_AT,{up:0});return}
- if(!ST.mat)say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))};
+ if(!ST.mat){if(!ST.torch)say('',["Tu te réveilles au fond du bois. Pas de nom, pas de souvenir. Rien dans les mains, qu'une carte blanche.","Le chemin tourne entre les arbres. Plus bas, une lumière tremble : quelqu'un veille."]).then(()=>obj("Suis la lumière, entre les arbres."));else say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))}};
 requestAnimationFrame(frame);
 window.__g={P,ST,INT,doAct,stall,PIL,THREE,enterDream,exitDream,DREAMS,get DREAM(){return DREAM},get curInt(){return curInt},get busy(){return busy}};
 }
