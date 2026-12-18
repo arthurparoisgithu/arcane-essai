@@ -2690,7 +2690,11 @@ async function finale(){busy=true;await say('',["La grand-rue s'ouvre devant toi
 // ---------- start ----------
 if(COARSE)$('ctl').textContent='Pouce gauche pour marcher, glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
 Promise.all(Object.entries(CARDS).map(([k,c])=>ST[k]?loadImg(k,c.src):null)).then(()=>{restore();if(ST.bat&&IMG.bat)drawHandCard(IMG.bat,'I · Le Bateleur')});
-$('go').onclick=()=>{audioStart();$('start').hidden=true;if(!ST.mat)say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))};
+const START_AT='village';
+$('go').onclick=()=>{audioStart();$('start').hidden=true;
+ // essai : on démarre directement au Deux de bâtons, tous les artefacts en main, le niveau remis à zéro
+ if(START_AT){Object.assign(ST.pw,{flame:true,cup:true,throw:true,scarab:true,sword:true});ST.mat=true;delete ST.b2;delete ST.intent2;save();PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;obj("Deux de bâtons : descends au village.");enterDream(START_AT,{up:0});return}
+ if(!ST.mat)say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))};
 requestAnimationFrame(frame);
 window.__g={P,ST,INT,doAct,stall,PIL,THREE,enterDream,exitDream,DREAMS,get DREAM(){return DREAM},get curInt(){return curInt},get busy(){return busy}};
 }
