@@ -545,8 +545,8 @@ const sfx={ok:()=>tone([392,494,587,784]),bad:()=>tone([196,185],'sawtooth',.4,.
 $('bSnd').onclick=()=>{SND.on=!SND.on;$('bSnd').setAttribute('aria-pressed',SND.on);$('bSnd').textContent=SND.on?'Son':'Muet';if(SND.master)SND.master.gain.value=SND.on?.9:0};
 // ---------- state ----------
 const ST={mat:false,bat:false,talked:false,placed:{},carry:null,intent:'',end:false,lessons:[],found:{}};
-try{Object.assign(ST,JSON.parse(localStorage.getItem('arcanes-t1')||'{}'));ST.carry=null}catch(e){}
-const save=()=>{try{localStorage.setItem('arcanes-t1',JSON.stringify({...ST,carry:null}))}catch(e){}};ST.pw=ST.pw||{};if(ST.torch===undefined)ST.torch=!!(ST.mat||ST.pw.flame);const FLAME={on:true,k:ST.pw.flame?1:0,away:0};
+try{Object.assign(ST,JSON.parse(localStorage.getItem('arcanes-t2')||'{}'));ST.carry=null}catch(e){}
+const save=()=>{try{localStorage.setItem('arcanes-t2',JSON.stringify({...ST,carry:null}))}catch(e){}};ST.pw=ST.pw||{};if(ST.torch===undefined)ST.torch=!!(ST.mat||ST.pw.flame);const FLAME={on:true,k:ST.pw.flame?1:0,away:0};
 const IMG={};function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r(i)};i.onerror=()=>r(null);i.src=src})}
 const CARDS={mat:{n:"0",t:"Le Mat",src:"img/01.jpg"},bat:{n:"I",t:"Le Bateleur",src:"img/02.jpg"}};
 // ---------- UI ----------
@@ -581,7 +581,7 @@ function book(){const ov=$('ov');ov.hidden=false;busy=true;const got=['mat','bat
  <div class="cards">${['mat','bat'].map(k=>`<div class="mini">${ST[k]?`<img src="${CARDS[k].src}" alt="">`:'<i></i>'}<span>${ST[k]?CARDS[k].n+' · '+CARDS[k].t:'?'}</span></div>`).join('')}${Array.from({length:3},()=>'<div class="mini"><i></i><span>?</span></div>').join('')}</div>
  <p class="src">${got.length} carte${got.length>1?'s':''} sur 22 · ${Object.keys(ST.found).length} protection${Object.keys(ST.found).length>1?'s':''} sur 6 trouvée${Object.keys(ST.found).length>1?'s':''}.</p>${HDEF.filter(h=>ST.found[h.id]).map(h=>`<p style="margin:4px 0"><b>${h.name}</b> : ${h.text[1]}</p>`).join('')}${ST.lessons.map(k=>`<button class="lesson" data-l="${k}">${LESSONS[k].k} · ${LESSONS[k].t}</button>`).join('')}
  <div class="row"><button id="bRe">Recommencer</button><button class="main" id="bOk">Fermer</button></div></div>`;
- ov.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l).then(book));$('bOk').onclick=()=>{ov.hidden=true;busy=false};$('bRe').onclick=()=>{try{localStorage.removeItem('arcanes-t1')}catch(e){}location.reload()}}
+ ov.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l).then(book));$('bOk').onclick=()=>{ov.hidden=true;busy=false};$('bRe').onclick=()=>{try{localStorage.removeItem('arcanes-t2')}catch(e){}location.reload()}}
 $('bBook').onclick=()=>{if(!busy)book()};
 // ---------- interactions ----------
 const INT=[];const near=(x,z)=>Math.hypot(P.x-x,P.z-z);
@@ -2712,7 +2712,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;T0+=dt;
  sky.position.copy(cam.position);lookFrame(dt);PP.render();requestAnimationFrame(frame)}
 async function finale(){busy=true;await say('',["La grand-rue s'ouvre devant toi. Des fenêtres s'allument une à une, comme si le village t'attendait.","Le Bateleur est déjà là, adossé au puits. Il ne dit rien. Il sourit."]);
  const ov=$('ov');ov.hidden=false;ov.innerHTML=`<div class="panel"><p class="k">Fin du tronçon 1</p><h2>La lisière et le village</h2><p>Tu as rendu leur image à <b>2 cartes sur 22</b> : le Mat et le Bateleur. Tu as trouvé <b>${Object.keys(ST.found).length} protection${Object.keys(ST.found).length>1?'s':''} sur 6</b> dans les maisons.</p><p>La suite du chemin passe par la maison voilée, l'herboriste et la chapelle, puis la croisée. Elle arrive avec le prochain tronçon.</p><div class="row"><button id="fRe">Recommencer</button><button class="main" id="fOk">Continuer à explorer</button></div></div>`;
- $('fOk').onclick=()=>{ov.hidden=true;busy=false};$('fRe').onclick=()=>{try{localStorage.removeItem('arcanes-t1')}catch(e){}location.reload()}}
+ $('fOk').onclick=()=>{ov.hidden=true;busy=false};$('fRe').onclick=()=>{try{localStorage.removeItem('arcanes-t2')}catch(e){}location.reload()}}
 // ---------- start ----------
 if(COARSE)$('ctl').textContent='Pouce gauche pour marcher, glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
 Promise.all(Object.entries(CARDS).map(([k,c])=>ST[k]?loadImg(k,c.src):null)).then(()=>{restore();if(ST.bat&&IMG.bat)drawHandCard(IMG.bat,'I · Le Bateleur')});
@@ -2720,7 +2720,7 @@ const START_AT=null;
 $('go').onclick=()=>{audioStart();$('start').hidden=true;
  // essai : on démarre directement au Deux de bâtons, tous les artefacts en main, le niveau remis à zéro
  if(START_AT){Object.assign(ST.pw,{flame:true,cup:true,throw:true,scarab:true,sword:true});ST.mat=true;delete ST.b2;delete ST.intent2;save();PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;obj("Deux de bâtons : descends au village.");enterDream(START_AT,{up:0});return}
- if(!ST.mat){if(!ST.torch)say('',["Tu te réveilles au fond du bois. Pas de nom, pas de souvenir. Rien dans les mains, qu'une carte blanche.","Le chemin tourne entre les arbres. Plus bas, une lumière tremble : quelqu'un veille."]).then(()=>obj("Suis la lumière, entre les arbres."));else say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))}};
+ if(!ST.mat){if(!ST.torch)obj("Suis la lumière, entre les arbres.");if(!ST.torch)say('',["Tu te réveilles au fond du bois. Pas de nom, pas de souvenir. Rien dans les mains, qu'une carte blanche.","Le chemin tourne entre les arbres. Plus bas, une lumière tremble : quelqu'un veille."]).then(()=>obj("Suis la lumière, entre les arbres."));else say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))}};
 requestAnimationFrame(frame);
 window.__g={P,ST,INT,doAct,stall,PIL,THREE,enterDream,exitDream,DREAMS,get DREAM(){return DREAM},get curInt(){return curInt},get busy(){return busy}};
 }
