@@ -1997,15 +1997,17 @@ DREAMS.jardin={title:"Le château de l'alchimiste",bg:0x3a0d0a,dens:.0085,fog:'#
      h.x=Math.max(-9.6,Math.min(9.6,nx));h.z=Math.max(-123,Math.min(-71,nz));h.g.position.set(h.x,0,h.z);h.g.rotation.y=Math.atan2(dx,dz);h.mv+=sp;if(t>h.snd){h.snd=t+.9+Math.random()*.7;sfxNoise(.3,700,260,.035,.9)}}
     else if(seen&&h.mv>1.2&&d<7&&!D.saltSeen){D.saltSeen=1;toast("Elle n'était pas là.",2600);tone([110,103.8],'sine',2.4,.05)}}}}};
 // ---------- le deux de bâtons : le maire qui tenait le monde ----------
-DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c12,dens:.0055,fog:'#5a2216',R:1e5,spawn:[0,97,0],noPortal:true,floorY:8,once:true,danger:true,intro:["Le bois se resserre, puis le sol descend. Au fond du creux, un village serré autour de son beffroi."],
+DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c12,dens:.0055,fog:'#5a2216',R:1e5,spawn:[0,97,0],noPortal:true,floorY:8,once:true,danger:true,intro:["Le bois se resserre, puis le sol descend. Au fond du creux, un village serré autour de son beffroi.","Ici, tout le monde a l'air sur le point de partir."],
  build(D){const S=D.scene,PI=Math.PI,sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));let sd=311;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
   const box=(w,h,d,m,par,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,par,x,y,z),cyl=(r0,r1,h,m,par,x,y,z,n=8)=>mesh(new THREE.CylinderGeometry(r0,r1,h,n),m,par,x,y,z);
-  const dir=a=>[Math.sin(a),Math.cos(a)],rgt=a=>[-Math.cos(a),Math.sin(a)],RA=[0,PI/2,3*PI/2],at=(a,u,v=0)=>{const d=dir(a),r=rgt(a);return[d[0]*u+r[0]*v,d[1]*u+r[1]*v]};D.RA=RA;D.at=at;
-  const K={TY:10.5,H1:3.5,H2:7,RT:8,PS:12.2,C0:13,C1:17.5,B0:22,B1:27,A0:32,A1:37.5,CLR:42,RIM:8,UT:70,UM:82},{TY,H1,H2,RT,PS,C0,C1,B0,B1,A0,A1,CLR,RIM,UT,UM}=K,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),pol=(a,r)=>[Math.sin(a)*r,Math.cos(a)*r];D.K=K;D.wrap=wrap;D.pol=pol;
+  const dir=a=>[Math.sin(a),Math.cos(a)],rgt=a=>[-Math.cos(a),Math.sin(a)],RA=[0,PI/2],at=(a,u,v=0)=>{const d=dir(a),r=rgt(a);return[d[0]*u+r[0]*v,d[1]*u+r[1]*v]};D.RA=RA;D.at=at;
+  const K={TY:13.5,H1:6.5,H2:10,RISE:7,SIG:-.3927,RT:8,PS:12.2,C0:13,C1:17.5,B0:22,B1:27,A0:32,A1:37.5,CLR:42,RIM:8,UT:70,UM:82},{TY,H1,H2,RISE,SIG,RT,PS,C0,C1,B0,B1,A0,A1,CLR,RIM,UT,UM}=K,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),pol=(a,r)=>[Math.sin(a)*r,Math.cos(a)*r];D.K=K;D.wrap=wrap;D.pol=pol;
   // le creux : le sol remonte vers le bois ; trois terrasses, un piton
   const hOut=r=>r<41?0:r<63?RIM*sm((r-41)/22):RIM;D.hOut=hOut;
-  D.hAt=(x,z)=>{const r=Math.hypot(x,z);if(r>=B1)return hOut(r);if(r>=B0)return H1*cl((B1-r)/(B1-B0));if(r>=C1)return H1;if(r>=C0)return H1+(H2-H1)*cl((C1-r)/(C1-C0));if(r>=PS)return H2;if(r>=RT)return x>0&&Math.abs(z)<2.25?H2+(TY-H2)*cl((PS-r)/(PS-RT)):H2;return TY};
-  D.phase=ST.b2===2?6:0;D.loops=0;D.seen=D.phase===6?3:0;D.map=0;D.ord=D.phase===6?[0,1,2]:[];D.rotN=0;D.aB=D.phase===6?PI/2:PI;D.aC=D.phase===6?PI/2:0;D.nk=D.phase===6?1:0;D.night=D.nk;D.ok=D.nk;D.openT=D.nk;D.up=false;D.hand=new THREE.Color(.62,.42,.36);D.gy=(x,z)=>D.up?TY+14.15:D.hAt(x,z);D.col=[];D.SH=[];D.intent=ST.intent2||'';D.caught=0;D.gA=0;
+  // la rue basse monte sans fin : douze volées de marches, puis une voûte, et l'on retombe à la porte
+  const NF=12,hA=a=>{let f=((a-SIG)/(2*PI))%1;if(f<0)f+=1;const s=f*NF,i=Math.floor(s);return RISE/NF*(i+cl((s-i-.42)/.16))};D.hA=hA;const SA=PI/2;D.SA=SA;
+  D.hAt=(x,z)=>{const r=Math.hypot(x,z),a=Math.atan2(x,z);if(r>=A1)return hOut(r);if(r>=A0)return hA(a)*(A1-r)/(A1-A0);if(r>=B1)return hA(a);if(r>=B0)return H1+(hA(SA)-H1)*cl((r-B0)/(B1-B0));if(r>=C1)return H1;if(r>=C0)return H1+(H2-H1)*cl((C1-r)/(C1-C0));if(r>=PS)return H2;if(r>=RT)return x>0&&Math.abs(z)<2.25?H2+(TY-H2)*cl((PS-r)/(PS-RT)):H2;return TY};
+  D.phase=ST.b2===2?6:0;D.loops=0;D.seen=D.phase===6?3:0;D.map=D.phase===6?3:0;D.ord=D.phase===6?[0,1,2]:[];D.rotN=0;D.aB=PI/2;D.aC=D.phase===6?PI/2:3*PI/2;D.nk=D.phase===6?1:0;D.night=D.nk;D.ok=D.nk;D.openT=D.nk;D.up=false;D.hand=new THREE.Color(.62,.42,.36);D.gy=(x,z)=>D.up?TY+14.15:D.hAt(x,z);D.col=[];D.SH=[];D.intent=ST.intent2||'';D.caught=0;D.gA=0;const DONE=D.phase===6;D.sealed=DONE?1:0;D.stairOn=DONE?1:0;D.vok=DONE?1:0;D.hasMap=DONE?1:0;D.BAR=[SA+1.05,SA-.95];
   // ---- lumière : un soir qui ne finit pas
   D.hemi=new THREE.HemisphereLight(0xff8a5a,0x3a1a14,2.1);S.add(D.hemi);D.dl=new THREE.DirectionalLight(0xff6a3a,1.9);S.add(D.dl);S.add(D.dl.target);D.amb=new THREE.AmbientLight(0x6a3a30,.7);S.add(D.amb);
   // ---- le ciel du premier niveau, pris dans un globe de verre
@@ -2026,16 +2028,23 @@ DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c1
    RS.forEach(r=>{for(let k=0;k<=N;k++){const a=k/N*2*PI;pos.push(Math.sin(a)*r,hOut(r),Math.cos(a)*r)}});
    for(let i=0;i<RS.length-1;i++)for(let k=0;k<N;k++){const a=i*(N+1)+k,b=a+N+1;idx.push(a,b,a+1,b,b+1,a+1)}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(pos.length/3*2),2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,GR);m.frustumCulled=false;S.add(m);
-   const disc=mesh(new THREE.CircleGeometry(37,72),CB,S,0,.02,0);disc.rotation.x=-PI/2;
+   // la rue basse : une rampe en spirale, coupée sous la voûte
+   {const N=360,gap=.122,RR=[26.2,B1,29.5,A0,34.5,A1],W=RR.length,pos=[],idx=[],uvs=[],ys=(a,r)=>r>A0?hA(a)*(A1-r)/(A1-A0):hA(a);
+    for(let k=0;k<=N;k++){const a=SIG+gap+(2*PI-2*gap)*k/N;for(const r of RR){pos.push(Math.sin(a)*r,ys(a,r)+.01,Math.cos(a)*r);uvs.push(r/2.2,a*29.5/2.2)}}
+    for(let k=0;k<N;k++)for(let i=0;i<W-1;i++){const p0=k*W+i,p1=p0+W;idx.push(p0,p0+1,p1,p0+1,p1+1,p1)}
+    const gq=new THREE.BufferGeometry();gq.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gq.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));gq.setIndex(idx);gq.computeVertexNormals();const nn=gq.attributes.normal;let dn=0;for(let i=0;i<nn.count;i++)dn+=nn.getY(i);if(dn<0){for(let i=0;i<idx.length;i+=3){const t=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=t}gq.setIndex(idx);gq.computeVertexNormals()}
+    const mq=new THREE.Mesh(gq,CB);mq.frustumCulled=false;S.add(mq)}
    const ter=(r,y,side)=>mesh(new THREE.CylinderGeometry(r,r,y,72,1),[side,CB,CB],S,0,y/2,0);ter(B0,H1,WAL);ter(C0,H2,WAL);ter(RT,TY,ROCK);
    mesh(new THREE.CylinderGeometry(RT+.05,RT+1,TY-H2,13,1,true),ROCKF,S,0,(TY+H2)/2,0);
-   for(const a of RA){const p=[],ix=[];let n=0;for(let u=36;u<=114;u+=2){const y=hOut(u)+.05,l=at(a,u,-2.3),r=at(a,u,2.3);p.push(l[0],y,l[1],r[0],y,r[1]);if(n){const o=(n-1)*2;ix.push(o,o+1,o+2,o+1,o+3,o+2)}n++}
-    const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g2.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(p.length/3*2),2));g2.setIndex(ix);g2.computeVertexNormals();const nn=g2.attributes.normal;for(let i=0;i<nn.count;i++)if(nn.getY(i)<0)nn.setXYZ(i,-nn.getX(i),-nn.getY(i),-nn.getZ(i));const m2=new THREE.Mesh(g2,DRT);m2.frustumCulled=false;S.add(m2)}}
+   for(const a of RA){const pos=[],uv=[],idx=[],A=5;let n=0;for(let u=33;u<=140;u+=.7){const y=hOut(u)+.07;for(let i=0;i<A;i++){const s=(i/(A-1)-.5)*RW,p=at(a,u,s);pos.push(p[0],y,p[1]);uv.push(s/4.2,u/4.2)}if(n)for(let i=0;i<A-1;i++){const p0=(n-1)*A+i,p1=n*A+i;idx.push(p0,p0+1,p1,p0+1,p1+1,p1)}n++}
+    const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g2.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g2.setIndex(idx);g2.computeVertexNormals();const m2=new THREE.Mesh(g2,pathMat(MP.map));m2.material.side=THREE.DoubleSide;m2.frustumCulled=false;S.add(m2);
+    // des cailloux et des touffes jetés sur les bords
+    {const N=150,im=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.16,0),MC,N),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),ps=new THREE.Vector3();for(let i=0;i<N;i++){const u=34+rn()*100,v=(rn()<.5?-1:1)*(1.3+rn()*1.9),p=at(a,u,v),s=.4+rn()*1.1;e.set(rn()*3,rn()*3,rn()*3);q.setFromEuler(e);m4.compose(ps.set(p[0],hOut(u)+.02,p[1]),q,sc.set(s,s*.6,s));im.setMatrixAt(i,m4)}im.frustumCulled=false;S.add(im)}}}
   // ---- le bois : les arbres du premier niveau, serrés tout autour
   {const K=TREEKIT,TT=[K.TYPES[0],K.TYPES[3],K.TYPES[4]],TD=[K.TYPES[5],K.TYPES[6]],L=[[],[],[],[],[]],EL=[[],[]],ER=[[],[]];
    const uv=(x,z,a)=>{const d=dir(a),r=rgt(a);return[x*d[0]+z*d[1],x*r[0]+z*r[1]]};
    // le tunnel d'une route : un motif qui se retrouve à l'identique quand on revient
-   const PAT=[],vmin=u=>u>60?0:3+(60-u)*.3;for(const s of[-1,1]){const pp=(u,v,sc)=>{if(v>=vmin(u))PAT.push([u,s*v,rn()*3|0,sc,rn()*6.28])};for(let u=44;u<UM;u+=1.7+rn()*.7)pp(u,3.1+rn()*.8,.75+rn()*.4);for(let u=44;u<UM;u+=2.3+rn())pp(u,5.4+rn()*1.8,.9+rn()*.5);for(let u=44;u<UM;u+=3+rn()*1.4)pp(u,8.6+rn()*2.6,1+rn()*.5)}
+   const PAT=[],vmin=u=>u>60?0:3+(60-u)*.3+(rn()-.5)*1.6;for(const s of[-1,1]){const pp=(u,v,sc)=>{if(v>=vmin(u))PAT.push([u,s*v,rn()*3|0,sc,rn()*6.28])};for(let u=44;u<UM;u+=1.7+rn()*.7)pp(u,2.9+rn()*1.4,.7+rn()*.5);for(let u=44;u<UM;u+=2.3+rn())pp(u,5.4+rn()*1.8,.9+rn()*.5);for(let u=44;u<UM;u+=3+rn()*1.4)pp(u,8.6+rn()*2.6,1+rn()*.5)}
    const FULL=PAT.concat(PAT.map(([u,v,ty,sc,ry])=>[2*UM-u,-v,ty,sc,ry+PI]));for(const s of[-1,1])for(let u=123;u<142;u+=1.5)for(let v=-11;v<=11;v+=2.2)if(rn()<.8)FULL.push([u+rn(),v+rn()*1.4,rn()*3|0,1+rn()*.5,rn()*6.28]);
    RA.forEach((a,ri)=>{for(const[u,v,ty,sc,ry]of FULL){const p=at(a,u,v);if(ri===1){(v<0?EL:ER)[ty===2?0:ty%2].push([p[0],p[1],sc,ry])}else L[ty].push([p[0],p[1],sc,ry])}});
    // la lisière, puis la forêt
@@ -2045,6 +2054,8 @@ DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c1
    const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),SC=new THREE.Vector3(),inst=(T,arr,par,dead)=>{if(!arr.length)return;const tm=new THREE.InstancedMesh(T.trunk,dead?K.MDead:K.MB,arr.length),fmm=T.fol?new THREE.InstancedMesh(T.fol,K.MF,arr.length):null;arr.forEach(([x,z,sc,ry],i)=>{E.set(0,ry,0);Q.setFromEuler(E);M.compose(V.set(x,hOut(Math.hypot(x,z)),z),Q,SC.set(sc,sc,sc));tm.setMatrixAt(i,M);fmm&&fmm.setMatrixAt(i,M)});tm.frustumCulled=false;par.add(tm);if(fmm){fmm.frustumCulled=false;par.add(fmm)}};
    TT.forEach((T,i)=>inst(T,L[i],S));TD.forEach((T,i)=>inst(T,L[3+i],S,true));
    D.eL=new THREE.Group();D.eR=new THREE.Group();S.add(D.eL);S.add(D.eR);[0,1].forEach(i=>{inst(TT[i?1:2],EL[i],D.eL);inst(TT[i?1:2],ER[i],D.eR)});
+   D.seal=new THREE.Group();S.add(D.seal);{const A=[[],[],[]];for(let u=56.5;u<63;u+=2.1+rn()*.5)for(let v=-3.4;v<=3.4;v+=1.5+rn()*.4){const p=at(RA[0],u+rn()*.8,v+(rn()-.5)*.5);A[rn()*3|0].push([p[0],p[1],.85+rn()*.45,rn()*6.28])}TT.forEach((T,i)=>inst(T,A[i],D.seal))}D.seal.visible=!!D.sealed;
+   D.log=new THREE.Group();{const p=at(RA[1],44.9);D.log.position.set(p[0],hOut(44.9),p[1]);D.log.rotation.y=RA[1]+PI/2+.12;S.add(D.log);const tr=mesh(new THREE.CylinderGeometry(.42,.5,8.2,9),K.MB,D.log,0,.42,0);tr.rotation.z=PI/2;for(const s of[-1,1]){const b=mesh(new THREE.CylinderGeometry(.08,.14,2.2,5),K.MB,D.log,s*2.2,1,.3*s);b.rotation.set(.5*s,0,.8*s)}mesh(new THREE.ConeGeometry(1.3,1.6,6),K.MF,D.log,3.6,1.1,.2)}
    // derrière la route de l'est : une lueur pâle, et une ligne d'eau
    const ht=pxCanvas(8,48,g=>{const gr=g.createLinearGradient(0,0,0,48);gr.addColorStop(0,'rgba(60,90,150,0)');gr.addColorStop(.55,'rgba(150,170,210,.5)');gr.addColorStop(.82,'rgba(255,226,190,1)');gr.addColorStop(.9,'rgba(255,244,226,1)');gr.addColorStop(.93,'rgba(120,150,200,.9)');gr.addColorStop(1,'rgba(40,60,110,.9)');g.fillStyle=gr;g.fillRect(0,0,8,48)});
    D.hor=mesh(new THREE.PlaneGeometry(520,150),new THREE.MeshBasicMaterial({map:ht,transparent:true,opacity:0,fog:false,depthWrite:false}),S,560,52,0);D.hor.rotation.y=-PI/2;D.hor.renderOrder=-7}
@@ -2084,18 +2095,29 @@ DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c1
     else if(o.board)for(const q of[-1,1]){B('shut',1.7,.16,.08,q*w*.22,1.7,z0-.02,0,0,.5);B('shut',1.7,.16,.08,q*w*.22,1.7,z0-.04,0,0,-.5)}};
    face(1,wf-.1);face(-1,wb)};
   D.hl=[];
-  const row=(par,N,r0,r1,y0,drop,skip,f3,board)=>{const rc=(r0+r1)/2,d=r1-r0,wf=2*r0*Math.sin(PI/N),wb=2*r1*Math.sin(PI/N)+.25;
-   for(let k=0;k<N;k++){const a=k/N*2*PI,sk=skip(k);if(sk===1)continue;house(a,y0,rc+(rn()-.5)*.3,d,wf,wb,drop,{fl:rn()<f3?3:2,ridge:rn()<.74?'r':'t',pl:['pl','pl','plW','plD'][rn()*4|0],sl:rn()<.3?'slate2':'slate',tilt:.012+rn()*.03,gate:sk===2,board});
+  const row=(par,N,r0,r1,y0,drop,skip,f3,board)=>{const yf=typeof y0==='function'?y0:()=>y0,df=typeof drop==='function'?drop:()=>drop;const rc=(r0+r1)/2,d=r1-r0,wf=2*r0*Math.sin(PI/N),wb=2*r1*Math.sin(PI/N)+.25;
+   for(let k=0;k<N;k++){const a=k/N*2*PI,sk=skip(k);if(sk===1)continue;house(a,yf(a),rc+(rn()-.5)*.3,d,wf,wb,df(a),{fl:rn()<f3?3:2,ridge:rn()<.74?'r':'t',pl:['pl','pl','plW','plD'][rn()*4|0],sl:rn()<.3?'slate2':'slate',tilt:.012+rn()*.03,gate:sk===2,board});
     if(k%3===1&&sk!==2){const h=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xffb060,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));h.scale.set(3.2,3.2,1);h.position.set(Math.sin(a)*(r0-.5),y0+2.4,Math.cos(a)*(r0-.5));par.add(h);D.hl.push(h)}}
    flush(par)};
   const stair=(par,r0,r1,y1,drop,w,walls)=>{const rc=(r0+r1)/2,d=r1-r0,B=hb(M4().compose(V1.set(0,y1,rc),QQ.setFromEuler(EE.set(0,PI,0,'XYZ')),V2.set(1,1,1))),n=Math.round(drop/.35);
    for(let i=0;i<n;i++){const yt=-drop+(i+1)*drop/n;B('step',w,yt+drop+.3,d/n+.02,0,(yt-drop-.3)/2,-d/2+(i+.5)*d/n)}
    if(walls){for(const s of[-1,1]){B('stone',2,drop+1.15,d+.4,s*(w/2+1),(1.15-drop)/2,0);B('beam',.24,3.1,.24,s*(w/2-.05),1.55,d/2-.3)}B('beam',w+.7,.26,.3,0,3.2,d/2-.3)}flush(par)};
-  D.rB=new THREE.Group();D.rC=new THREE.Group();S.add(D.rB);S.add(D.rC);
-  row(S,40,A0,A1,0,.5,k=>k===0||k===10||k===30?2:0,.45,true);
-  row(D.rB,28,B0,B1,H1,H1,k=>k===0?1:0,.5,false);stair(D.rB,B0,B1,H1,H1,2.9,true);
+  D.rB=new THREE.Group();D.rB.rotation.y=SA;D.rC=new THREE.Group();S.add(D.rB);S.add(D.rC);D.bPlug=new THREE.Group();D.bPlug.rotation.y=SA;D.bStair=new THREE.Group();D.bStair.rotation.y=SA;S.add(D.bPlug);S.add(D.bStair);
+  row(S,40,A0,A1,a=>hA(a),a=>hA(a)+.5,k=>k===0||k===10?2:k===37||k===38?1:0,.45,true);
+  row(D.rB,28,B0,B1,H1,H1,k=>k===0?1:0,.5,false);row(D.bPlug,28,B0,B1,H1,H1,k=>k===0?0:1,.5,false);stair(D.bStair,B0,B1,H1,H1-hA(SA),2.9,true);
   row(D.rC,16,C0,C1,H2,H2-H1,k=>k===0?1:0,.6,false);stair(D.rC,C0,C1,H2,H2-H1,2.9,true);
   {const g=new THREE.Group();g.rotation.y=PI/2;S.add(g);stair(g,RT,PS,TY,TY-H2,4.5,false)}
+  // les marches de la rue basse : douze volées
+  {const B=hb(M4());for(let i=0;i<NF;i++)for(let j=0;j<4;j++){const a0=SIG+(i+.42+j*.04)/NF*2*PI,am=a0+.02/NF*2*PI,top=RISE/NF*(i+(j+1)/4),bot=RISE/NF*i-.35,rr=29.5;B('step',rr*(.04/NF*2*PI)+.04,top-bot,5.7,Math.sin(am)*rr,(top+bot)/2,Math.cos(am)*rr,0,am,0)}flush(S)}
+  // la voûte : la rue s'y enfonce, et l'on en ressort à la porte
+  {const am=SIG,rc=29.5,ang=.128,B=hb(M4()),blk=new THREE.MeshBasicMaterial({color:0x000000,side:THREE.BackSide,fog:false});
+   for(const[s,y0]of[[1,3.4],[-1,RISE+3.4]]){const a=am+s*ang,x=Math.sin(a)*rc,z=Math.cos(a)*rc;B('stone',.7,15.2-y0,6.2,x,(y0+15.2)/2,z,0,a,0);B('beam',.9,.38,6.3,x,y0+.1,z,0,a,0);for(const q of[-1,1])B('beam',.5,y0+.4-(s>0?0:RISE),.4,x+Math.sin(a)*q*2.75,(y0+(s>0?0:RISE))/2,z+Math.cos(a)*q*2.75,0,a,0)}
+   B('plD',rc*2*ang+.6,4.6,6.4,Math.sin(am)*rc,12.9,Math.cos(am)*rc,0,am,0);B('slate',rc*2*ang+1.2,.2,7,Math.sin(am)*rc,15.35,Math.cos(am)*rc,0,am,0);
+   for(const q of[-1,1])B('beam',.25,4.4,.25,Math.sin(am+q*ang*.6)*(rc-3.25),12.9,Math.cos(am+q*ang*.6)*(rc-3.25),0,am,0);
+   {const ro=(A0+A1)/2,w=ro*2*.157;B('plW',w,15,A1-A0,Math.sin(am)*ro,7.4,Math.cos(am)*ro,0,am,0);B('slate',w+.4,.2,A1-A0+.8,Math.sin(am)*ro,15.1,Math.cos(am)*ro,0,am,0)}
+   flush(S);for(let i=0;i<3;i++){const a=am+(i-1)*ang*2/3,m=mesh(new THREE.BoxGeometry(rc*ang*2/3+.05,16,5.1),blk,S,Math.sin(a)*rc,6.8,Math.cos(a)*rc);m.rotation.y=a;m.renderOrder=-1}}
+  // la porte de l'est, fermée jusqu'à la fin
+  {const a=SA,ro=A1+.1,g=new THREE.Group();g.position.set(Math.sin(a)*ro,0,Math.cos(a)*ro);g.rotation.y=a;S.add(g);for(let i=-3;i<=3;i++)box(.16,3.2,.16,IRON,g,i*.52,1.6,0);for(const y of[.5,1.7,2.9])box(3.6,.12,.14,IRON,g,0,y,0);D.gateE=g}
   // ---- le beffroi, sur son piton, au centre
   const BZ=0;{const g=new THREE.Group();g.position.set(0,TY,BZ);S.add(g);box(7,1,7,STN,g,0,.5,0);box(6.4,20,6.4,WAL,g,0,10,0);for(const sx of[-1,1])for(const sz of[-1,1])box(.7,20,.7,STN,g,sx*3.2,10,sz*3.2);
    box(1.9,3,.2,WOOD,g,0,1.5,3.26);box(2.3,.3,.3,STN,g,0,3.15,3.3);for(const sx of[-1,1])box(.2,3,.3,STN,g,sx*1.05,1.5,3.3);
@@ -2117,23 +2139,22 @@ DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c1
   // ---- le maire, en haut, le globe à la main
   const tl=new THREE.TextureLoader(),tex=n=>{const t=tl.load('tex/'+n+'.webp');t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.LinearFilter;return t};
   const npc=(n,x,y,z,h,asp)=>{const m=new THREE.SpriteMaterial({map:tex(n),alphaTest:.05,transparent:true}),s=new THREE.Sprite(m);s.center.set(.5,0);s.scale.set(h*asp,h,1);s.position.set(x,y,z);S.add(s);return{s,m,h,asp,ph:rn()*6}};D.npc=[];
-  const NP={maire1:.454,maire2:.518,carto:.509,fille:.755,valet:.589,charp:.507};
+  const NP={maire1:.454,maire2:.518,carto:.509,fille:.755,valet:.589,charp:.507,reve:.375,des:.525,peste:.457,glob1:.277};
   D.may=npc('v_maire1',-1.9,TY+14.15,BZ+5.1,2.7,NP.maire1);D.may2=npc('v_maire2',-1.9,TY+14.15,BZ+5.1,2.7,NP.maire2);D.may2.m.opacity=D.phase===6?1:0;D.may.m.opacity=D.phase===6?0:1;D.npc.push(D.may,D.may2);
   {D.globe=new THREE.Group();S.add(D.globe);mesh(new THREE.SphereGeometry(.2,12,8),new THREE.MeshBasicMaterial({color:0xcfe4ee,transparent:true,opacity:.42}),D.globe);for(let i=0;i<5;i++)mesh(new THREE.BoxGeometry(.045,.05+rn()*.05,.045),new THREE.MeshBasicMaterial({color:0xc86a3a}),D.globe,Math.cos(i*1.25)*.08,-.08,Math.sin(i*1.25)*.08);D.gh=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xfff0d0,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));D.gh.scale.set(1.5,1.5,1);D.globe.add(D.gh);D.globe.position.set(-1.42,TY+16.25,BZ+5.3)}
   // ---- tout ce qu'on n'a jamais fini
-  {// le bateau sur cales, en travers de la rue basse
-   const ab=2.46,pb=pol(ab,29.5),g=new THREE.Group();g.position.set(pb[0],0,pb[1]);g.rotation.y=ab+PI/2;S.add(g);box(.3,.3,8.4,WOODL,g,0,1.05,0);for(let i=-3;i<=3;i++){const r=1.7*(1-Math.pow(Math.abs(i)/3.6,2))+.25,t=mesh(new THREE.TorusGeometry(r,.07,4,10,PI),WOODL,g,0,1.05+r,i*1.2);t.rotation.z=PI}for(const s of[-1,1])for(let k=0;k<2;k++){const p=box(.06,.34,6.6-k*1.4,WOODL,g,s*(.75+k*.5),1.35+k*.42,0);p.rotation.z=s*(.9-k*.25)}for(const z of[-2.6,2.6]){box(2.6,.2,.3,WOOD,g,0,.82,z);for(const s of[-1,1]){const l=box(.2,1,.2,WOOD,g,s*1,.42,z);l.rotation.z=s*.3}}box(.3,2.2,.3,WOODL,g,0,2.2,4.3).rotation.x=-.35;
-   for(const o of[-2.7,0,2.7]){const q=pol(ab+o/29.5,29.5);D.col.push([q[0],q[1],2.3])}
-   // la charrette chargée, sans cheval
-   const pc=pol(1.22,30.5),c=new THREE.Group();c.position.set(pc[0],0,pc[1]);c.rotation.y=1.22+PI/2-.2;S.add(c);box(2,.5,3.4,WOOD,c,0,1.05,0);for(const s of[-1,1]){const wh=cyl(.72,.72,.14,WOODL,c,s*1.12,.72,.5,10);wh.rotation.z=PI/2;const sh=box(.1,.1,2.8,WOOD,c,s*.6,.5,3);sh.rotation.x=.2}box(1.1,.8,1.1,WOODL,c,-.3,1.7,-.7);box(.9,.6,.9,WOODL,c,.4,1.6,.6);box(.7,.5,.7,WOOD,c,-.1,2.35,-.5);const sk=mesh(new THREE.SphereGeometry(.5,7,5),lam(0x8a7a5a),c,.2,2.1,.5);sk.scale.y=.7;D.col.push([pc[0],pc[1],1.9]);
-   // des tonneaux sur le parvis
-   for(const[a,r,h]of[[.72,6.7,1.1],[.86,7,.9],[.6,7.1,.7]]){const q=pol(a,r);cyl(.5,.45,h,WOODL,S,q[0],TY+h/2,q[1],9)}{const q=pol(.74,6.9);D.col.push([q[0],q[1],1.1])}
-   // une échelle posée contre rien, rue du milieu
-   {const q=pol(2.1,18.3),l=new THREE.Group();l.position.set(q[0],H1,q[1]);l.rotation.y=2.1+PI;S.add(l);const ld=new THREE.Group();ld.rotation.x=-.2;l.add(ld);for(const s of[-1,1])box(.08,4.4,.08,WOODL,ld,s*.3,2.2,0);for(let y=.5;y<4.3;y+=.5)box(.6,.06,.06,WOODL,ld,0,y,0)}
+  {// le bateau du charpentier, en travers de la rue des départs : il la coupe en deux
+   const ab=D.BAR[0],pb=pol(ab,19.75),g=new THREE.Group();g.position.set(pb[0],H1,pb[1]);g.rotation.y=ab+.42;g.scale.setScalar(.62);S.add(g);box(.3,.3,8.4,WOODL,g,0,1.05,0);for(let i=-3;i<=3;i++){const r=1.7*(1-Math.pow(Math.abs(i)/3.6,2))+.25,t=mesh(new THREE.TorusGeometry(r,.07,4,10,PI),WOODL,g,0,1.05+r,i*1.2);t.rotation.z=PI}for(const s of[-1,1])for(let k=0;k<2;k++){const p=box(.06,.34,6.6-k*1.4,WOODL,g,s*(.75+k*.5),1.35+k*.42,0);p.rotation.z=s*(.9-k*.25)}for(const z of[-2.6,2.6]){box(2.6,.2,.3,WOOD,g,0,.82,z);for(const s of[-1,1]){const l=box(.2,1,.2,WOOD,g,s*1,.42,z);l.rotation.z=s*.3}}box(.3,2.2,.3,WOODL,g,0,2.2,4.3).rotation.x=-.35;
+   // la charrette chargée, sans cheval, tournée vers la porte
+   const pc=pol(.82,30.7),c=new THREE.Group();c.position.set(pc[0],hA(.82),pc[1]);c.rotation.y=.82+PI/2-.2;S.add(c);box(2,.5,3.4,WOOD,c,0,1.05,0);for(const s of[-1,1]){const wh=cyl(.72,.72,.14,WOODL,c,s*1.12,.72,.5,10);wh.rotation.z=PI/2;const sh=box(.1,.1,2.8,WOOD,c,s*.6,.5,3);sh.rotation.x=.2}box(1.1,.8,1.1,WOODL,c,-.3,1.7,-.7);box(.9,.6,.9,WOODL,c,.4,1.6,.6);box(.7,.5,.7,WOOD,c,-.1,2.35,-.5);const sk=mesh(new THREE.SphereGeometry(.5,7,5),lam(0x8a7a5a),c,.2,2.1,.5);sk.scale.y=.7;D.col.push([pc[0],pc[1],1.9]);
+   // l'autre barrage : des malles bouclées depuis des années, des tonneaux, une échelle
+   {const b=D.BAR[1];for(const[da,r,w,h,d,y]of[[0,18.3,1.3,.8,.9,0],[.03,19.4,1.2,.9,.8,0],[-.02,20.4,1.4,.8,1,0],[.01,21.3,1.1,.7,.8,0],[.0,18.9,1,.7,.7,.8],[.02,20,1.2,.6,.8,.9],[-.01,21,1,.6,.7,.75]]){const q=pol(b+da,r),m=box(w,h,d,(r*7|0)%2?WOOD:WOODL,S,q[0],H1+y+h/2,q[1]);m.rotation.y=b+(r%1)*.6}
+    for(const[da,r,h]of[[.05,17.9,1.1],[-.05,21.6,.9]]){const q=pol(b+da,r);cyl(.5,.45,h,WOODL,S,q[0],H1+h/2,q[1],9)}}
+   {const q=pol(D.BAR[1]+.02,20.6),l=new THREE.Group();l.position.set(q[0],H1,q[1]);l.rotation.y=D.BAR[1]+PI;S.add(l);const ld=new THREE.Group();ld.rotation.x=-.2;l.add(ld);for(const s of[-1,1])box(.08,4.4,.08,WOODL,ld,s*.3,2.2,0);for(let y=.5;y<4.3;y+=.5)box(.6,.06,.06,WOODL,ld,0,y,0)}
    // le banc de la voyageuse, porte du couchant
-   {const a=3*PI/2+.2,q=pol(a,31.4),b=new THREE.Group();b.position.set(q[0],0,q[1]);b.rotation.y=a+PI;S.add(b);box(3,.1,.6,WOODL,b,0,.55,0);for(const s of[-1,1])box(.12,.55,.5,WOOD,b,s*1.3,.27,0);box(3,.5,.08,WOODL,b,0,1,-.3)}
-   // la table de la cartographe, rue du milieu
-   const at_=3.49,pt=pol(at_,20.9),tb=new THREE.Group();tb.position.set(pt[0],H1,pt[1]);tb.rotation.y=at_+PI/2;S.add(tb);box(2.4,.1,1.3,WOODL,tb,0,1,0);for(const sx of[-1,1])for(const sz of[-1,1])box(.1,1,.1,WOOD,tb,sx*1.05,.5,sz*.5);D.mc=document.createElement('canvas');D.mc.width=48;D.mc.height=28;D.mt=new THREE.CanvasTexture(D.mc);D.mt.magFilter=D.mt.minFilter=THREE.NearestFilter;D.mt.colorSpace=THREE.SRGBColorSpace;D.mt.generateMipmaps=false;const mp=mesh(new THREE.PlaneGeometry(2,1.16),new THREE.MeshBasicMaterial({map:D.mt}),tb,0,1.07,0);mp.rotation.x=-PI/2;D.col.push([pt[0],pt[1],1.3])}
+   {const a=3*PI/2+.2,q=pol(a,31.4),b=new THREE.Group();b.position.set(q[0],hA(a),q[1]);b.rotation.y=a+PI;S.add(b);box(3,.1,.6,WOODL,b,0,.55,0);for(const s of[-1,1])box(.12,.55,.5,WOOD,b,s*1.3,.27,0);box(3,.5,.08,WOODL,b,0,1,-.3)}
+   // la table de la cartographe, dans la rue basse
+   const at_=3.02,pt=pol(at_,29.0),tb=new THREE.Group();tb.position.set(pt[0],hA(at_),pt[1]);tb.rotation.y=at_+PI/2;S.add(tb);box(2.4,.1,1.3,WOODL,tb,0,1,0);for(const sx of[-1,1])for(const sz of[-1,1])box(.1,1,.1,WOOD,tb,sx*1.05,.5,sz*.5);D.mc=document.createElement('canvas');D.mc.width=48;D.mc.height=28;D.mt=new THREE.CanvasTexture(D.mc);D.mt.magFilter=D.mt.minFilter=THREE.NearestFilter;D.mt.colorSpace=THREE.SRGBColorSpace;D.mt.generateMipmaps=false;const mp=mesh(new THREE.PlaneGeometry(2,1.16),new THREE.MeshBasicMaterial({map:D.mt}),tb,0,1.07,0);mp.rotation.x=-PI/2;D.col.push([pt[0],pt[1],1.3])}
   // la carte : trois anneaux, et des escaliers qui ne sont jamais où elle les a tracés
   D.drawMap=()=>{const g=D.mc.getContext('2d'),has=i=>D.ord.slice(0,D.map).includes(i),cx=23,cy=14,px=(a,r,c)=>{g.fillStyle=c;g.fillRect(Math.round(cx+Math.sin(a)*r),Math.round(cy+Math.cos(a)*r*.86),1,1)};
    g.fillStyle='#d8c8a0';g.fillRect(0,0,48,28);g.fillStyle='#bca880';g.fillRect(0,0,48,1);g.fillRect(0,27,48,1);
@@ -2147,42 +2168,61 @@ DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c1
   D.signs=[];{const mk=(txt)=>pxCanvas(48,12,g=>{g.fillStyle='#6a4a2a';g.fillRect(0,0,42,12);for(let i=0;i<6;i++)g.fillRect(42+i,i,1,12-i*2);g.fillStyle='#3a2616';g.fillRect(0,0,42,1);g.fillRect(0,11,42,1);g.fillStyle='#e8d8b0';g.font='bold 8px monospace';g.textBaseline='middle';g.fillText(txt,3,6.5)});const t0=mk('VILLAGE');
    RA.forEach((a,i)=>{const p=at(a,40.3,3.1),g=new THREE.Group();g.position.set(p[0],0,p[1]);g.rotation.y=a;S.add(g);box(.16,2.9,.16,WOOD,g,0,1.45,0);const pl=mesh(new THREE.PlaneGeometry(1.7,.42),new THREE.MeshLambertMaterial({map:t0,transparent:true,alphaTest:.5,side:THREE.DoubleSide}),g,0,2.5,.1);pl.rotation.y=PI/2;D.signs.push({pl,t1:mk(['LE BOIS','LA MER','LA CRETE'][i]),a})})}
   // ---- les habitants
-  const pv=pol(.1,30.5),pf=pol(3*PI/2+.17,30.9),pca=pol(3.585,20.7),pch=pol(2.2,30.3);
-  D.val=npc('v_valet',pv[0],0,pv[1],2.55,NP.valet);D.car=npc('v_carto',pca[0],H1,pca[1],1.95,NP.carto);D.cha=npc('v_charp',pch[0],0,pch[1],2.1,NP.charp);D.fil=npc('v_fille',pf[0],0,pf[1],1.5,NP.fille);D.npc.push(D.val,D.car,D.cha,D.fil);for(const q of[pv,pca,pch])D.col.push([q[0],q[1],.7]);
-  const VAL='Le Valet de bâtons';
+  const pca=pol(3.13,27.75),pf=pol(3*PI/2+.17,30.9),prr=pol(1.5,31.2),pdd=pol(2.32,27.9),pv=pol(SA+.22,19.6),pch=pol(D.BAR[0]-.14,19.1);
+  D.car=npc('v_carto',pca[0],hA(3.13),pca[1],1.95,NP.carto);D.fil=npc('v_fille',pf[0],hA(3*PI/2+.17),pf[1],1.5,NP.fille);D.rev=npc('v_reve',prr[0],hA(1.5),prr[1],2.0,NP.reve);D.des=npc('v_des',pdd[0],hA(2.32),pdd[1],2.05,NP.des);
+  D.val=npc('v_valet',pv[0],H1,pv[1],2.55,NP.valet);D.cha=npc('v_charp',pch[0],H1,pch[1],2.1,NP.charp);D.wk={a:.9,n:npc('v_peste',0,0,0,2.05,NP.peste),stop:0};
+  D.npc.push(D.car,D.fil,D.rev,D.des,D.val,D.cha,D.wk.n);for(const q of[pca,prr,pdd,pv,pch])D.col.push([q[0],q[1],.6]);
+  const VAL='Le Valet de bâtons',CAR='La cartographe',tk=k=>{D.talk[k]=(D.talk[k]||0)+1;return D.talk[k]};D.talk={};
+  // le premier cercle : ceux qui partent, et ne partent pas
+  D.ints.push({x:pol(3.13,29)[0],z:pol(3.13,29)[1],r:2.9,label:()=>'Parler à la cartographe',act:async()=>{
+    if(D.phase===6){await say(CAR,["Je refais tout. En plus grand."]);return}
+    if(D.stairOn){if(!D.cs){D.cs=1;await say(CAR,["Tu l'as vu ? L'escalier est revenu.","Il fallait que quelqu'un parte vraiment, je crois. Pas seulement en parler.","Monte. Moi, je le dessine avant qu'il reparte."]);if(!D.hasMap){D.hasMap=1;await say(CAR,["Et prends ma carte. Elle s'arrête aux arbres. Toi, tu verras peut-être plus loin."])}}else await say(CAR,["Monte. Le cœur est au-dessus."]);return}
+    if(!D.hasMap){await say(CAR,["Tu viens d'en bas ? Alors dis-moi : tu l'as vu, l'escalier ?","Il y en a toujours eu un, ici, pour monter au cœur du village. Je l'ai dessiné cent fois.","Il a disparu. Personne n'en parle. Ils montent, ils montent, ils se retrouvent à la porte, et personne ne s'en soucie.","Tiens, prends ma carte. Elle s'arrête aux arbres, comme tout le reste."]);D.hasMap=1;D.phase=Math.max(D.phase,1);toast("La cartographe t'a donné sa carte.",3600);return}
+    await say(CAR,["Toujours pas d'escalier. Regarde-les : ils ne le cherchent même plus."])}});
+  D.iFil={x:pf[0],z:pf[1],r:2.6,label:()=>'Parler à la voyageuse',act:()=>say('La voyageuse',D.phase===6?["Je pars.","Cette fois, je ne dis au revoir à personne."]:tk('f')<2?["J'ai fait mes adieux à tout le monde.","Ils étaient émus. Ils m'ont dit : à demain."]:["Ma malle est prête. Elle est prête depuis longtemps."])};D.ints.push(D.iFil);
+  D.ints.push({x:prr[0],z:prr[1],r:2.6,label:()=>'Parler à la rêveuse',act:()=>say('La rêveuse',tk('r')<2?["J'ai un rêve. Mais je m'en vais.","Un oiseau qui chante dans une langue qu'on ne parle pas ici. Je vais l'entendre. Bientôt."]:["Tu as entendu ? … Non. Ce n'était rien."])});
+  D.ints.push({x:pdd[0],z:pdd[1],r:2.6,label:()=>'Parler au joueur de dés',act:()=>say('Le joueur de dés',tk('d')<2?["Une dernière partie, et je pars.","La chance, faut savoir la quitter quand elle est chaude."]:["Six ! Tu vois ? C'est un signe. Je reste encore ce soir."])});
+  D.iWk={x:0,z:0,r:2.3,label:()=>D.wk.n.m.opacity>.5?'Parler au marcheur':null,act:async()=>{D.wk.stop=1;await say('Le marcheur',tk('w')<2?["La grande peste est arrivée. J'aurais dû partir plus tôt.","La porte est juste là. Je la vois. Je marche, je marche…"]:["Pardon. Je suis pressé. Je pars."]);D.wk.stop=0}};D.ints.push(D.iWk);
+  // le deuxième cercle : la rue des départs, les cartes sur les murs
   D.iVal={x:pv[0],z:pv[1],r:2.8,label:()=>'Parler au Valet',act:async()=>{
-    if(D.phase===0){await say(VAL,["Bienvenue. On descend ici sans peine.","Remonter, c'est une autre histoire. Trois portes, trois routes : prends celle que tu veux, tu verras."]);return}
-    if(D.phase===1){await say(VAL,["Tu vois. Trois routes, un seul creux.","Là-haut, le maire tient le village dans un globe de verre. Quand il a peur, il le tourne : les terrasses glissent, les escaliers changent de place.","Il a fait éteindre les trois fanaux, un par terrasse. Sans eux, plus personne ne voit par-dessus le bois.","Ta flamme peut les rallumer. Mais une flamme sans phrase s'éparpille.","Dis-moi ce que tu viens faire. Une phrase, au présent. Pas un souhait : un acte."]);
-     const v=await ask(VAL,"Ton intention, en une phrase, au présent.",["J'ouvre un chemin hors du village.","Je rallume ce qui s'est éteint.","Je vois ce qu'il y a derrière les arbres."]);D.intent=v;ST.intent2=v;save();
-     await say(VAL,[`« ${v} »`,"Garde-la en tête. Redis-la devant chaque fanal, avant de tendre la main.","Le premier est dans la rue basse. Les autres sont plus haut : les escaliers passent entre les maisons.","Et méfie-toi du phare. Tant que tu ne voulais rien, il ne te voyait pas. Maintenant, il te cherche : ne reste pas dans un escalier quand son faisceau passe."]);D.phase=2;toast("Trois fanaux éteints, un par terrasse. Ta flamme doit être allumée.",5200);return}
-    if(D.phase<4){await say(VAL,D.seen<3?[`Il t'en reste ${3-D.seen}. Plus tu montes, plus ils portent loin.`,"Quand tu en rallumes un, il le sent. Ne t'étonne pas si les rues glissent."]:["Les trois brûlent. Va voir la cartographe, rue du milieu : elle n'a jamais eu autant à dessiner."]);return}
-    if(D.phase<6){await say(VAL,["Le beffroi est tout en haut, et le phare tourne.","Monte quand le faisceau vient de passer. S'il te prend, il tournera le globe."]);return}
+    if(!D.vok){await say(VAL,["Tu es monté. Peu y arrivent : il faut d'abord accepter de ne plus redescendre par où l'on est venu.","Ici, tout le monde prépare un départ. Les malles sont bouclées depuis des années.","Une volonté sans direction tourne en rond. C'est tout ce village.","Dis-moi où tu vas. Une phrase, au présent. Pas un souhait : un acte."]);
+     const v=await ask(VAL,"Ton intention, en une phrase, au présent.",["J'ouvre un chemin hors du village.","Je monte jusqu'au cœur.","Je vois ce qu'il y a derrière les arbres."]);D.intent=v;ST.intent2=v;save();
+     await say(VAL,[`« ${v} »`,"Maintenant, regarde les cartes clouées aux murs. Chacune dessine le village autrement.","Touche-en une, et le maire tournera son globe pour que le village lui ressemble.","Choisis celle qui pointe où tu vas. Pas celle qui te rassure."]);if(!D.hasMap){D.hasMap=1;await say(VAL,["Et prends ça. La cartographe l'a laissée pour toi."])}D.vok=1;D.phase=Math.max(D.phase,3);toast("Trois cartes sur les murs de la rue : celle du maire, celle du charpentier, celle de la cartographe.",5600);return}
+    if(D.phase<4){await say(VAL,["Le cœur est au-dessus : trois fanaux éteints, sur le parvis.","Là-haut, le phare te cherchera. Ceux qui tiennent un globe ne bougent plus : cache-toi derrière eux."]);return}
+    if(D.phase<6){await say(VAL,["Le beffroi est ouvert. Va."]);return}
     await say(VAL,["Tu as dit une phrase, et tu l'as tenue jusqu'en haut. C'est tout le secret, au début.","Les escaliers sont alignés. La rue descend droit vers la mer. Je t'y retrouverai."])}};D.ints.push(D.iVal);
-  D.ints.push({x:pca[0],z:pca[1],r:2.8,label:()=>D.seen>D.map?'Raconter ce que tu as vu':'Parler à la cartographe',act:async()=>{const N='La cartographe';
-    if(D.phase===6){await say(N,["Je refais tout. En plus grand."]);return}
-    if(D.seen>D.map){const Lg=[["Une rivière, à l'est ? Attends. Je la trace.","C'est la première fois que mon trait dépasse les arbres."],["Une crête, et un chemin de pierres. Je la trace aussi.","Chaque fanal que tu rallumes agrandit ma feuille."],["De l'eau. Jusqu'au bord de la feuille.","Alors le monde ne s'arrête pas au bois."]];while(D.map<D.seen){await say(N,Lg[D.ord[D.map]]);D.map++;D.drawMap();tone([523.3,659.3,784],'sine',1.2,.05,.12)}
-     if(D.map>=3&&D.phase<4){await say(N,["Elle est finie. C'est la première carte entière de ce village.","Porte-la au maire. Il ne croit que ce qu'il tient dans sa main.","Le beffroi est en haut du piton. Son phare ne te laissera pas approcher. Fais-le quand même."]);D.phase=4;toast("Tu portes la carte. Le beffroi est tout en haut : gare au phare.",5200)}return}
-    await say(N,D.phase>=4?["Va. Il est là-haut."]:["Mes cartes s'arrêtent aux arbres.","Et dès que j'ai fini de tracer une rue, il tourne son globe. Regarde : les escaliers ne sont jamais là où je les ai mis."])}});
   D.ints.push({x:pch[0],z:pch[1],r:2.8,label:()=>'Parler au charpentier',act:()=>say('Le charpentier',D.phase===6?["Par où, la mer ? Tout droit, en bas des marches ?","Dix ans de travail. Aide-moi à pousser, un de ces jours."]:["Dix ans que je le construis. Il barre la rue, je sais.","Il ne lui manque que la mer."])});
-  D.iFil={x:pf[0],z:pf[1],r:2.6,label:()=>'Parler à la voyageuse',act:()=>say('La voyageuse',D.phase===6?["Je pars.","Cette fois, c'est le bon jour."]:["Je pars demain.","Je dis ça tous les jours."])};D.ints.push(D.iFil);
+  // les trois cartes : chacune met l'escalier du cœur ailleurs
+  {const MAPS=[{n:'La carte du maire',a:SA-.55,t:3*PI/2,k:0},{n:'La carte du charpentier',a:SA+.38,t:D.BAR[0]+.3,k:1},{n:'La carte de la cartographe',a:SA+.82,t:SA+.55,k:2}];
+   const draw=(M)=>pxCanvas(48,48,q=>{const cx=24,cy=24,P2=(a,r,c,w=1)=>{q.fillStyle=c;q.fillRect(Math.round(cx+Math.sin(a)*r-w/2),Math.round(cy-Math.cos(a)*r-w/2),w,w)};
+     q.fillStyle=M.k===0?'#cdb890':M.k===1?'#c8ad84':'#dccca4';q.fillRect(0,0,48,48);q.fillStyle=M.k===0?'#8a6a20':'#6a4a2a';q.fillRect(0,0,48,2);q.fillRect(0,46,48,2);q.fillRect(0,0,2,48);q.fillRect(46,0,2,48);
+     const ink=M.k===1?'#5a3a1a':'#3a2a1a';for(let a=0;a<6.29;a+=.05){P2(a,20,ink);if(Math.abs(wrap(a-SA))>.12)P2(a,15,ink);if(Math.abs(wrap(a-M.t))>.2)P2(a,10,ink)}
+     for(let r=6;r<=6;r++)for(let a=0;a<6.29;a+=.12)P2(a,r,'#6a5a4a');for(const b of D.BAR)for(let r=11;r<15;r++)P2(b,r,'#7a4a1a',2);
+     for(let r=10;r<16;r++)P2(M.t,r,'#b02a18',2);P2(SA,17.5,'#2a5a8a',2);P2(M.a,12.6,'#2a2a2a',3);
+     if(M.k===0){q.fillStyle='#b8902a';q.fillRect(21,3,7,3);q.fillRect(21,1,1,2);q.fillRect(24,1,1,2);q.fillRect(27,1,1,2)}if(M.k===1){q.fillStyle='#5a3a1a';q.fillRect(35,37,8,2);q.fillRect(37,35,1,2)}});
+   for(const M of MAPS){const ro=B0-.12,x=Math.sin(M.a)*ro,z=Math.cos(M.a)*ro,g=new THREE.Group();g.position.set(x,H1+1.75,z);g.rotation.y=M.a+PI;S.add(g);box(1.25,1.25,.06,WOODD,g,0,0,-.03);mesh(new THREE.PlaneGeometry(1.1,1.1),new THREE.MeshLambertMaterial({map:draw(M)}),g,0,0,.02);for(const[sx,sy]of[[-1,1],[1,1],[-1,-1],[1,-1]])box(.06,.06,.06,IRON,g,sx*.48,sy*.48,.04);
+    const ix=Math.sin(M.a)*(ro-1.4),iz=Math.cos(M.a)*(ro-1.4);D.ints.push({x:ix,z:iz,r:2,label:()=>D.up||D.tr?null:M.n,act:async()=>{if(!D.vok){toast("Une carte clouée au mur. Le Valet t'attend, un peu plus loin.",3600);return}if(Math.abs(wrap(D.aC-M.t))<.02){toast("Le village ressemble déjà à cette carte.",3000);return}
+     busy=true;await say('',[M.k===0?"Le dessin est soigné, doré sur les bords. Le village y tient tout entier, bien rangé autour du beffroi.":M.k===1?"Un trait épais, d'homme de chantier. Dans un coin, un petit bateau.":"Un trait fin, sûr. Une étoile marque l'endroit où tu te tiens."]);busy=true;await D.turn(M.t);busy=false;
+     toast(M.k===2?"L'escalier du cœur s'est arrêté de ton côté.":M.k===1?"L'escalier est là… juste derrière le bateau.":"Le village est revenu comme le maire l'aime : l'escalier est de l'autre côté.",5200)}})}}
+  // le troisième cercle : ceux qui tiennent un globe, figés, face au beffroi
+  D.HOLD=[[SA+1.22,10.3,1,1.92],[SA+2.35,10.5,-1,2.05],[SA+3.45,10.2,1,1.85],[SA+4.55,10.4,-1,1.98]].map(([a,r,fx,h],i)=>{const p=pol(a,r),q=npc('v_glob1',p[0],H2,p[1],h,NP.glob1);q.fx=fx;q.tc=new THREE.Color(...[[1,1,1],[.85,.95,1.05],[1.05,.9,.85],[.9,1,.9]][i]);D.npc.push(q);D.col.push([p[0],p[1],.55]);
+   D.ints.push({x:Math.sin(a)*(r+1.3),z:Math.cos(a)*(r+1.3),r:1.8,label:()=>'Un habitant figé',act:()=>say('',[["Il ne te voit pas. Il regarde le beffroi, le globe levé, comme on lève une lanterne dans le noir.","Dans son globe, un village minuscule. Le même. Il tourne quand l'autre tourne."],["Elle respire à peine. Elle a confié quelque chose au maire, un jour, et ne l'a jamais repris."],["Ses bras tremblent. Il ne baissera pas son globe : on ne lui a pas dit qu'il pouvait."],["Personne ici ne te regarde. C'est pour ça que le phare ne te voit pas, derrière eux."]][i])});return{a,r}});
   D.ints.push({x:0,z:BZ+4.4,r:2.6,label:()=>D.up?null:D.phase===4?'Monter au beffroi':D.phase>=5?'Monter au balcon':'Frapper à la porte',act:async()=>{if(D.phase<4){toast("Le maire ne reçoit pas.",3000);return}D.phase=Math.max(5,D.phase);busy=true;fadeEl.style.opacity=1;await wait(800);D.up=true;P.x=.6;P.z=BZ+5;P.yaw=-PI*.78;P.pitch=-.05;fadeEl.style.opacity=0;await wait(700);busy=false;if(D.phase===5)toast("En haut. Tout le village tient dans le regard.",4200)}});
   D.ints.push({x:2.6,z:BZ+4.3,r:1.6,label:()=>D.up&&!D.fin?'Redescendre':null,act:async()=>{busy=true;fadeEl.style.opacity=1;await wait(700);D.up=false;P.x=0;P.z=BZ+6.3;P.yaw=PI;fadeEl.style.opacity=0;await wait(600);busy=false}});
-  D.ints.push({x:-.4,z:BZ+5,r:2.4,label:()=>D.up&&D.phase===5&&!D.fin?'Tendre la carte':null,act:()=>D.finale()});
+  D.ints.push({x:-.4,z:BZ+5,r:2.4,label:()=>D.up&&D.phase===5&&!D.fin?'Tendre la carte':null,act:async()=>{if(!D.hasMap){toast("Tu n'as rien à lui tendre. La cartographe, en bas, avait une carte.",4200);return}D.finale()}});
   // ---- les trois fanaux, un par terrasse
   const shT=pxCanvas(24,48,g=>{g.fillStyle='#000';for(let y=0;y<48;y++){let w;if(y<3)w=2+y;else if(y<12)w=5+(y<8?1:0);else if(y<16)w=8+(y-12)*.6;else w=7+Math.sin(y*.5)*1.2+(y>40?(y-40)*.5:0);g.fillRect(12-Math.round(w),y,2*Math.round(w),1)}});
   D.mkSh=(x,z)=>{const g=new THREE.Group(),b=new THREE.Sprite(new THREE.SpriteMaterial({map:shT,color:0x000000,transparent:true,depthWrite:false,fog:false}));b.scale.set(1.7,3.4,1);b.position.y=1.7;g.add(b);const e=[0,1].map(()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:haloT,color:0xffd8a0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));s.scale.set(.2,.2,1);g.add(s);return s});g.position.set(x,0,z);S.add(g);D.SH.push({g,b,e,t:0,cd:0,dead:0,ph:rn()*6})};
   const SEEN=[["La lumière passe au ras des toits et entre dans le bois.","Derrière les arbres, le sol redescend. Au fond, une rivière, qui coule vers l'est. Elle a toujours été là."],["D'ici, la lumière porte plus loin.","Derrière les arbres, une crête. Un vieux chemin de pierres la suit. Quelqu'un l'a pavé, il y a longtemps, pour qu'on s'en aille."],["De la plus haute terrasse, la lumière passe par-dessus tout le bois.","Très loin, une ligne claire. Ce n'est pas le ciel. C'est de l'eau."]];
-  D.lan=[[4.1,27.85,0],[4.89,18.35,H1],[PI,8.85,H2]].map(([a,rr,y],i)=>{const p=dir(a),x=p[0]*rr,z=p[1]*rr,g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=a+PI/2;S.add(g);cyl(.3,.4,.5,STN,g,0,.25,0,7);cyl(.07,.09,3.2,IRON,g,0,2.1,0,6);box(.9,.08,.08,IRON,g,.4,3.6,0);const gm=new THREE.MeshBasicMaterial({color:0x1a1412});box(.46,.62,.46,gm,g,.8,3.2,0);mesh(new THREE.ConeGeometry(.42,.34,4),IRON,g,.8,3.68,0).rotation.y=PI/4;
+  D.lan=[[SA+1.78,11.6,H2],[SA+2.9,11.6,H2],[SA+4.02,11.6,H2]].map(([a,rr,y],i)=>{const p=dir(a),x=p[0]*rr,z=p[1]*rr,g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=a+PI/2;S.add(g);cyl(.3,.4,.5,STN,g,0,.25,0,7);cyl(.07,.09,3.2,IRON,g,0,2.1,0,6);box(.9,.08,.08,IRON,g,.4,3.6,0);const gm=new THREE.MeshBasicMaterial({color:0x1a1412});box(.46,.62,.46,gm,g,.8,3.2,0);mesh(new THREE.ConeGeometry(.42,.34,4),IRON,g,.8,3.68,0).rotation.y=PI/4;
     const h=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xffb060,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));h.scale.set(8,8,1);h.position.set(.8,3.2,0);g.add(h);const l=new THREE.PointLight(0xffa850,0,30,1.5);l.position.set(x,y+3.4,z);S.add(l);
     // ce que le fanal montre : une file de lueurs qui passe par-dessus les toits et s'enfonce dans le bois
     const tr=[];for(let k=1;k<=9;k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:haloT,color:0xffd090,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));const q=38+k*5;s.position.set(p[0]*q+Math.sin(k*1.7)*1.4,hOut(q)+5+k*1.3+y,p[1]*q+Math.cos(k*1.3)*1.4);s.scale.set(2,2,1);S.add(s);tr.push(s)}
     D.col.push([x,z,.7]);const L={i,x,z,y,a,rr,gm,h,l,tr,lit:D.phase===6,k:D.phase===6?1:0,sp:false};
-    D.ints.push({x:p[0]*(rr+1.2),z:p[1]*(rr+1.2),r:2.5,label:()=>L.lit?null:D.phase<2?'Un fanal éteint':'Rallumer le fanal',act:async()=>{if(D.phase<2){toast("Froid depuis des années. Tu ne sais pas encore quoi lui dire.",3800);return}if(!FLAME.on||FLAME.away>0){toast("Il te faut ta flamme allumée.",3000);return}if(D.SH.some(s=>!s.dead)){toast("Pas tant que les ombres sont là.",3000);return}
-      busy=true;await say('',[`« ${D.intent} »`]);busy=true;L.lit=true;sfxNoise(.5,900,2600,.12);tone([[392,587.3],[440,659.3],[493.9,740]][D.seen%3],'sine',2.6,.07,.2);await wait(1500);await say('',SEEN[i]);D.ord.push(i);D.seen++;busy=true;await wait(700);await D.turn();busy=false;toast(D.seen<3?`Fanal ${D.seen} sur 3. Raconte à la cartographe ce que tu as vu.`:"Les trois brûlent. La cartographe attend, rue du milieu.",5000)}});return L});
-  {const q=at(RA[2],40.4,-3.2),x=q[0],z=q[1],g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=RA[2];S.add(g);cyl(.3,.4,.5,STN,g,0,.25,0,7);const po=cyl(.07,.09,2.2,IRON,g,0,1.4,0,6);po.rotation.z=.3;box(.4,.5,.4,IRON,g,.9,.25,.3).rotation.set(.4,.6,1.2);cyl(.05,.06,2,WOODL,g,-1,1,.4,6);D.col.push([x,z,.8]);
-   D.ints.push({x:x+1.3,z:z,r:2.6,label:()=>'Regarder la lanterne brisée',act:()=>say('',["Le verre est en morceaux. À côté, un bâton planté, avec un nom gravé qu'on a gratté.","C'est par cette porte que quelqu'un est parti. Il n'est pas revenu."])})}
+    D.ints.push({x:p[0]*(rr-1.2),z:p[1]*(rr-1.2),r:2.5,label:()=>L.lit?null:D.phase<3?'Un fanal éteint':'Rallumer le fanal',act:async()=>{if(D.phase<3){toast("Froid depuis des années. Tu ne sais pas encore quoi lui dire.",3800);return}if(!FLAME.on||FLAME.away>0){toast("Il te faut ta flamme allumée.",3000);return}if(D.SH.some(s=>!s.dead)){toast("Pas tant que les ombres sont là.",3000);return}
+      busy=true;await say('',[`« ${D.intent} »`]);busy=true;L.lit=true;sfxNoise(.5,900,2600,.12);tone([[392,587.3],[440,659.3],[493.9,740]][D.seen%3],'sine',2.6,.07,.2);await wait(1500);await say('',SEEN[i]);D.ord.push(i);D.seen++;busy=true;await wait(700);D.map=D.seen;D.drawMap();await D.turn();busy=false;if(D.seen>=3){D.phase=Math.max(D.phase,4)}toast(D.seen<3?`Fanal ${D.seen} sur 3. Sur ta carte, le trait dépasse les arbres.`:"Les trois brûlent. Ta carte est finie, et la porte du beffroi s'est entrouverte.",5600)}});return L});
   // ---- le globe tourne : les terrasses glissent l'une contre l'autre, le ciel suit
-  D.turn=async()=>{D.rotN++;const first=D.rotN===1;D.tr={t0:D.t,b0:D.aB,b1:D.aB+PI/4,c0:D.aC,c1:D.aC-PI/4,s0:D.skyA,s1:D.skyA0+D.rotN*PI/4,dur:4.6};if(first)D.fg=D.t;tone([98,98.6,147],'sine',5.5,.11,.02);sfxNoise(4.2,90,60,.16,.5);SHAKE.a=Math.max(SHAKE.a,.07);await wait(4700);if(first)toast("Le ciel a glissé. Les terrasses ont tourné : les escaliers ne sont plus au même endroit.",5200)};
+  D.turn=async(tg)=>{D.rotN++;const first=D.rotN===1,c1=tg==null?D.aC:D.aC+wrap(tg-D.aC);D.tr={t0:D.t,b0:D.aB,b1:D.aB,c0:D.aC,c1,s0:D.skyA,s1:D.skyA0+D.rotN*PI/4,dur:4.6};if(first)D.fg=D.t;tone([98,98.6,147],'sine',5.5,.11,.02);sfxNoise(4.2,90,60,.16,.5);SHAKE.a=Math.max(SHAKE.a,.07);await wait(4700);if(first)toast("Le ciel a glissé avec le globe du maire.",4200)};
   // ---- la fin : il pose le globe
   D.finale=async()=>{D.fin=1;D.camT={yaw:Math.atan2(-(-1.9-P.x),-((BZ+5.1)-P.z)),pitch:.1};
    await say('Le maire',["Tu as rallumé les fanaux. Je l'ai vu d'ici. J'ai tourné, tourné. Tu montais quand même.","Mon fils est parti par la porte du couchant. Depuis, je tiens ce globe pour que plus personne ne s'en aille.","Qu'est-ce que tu me tends ? … Une rivière. Une crête. Et ça ?","La mer. Elle était là depuis toujours, à une journée de marche.","Je croyais tenir le monde. Je ne tenais que le fond d'un creux."]);
@@ -2199,27 +2239,29 @@ DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c1
    D.phase=6;ST.b2=2;save();D.fin=0;toast("Les escaliers sont alignés. La rue descend droit vers l'est, vers la mer.",6500)};
   D.sunYaw=()=>{const a=D.skyA-D.skyA0+D.sun0;return Math.atan2(-Math.sin(a),-Math.cos(a))};
   D.shotHit=s=>{const p=s.g.position;for(const h of D.SH){if(h.dead)continue;const q=h.g.position;if(Math.hypot(p.x-q.x,p.z-q.z)<1.25+s.size&&p.y<q.y+4.2&&p.y>q.y-.6){h.dead=.001;sfxNoise(1,320,60,.28,.6);tone([196,147,98],'sine',1.8,.06,.1);return true}}return false};
-  D.onDie=async()=>{PL.dead=true;busy=true;fadeEl.style.opacity=1;await wait(1100);for(const h of D.SH)S.remove(h.g);D.SH.length=0;for(const L of D.lan)L.sp=false;D.up=false;P.x=-2.5;P.z=29.6;P.yaw=PI/2;PL.hp=60;HUD.hp();FLAME.on=true;fadeEl.style.opacity=0;await wait(600);busy=false;PL.dead=false;toast("La cloche du beffroi t'a ramené à la porte du bas.",3800)};
-  D.onLoop=()=>{D.loops++;const n=D.loops;tone([196,196,196],'sine',2.4,.07,.9);if(n===1){D.phase=Math.max(D.phase,1);setTimeout(()=>toast("Le même creux. Le même beffroi. Le Valet te regarde redescendre.",5000),5200)}
-   // un seul détail a changé
-   const k=n%3,mv=(q,I,a,r)=>{const p=pol(a,r);q.s.position.x=p[0];q.s.position.z=p[1];I.x=p[0];I.z=p[1]};mv(D.fil,D.iFil,3*PI/2+(k===1?-.17:.17),30.9);mv(D.val,D.iVal,k===2?-.1:.1,30.5)};
+  D.onDie=async()=>{PL.dead=true;busy=true;fadeEl.style.opacity=1;await wait(1100);for(const h of D.SH)S.remove(h.g);D.SH.length=0;for(const L of D.lan)L.sp=false;D.up=false;const p=D.stairOn?pol(SA+.3,19.4):pol(.16,29.6);P.x=p[0];P.z=p[1];P.yaw=D.stairOn?SA+.3:.16+PI/2;PL.hp=60;HUD.hp();FLAME.on=true;fadeEl.style.opacity=0;await wait(600);busy=false;PL.dead=false;toast("La cloche du beffroi t'a ramené à la porte du bas.",3800)};
+  D.onLoop=()=>{D.loops++;tone([196,196,196],'sine',2.4,.07,.9);if(!D.sealed)D.sealPend=1};
+  D.doSeal=()=>{D.sealed=1;D.stairOn=1;D.phase=Math.max(D.phase,2);D.seal.visible=true;sfxNoise(2.6,140,90,.18,.8);tone([98,92.5,87.3],'sine',3.4,.08,.4);setTimeout(()=>toast("Le même creux, le même beffroi. Derrière toi, le bois s'est refermé.",5400),900)};
   D.ints.push({x:at(RA[1],64)[0],z:at(RA[1],64)[1],r:4,label:()=>D.phase===6?'Prendre la route de la mer':null,act:async()=>{await say('',["La route remonte hors du creux, puis redescend. Le bois s'éclaircit, l'air sent le sel.","Trois de bâtons : un village au bord de l'eau attend des navires. À suivre."]);exitDream()}});
   // ---- les limites, les rangées, la boucle
   const lat=(x,z,ph)=>{const s=Math.sin(ph),c=Math.cos(ph);return[x*s+z*c,x*c-z*s]};
   D.clamp=(nx,nz)=>{if(D.up)return[Math.max(-.9,Math.min(3.3,nx)),Math.max(BZ+3.75,Math.min(BZ+5.45,nz))];const ox=P.x,oz=P.z,or=Math.hypot(ox,oz);let r=Math.hypot(nx,nz);
    // sur une route ?
-   let road=-1;for(let i=0;i<3;i++){const d=dir(RA[i]),q=rgt(RA[i]),u=nx*d[0]+nz*d[1],v=nx*q[0]+nz*q[1];if(u>CLR-1.5&&Math.abs(v)<3.4){road=i;const v2=Math.max(-2.15,Math.min(2.15,v));let u2=Math.min(u,112);
+   let road=-1;for(let i=0;i<RA.length;i++){const d=dir(RA[i]),q=rgt(RA[i]),u=nx*d[0]+nz*d[1],v=nx*q[0]+nz*q[1];if(u>CLR-1.5&&Math.abs(v)<3.4){road=i;const v2=Math.max(-2.15,Math.min(2.15,v));let u2=Math.min(u,112);
      const ou=ox*d[0]+oz*d[1];
-     if(D.phase<6&&ou<UT&&u2>=UT){const p=at(RA[0],2*UM-u2,-v2);P.yaw+=PI-RA[i];D.onLoop();return[p[0],p[1]]}
+     if(i===0&&!D.sealed&&ou<UT&&u2>=UT){const p=at(RA[0],2*UM-u2,-v2);P.yaw+=PI-RA[i];D.onLoop();return[p[0],p[1]]}
+     if(i===0&&D.sealPend&&u2<54.5){D.sealPend=0;D.doSeal()}if(i===0&&D.sealed&&D.phase<6)u2=Math.min(u2,55);if(i===1&&D.phase<6)u2=Math.min(u2,43.4);
      if(D.phase===6&&u2>66)u2=66;nx=d[0]*u2+q[0]*v2;nz=d[1]*u2+q[1]*v2;break}}
    if(road<0&&r>CLR-1.5){nx*=(CLR-1.5)/r;nz*=(CLR-1.5)/r}
    // les rangées de maisons et la falaise : on ne passe que par les portes et les escaliers
    const band=(r0,r1,phis,hw)=>{const m=.38;r=Math.hypot(nx,nz);if(r<=r0-m||r>=r1+m)return;
     for(const ph of phis){const[u,v]=lat(nx,nz,ph);if(u>0&&Math.abs(v)<hw)return;const[ou,ov]=lat(ox,oz,ph);if(ou>0&&Math.abs(ov)<hw+.05&&or>r0-m-.25&&or<r1+m+.25){const v2=Math.sign(v)*(hw-.01),s=Math.sin(ph),c=Math.cos(ph);nx=u*s+v2*c;nz=u*c-v2*s;return}}
     const k=(or>=(r0+r1)/2?r1+m:r0-m)/r;nx*=k;nz*=k};
-   band(A0,A1,RA,1.65);band(B0,B1,[D.aB],1.1);band(C0,C1,[D.aC],1.1);band(RT-.05,RT+.05,[PI/2],1.85);
+   band(A0,A1,D.phase===6?RA:[RA[0]],1.65);band(B0,B1,D.stairOn?[SA]:[],1.1);band(C0,C1,[D.aC],1.1);band(RT-.05,RT+.05,[PI/2],1.85);
+   // la rue des départs : le bateau et les malles la barrent
+   {const r2=Math.hypot(nx,nz);if(Math.abs(D.floorY-H1)<.8&&r2>C1-.7&&r2<B0+.7){const ao=Math.atan2(ox,oz),an=Math.atan2(nx,nz);for(const b of D.BAR){const dO=wrap(ao-b),dN=wrap(an-b),hw=.085;if(Math.abs(dN)<hw||(Math.sign(dO)!==Math.sign(dN)&&Math.abs(dO)<.6)){const a2=b+(dO>=0?1:-1)*hw;nx=Math.sin(a2)*r2;nz=Math.cos(a2)*r2}}}}
    for(const[cx,cz,rr]of D.col){const dx=nx-cx,dz=nz-cz,d=Math.hypot(dx,dz);if(d<rr&&d>1e-4){nx=cx+dx/d*rr;nz=cz+dz/d*rr}}return[nx,nz]}},
- tick(D,t,dt){D.t=t;const PI=Math.PI,cl=x=>Math.max(0,Math.min(1,x)),sm=x=>x*x*(3-2*x),K=D.K,wrap=D.wrap,r=Math.hypot(P.x,P.z);D.floorY=D.up?K.TY+14.15:D.hAt(P.x,P.z);D.skyG.position.copy(cam.position);
+ tick(D,t,dt){D.t=t;const PI=Math.PI,cl=x=>Math.max(0,Math.min(1,x)),sm=x=>x*x*(3-2*x),K=D.K,wrap=D.wrap,r=Math.hypot(P.x,P.z);D.floorY=D.up?K.TY+14.15:D.hAt(P.x,P.z);D.skyG.position.copy(cam.position);if(D.lfy!==undefined&&Math.abs(D.floorY-D.lfy)>2.5)P.y+=D.floorY-D.lfy;D.lfy=D.floorY;
   // le globe tourne : les terrasses pivotent, le ciel glisse ; qui est dans un escalier est emporté avec lui
   if(D.tr){const k=sm(cl((t-D.tr.t0)/D.tr.dur)),b=D.tr.b0+(D.tr.b1-D.tr.b0)*k,c=D.tr.c0+(D.tr.c1-D.tr.c0)*k;
    if(!D.up){const dA=r>=K.B0&&r<K.B1?b-D.aB:r>=K.C0&&r<K.C1?c-D.aC:0;if(dA){const a=Math.atan2(P.x,P.z)+dA;P.x=Math.sin(a)*r;P.z=Math.cos(a)*r;P.yaw+=dA}}
@@ -2234,29 +2276,33 @@ DREAMS.village={title:"Deux de bâtons · Le village qui ne part pas",bg:0x4a1c1
   {const a=D.skyA-D.skyA0+D.sun0;D.dl.position.set(Math.sin(a)*80,30+n*40,Math.cos(a)*80)}
   const fc=D.scene.fog.color;fc.setRGB(.29-n*.25,.11-n*.07,.07+n*.04,THREE.SRGBColorSpace);D.scene.background.copy(fc);D.fogCol.copy(fc);
   // la brume du tunnel, en haut du talus
-  D.scene.fog.density=D.dens+.052*sm(cl((r-63)/7))*(D.phase===6?.35:1);
+  {const av=Math.abs(wrap(Math.atan2(P.x,P.z)-K.SIG)),inV=!D.up&&r>K.B1-.7&&r<K.A0+.7?cl((.14-av)/.06):0;D.scene.fog.density=D.dens+.052*sm(cl((r-63)/7))*(D.phase===6?.35:1)+.55*inV;if(inV>0){fc.multiplyScalar(1-inV);D.scene.background.copy(fc);D.fogCol.copy(fc)}}
   D.hand.setRGB(.62-n*.26,.42-n*.12,.36+n*.02);
   // les fenêtres s'allument quand la nuit tombe
   D.winM.color.setRGB(.006+.99*n,.004+.68*n,.003+.33*n);D.shM.color.setRGB(.05+.9*n,.028+.6*n,.018+.28*n);for(const h of D.hl)h.material.opacity=.6*n*(1+.06*Math.sin(t*6+h.position.x));
   // les fanaux
   for(const L of D.lan){L.k+=((L.lit?1:0)-L.k)*Math.min(1,dt*1.4);const f=1+.07*Math.sin(t*8+L.i*2);L.gm.color.setRGB(.02+.98*L.k,.02+.76*L.k,.02+.45*L.k);L.h.material.opacity=.85*L.k*f;L.l.intensity=(46+n*30)*L.k*f;L.tr.forEach((s,k)=>{s.material.opacity=.6*cl(L.k*10-k)*(.6+.4*Math.sin(t*2+k))});
-   if(!L.lit&&!L.sp&&D.phase>=2&&!D.up&&Math.abs(D.floorY-L.y)<1.2&&Math.hypot(P.x-L.x,P.z-L.z)<12){L.sp=true;for(const s of[-1,1]){const q=D.pol(L.a+s*7/(L.rr+1.5),L.rr+1.5);D.mkSh(q[0],q[1])}tone([82.4,87.3],'sine',2.4,.07);toast("Le bois envoie ses ombres. Lance ta flamme.",3600)}}
+   if(!L.lit&&!L.sp&&D.phase>=2&&!D.up&&Math.abs(D.floorY-L.y)<1.2&&Math.hypot(P.x-L.x,P.z-L.z)<12){L.sp=true;for(const s of[-1,1]){const q=D.pol(L.a+s*5/(L.rr-1.8),L.rr-1.8);D.mkSh(q[0],q[1])}tone([82.4,87.3],'sine',2.4,.07);toast("Le bois envoie ses ombres. Lance ta flamme.",3600)}}
   // les ombres
   for(let i=D.SH.length-1;i>=0;i--){const h=D.SH[i],q=h.g.position;q.y=D.hAt(q.x,q.z);if(h.dead){h.dead+=dt*1.8;h.b.material.opacity=Math.max(0,1-h.dead);h.b.scale.set(1.7*(1+h.dead),3.4*(1-h.dead*.6),1);h.e.forEach(e=>e.material.opacity=0);if(h.dead>1){D.scene.remove(h.g);D.SH.splice(i,1)}continue}
    h.t+=dt;const dx=P.x-q.x,dz=P.z-q.z,d=Math.hypot(dx,dz),sp=(FLAME.on&&FLAME.away<=0?1.25:2.3)*dt;if(d>1.1){q.x+=dx/d*sp;q.z+=dz/d*sp}h.b.scale.set(1.7+.08*Math.sin(t*3+h.ph),3.4+.14*Math.sin(t*2.2+h.ph),1);const px=-dz/d*.17,pz=dx/d*.17;h.e[0].position.set(px+dx/d*.3,2.86,pz+dz/d*.3);h.e[1].position.set(-px+dx/d*.3,2.86,-pz+dz/d*.3);h.e.forEach(e=>e.material.opacity=cl(h.t)*(.6+.3*Math.sin(t*5+h.ph)));
    h.cd-=dt;if(d<1.3&&h.cd<=0&&!busy&&!D.up&&Math.abs(q.y-D.floorY)<2.2){h.cd=1.3;hurtPlayer(12)}}
   // le phare : il balaie le village ; à découvert dans un escalier ou sur le parvis, il te prend
-  {D.gA=(D.gA+dt*(D.phase===6?.12:.5))%(2*PI);D.beam.rotation.y=D.gA;D.bm.opacity=(D.phase>=2&&D.phase<6?.075:.04)*(1-n*.4)*(1+.08*Math.sin(t*9));D.beacon.material.opacity=(D.up?.22:.62)+.1*Math.sin(t*3);
-   const on=D.phase>=2&&D.phase<5&&!D.up&&!D.tr&&!busy&&!D.fin,ex=r<K.RT||(r<K.PS&&P.x>0&&Math.abs(P.z)<2.25)||(r>=K.C0&&r<K.C1)||(r>=K.B0&&r<K.B1),hit=on&&ex&&Math.abs(wrap(Math.atan2(P.x,P.z)-D.gA))<.3;
-   D.caught=hit?D.caught+dt:Math.max(0,D.caught-dt*2);if(D.caught>.3){D.caught=0;const a=r<K.PS?PI/2:Math.atan2(P.x,P.z),rr=r<K.PS?K.PS+.3:r<K.C1?K.C1+1:K.B1+1;(async()=>{busy=true;fadeEl.style.opacity=.85;sfxNoise(.5,1800,300,.2);await wait(260);P.x=Math.sin(a)*rr;P.z=Math.cos(a)*rr;fadeEl.style.opacity=0;await D.turn();busy=false;toast("Le phare t'a pris. Le village a tourné sous tes pieds.",4200)})()}}
+  {D.gA=(D.gA+dt*(D.phase===6?.12:.36))%(2*PI);D.beam.rotation.y=D.gA;D.bm.opacity=(D.phase>=2&&D.phase<6?.075:.04)*(1-n*.4)*(1+.08*Math.sin(t*9));D.beacon.material.opacity=(D.up?.22:.62)+.1*Math.sin(t*3);
+   const onP=!D.up&&r<K.C0+.2&&D.floorY>K.H2-.4,pa=Math.atan2(P.x,P.z),cov=D.HOLD.some(h=>r>h.r+.25&&Math.abs(wrap(pa-h.a))*r<.8),on=D.phase>=2&&D.phase<5&&onP&&!D.tr&&!busy&&!D.fin&&!cov&&!D.noBeam,hit=on&&Math.abs(wrap(pa-D.gA))<.3;D.cov=cov;
+   D.caught=hit?D.caught+dt:Math.max(0,D.caught-dt*2);if(D.caught>.45){D.caught=0;(async()=>{busy=true;fadeEl.style.opacity=.9;sfxNoise(.5,1800,300,.2);await wait(380);const a=D.SA+.3;P.x=Math.sin(a)*19.4;P.z=Math.cos(a)*19.4;P.yaw=a;fadeEl.style.opacity=0;await D.turn(3*PI/2);busy=false;toast("Le phare t'a pris. Te revoilà dans la rue des départs, et l'escalier du cœur est reparti de l'autre côté.",5600)})()}}
+  // ce qui apparaît, ce qui se referme
+  D.bPlug.visible=!D.stairOn;D.bStair.visible=!!D.stairOn;D.seal.visible=!!D.sealed;D.log.visible=D.gateE.visible=D.ok<.5;
+  // le marcheur fait le tour de la rue basse, sans fin
+  {const W=D.wk;if(!W.stop&&!busy)W.a+=dt*.03;const a=W.a,rr=30.3+.4*Math.sin(a*3),p=D.pol(a,rr),inV=Math.abs(wrap(a-K.SIG))<.14;W.n.s.position.set(p[0],D.hA(a)+.05*Math.abs(Math.sin(t*4.2)),p[1]);W.n.m.opacity=inV?0:1;D.iWk.x=p[0];D.iWk.z=p[1]}
   // le maire, le globe
   {const k=D.m2?sm(cl((t-D.m2)/1.4)):D.phase===6?1:0;D.may.m.opacity=1-k;D.may2.m.opacity=k;const gp=D.gput?sm(cl((t-D.gput)/1.6)):D.phase===6?1:0;D.globe.position.set(-1.37+gp*.45,K.TY+16.3-gp*.9,5.3+gp*.56);D.globe.rotation.y=t*.2;D.globe.children.forEach(c=>{if(c!==D.gh)c.visible=gp>.5});D.gh.material.opacity=(.5+.2*Math.sin(t*2.3))*(1-gp*.5)}
   // l'ouverture de l'est
   D.ok+=(D.openT-D.ok)*Math.min(1,dt*.35);const o=sm(cl(D.ok));D.eL.position.z=-o*13;D.eR.position.z=o*13;D.hor.material.opacity=o*.95;
   for(const sg of D.signs){if(n>.5&&!sg.sw){sg.sw=1;sg.pl.material.map=sg.t1;sg.pl.rotation.y=-PI/2}}
   // les habitants respirent
-  for(const q of D.npc){const b=1+.011*Math.sin(t*1.25+q.ph);q.s.scale.set(q.h*q.asp,q.h*b,1);q.m.rotation=.012*Math.sin(t*.8+q.ph);q.m.color.setRGB(.86-n*.22,.72-n*.14,.66+n*.02)}
-  if(D.phase===6&&!D.filGo){D.filGo=1;const p=D.at(D.RA[1],35,1.4);D.fil.s.position.set(p[0],0,p[1]);D.iFil.x=p[0];D.iFil.z=p[1]}
+  for(const q of D.npc){const b=1+.011*Math.sin(t*1.25+q.ph);q.s.scale.set(q.h*q.asp*(q.fx||1),q.h*b,1);q.m.rotation=.012*Math.sin(t*.8+q.ph);q.m.color.setRGB(.86-n*.22,.72-n*.14,.66+n*.02);if(q.tc)q.m.color.multiply(q.tc)}
+  if(D.phase===6&&!D.filGo){D.filGo=1;const p=D.at(D.RA[1],35,1.4);D.fil.s.position.set(p[0],D.hOut(35),p[1]);D.iFil.x=p[0];D.iFil.z=p[1]}
   // la caméra, quand on la guide
   if(D.camT){let dy=D.camT.yaw-P.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));P.yaw+=dy*Math.min(1,dt*1.3);P.pitch+=(D.camT.pitch-P.pitch)*Math.min(1,dt*1.3)}}};
 // ---------- view-model : pixel art hands ----------
