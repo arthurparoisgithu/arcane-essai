@@ -63,7 +63,7 @@ h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;margin:0
 .start{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 30%,rgba(176,42,24,.55),rgba(20,8,8,.96) 70%),#140a08}
 .start h1{font-size:clamp(40px,8vw,76px);text-shadow:0 2px 18px #000}
 .start p{color:var(--mut);margin:12px auto;max-width:30em}
-.start button{margin-top:18px;min-height:52px;padding:0 28px;border-radius:26px;border:1.5px solid var(--gold);background:rgba(234,165,60,.18);font-size:18px}
+.lvh{font-family:'IM Fell English SC',Georgia,serif;color:var(--gold)!important;font-size:14px;margin:22px auto 4px!important;letter-spacing:.04em}.lvls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:34em;margin:0 auto}.start .lvls button{margin:0;min-height:40px;padding:0 16px;font-size:14px;border-radius:20px;border:1px solid rgba(234,165,60,.45);background:rgba(20,8,8,.5)}.start button{margin-top:18px;min-height:52px;padding:0 28px;border-radius:26px;border:1.5px solid var(--gold);background:rgba(234,165,60,.18);font-size:18px}
 .start .ctl{font-size:14px;margin-top:20px}
 .vig{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(24,6,2,.55) 100%)}
 .fade{position:fixed;inset:0;background:#000;z-index:6;pointer-events:none;opacity:0;transition:opacity 1s}
@@ -90,8 +90,9 @@ h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;margin:0
 <div class="start" id="start"><div>
   <p style="font-family:'IM Fell English SC',Georgia,serif;color:var(--gold);font-size:18px;margin:0">Tronçon 1 · La lisière et le village</p>
   <h1>Le chemin des arcanes</h1>
-  <p>Tu te réveilles à la lisière d'une forêt, sans nom, une torche à la main et une carte blanche dans l'autre. Au loin, un château en ruine.</p>
+  <p>Tu te réveilles au fond d'un bois, sans nom, les mains vides. Plus bas, entre les arbres, une lumière tremble.</p>
   <button id="go">Commencer</button>
+  <p class="lvh">Ou choisis un passage</p><div class="lvls" id="lvls"></div>
   <p class="ctl" id="ctl">Flèches ou ZQSD pour marcher, glisser pour regarder, E pour agir. 1 feu (maintenir pour charger), 2 coupe, 3 épée en main droite (maintenir pour parer), 4 pentacle. Casque conseillé.</p>
 </div></div>
 <div class="top"><div class="obj" id="obj"><small>Tronçon 1</small><span id="objT"></span></div><button id="bBook">Carnet</button><button id="bSnd" aria-pressed="true">Son</button><button id="bSky">Ciel</button></div>
@@ -1208,10 +1209,10 @@ const KNIGHT=(()=>{const TX=-291.6,TZ=410.6,dx=-.8,dz=.6,x=TX+dx*1.68,z=TZ+dz*1.
  const th=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xff9a50,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));th.position.set(0,1.08,0);th.scale.set(4,5,1);tg.add(th);
  const tb=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:0xff8a40,transparent:true,opacity:.0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,fog:false}));tb.position.set(tq.x,ground(tq.x,tq.z)+3.2,tq.z);tb.scale.set(30,22,1);tb.renderOrder=3;scene.add(tb);
  tg.visible=!ST.torch;let give=null;
- const GIVE=["Tu n'as pas de lumière.","Prends ma torche. Là où je vais, je n'en aurai plus besoin."];
+ const GIVE=["Tu n'as rien dans les mains.","Prends ma torche. Là où je vais, je n'en aurai plus besoin.","Et cette carte. Elle est blanche : c'est à toi de l'écrire."];
  INT.push({x:x+dx*.9,z:z+dz*.9,r:3.3,label:()=>'Parler au chevalier',act:async()=>{const k=Math.min(n,2),first=!ST.torch;
-  await say('Le chevalier',first?[...L[0],...GIVE]:L[k],{voice:first?[null,'voice/kn0.mp3','voice/kn1.mp3','voice/kn2.mp3',null,null]:[[null,'voice/kn0.mp3','voice/kn1.mp3','voice/kn2.mp3'],['voice/kn3.mp3','voice/kn4.mp3'],['voice/kn5.mp3']][k]});
-  if(first){busy=true;give=performance.now()/1000;VM.give=1;sfxNoise(.6,700,2400,.1);tone([196,293.7,392],'sine',2.4,.05,.18);await wait(1700);ST.torch=true;save();await wait(1500);VM.give=0;busy=false;n=Math.max(n,1);toast("La torche est à toi. Le chevalier reste dans le noir.",4200);obj("Approche-toi de la pierre gravée, au bord du chemin.")}else n++}});
+  await say('Le chevalier',first?[...L[0],...GIVE]:L[k],{voice:first?[null,'voice/kn0.mp3','voice/kn1.mp3','voice/kn2.mp3',null,null,null]:[[null,'voice/kn0.mp3','voice/kn1.mp3','voice/kn2.mp3'],['voice/kn3.mp3','voice/kn4.mp3'],['voice/kn5.mp3']][k]});
+  if(first){busy=true;give=performance.now()/1000;VM.give=1;sfxNoise(.6,700,2400,.1);tone([196,293.7,392],'sine',2.4,.05,.18);await wait(1700);ST.torch=true;save();await wait(1500);VM.give=0;busy=false;n=Math.max(n,1);toast("La torche et la carte sont à toi. Le chevalier reste dans le noir.",4200);obj("Approche-toi de la pierre gravée, au bord du chemin.")}else n++}});
  SORCFX.push(t=>{const m=g.userData.m;if(m)m.scale.y=2.4*(1+Math.sin(t*1.05)*.006);
   if(tg.visible){const T=performance.now()/1000,f=1+.08*Math.sin(T*13)+.05*Math.sin(T*23.7)+Math.random()*.04;let k=1;if(give){k=Math.max(0,1-(T-give)/1.6);if(k<=0){tg.visible=false;give=null}}
    tl.intensity=70*f*k;th.material.opacity=.55*f*k;tf.visible=k>.05;tf.scale.setScalar(.3+.7*k);const dP=Math.hypot(P.x-tq.x,P.z-tq.z);tb.material.opacity=.07*k*Math.min(1,Math.max(0,(dP-14)/30))*f}else tb.visible=false});
@@ -2285,7 +2286,7 @@ const VM=(()=>{const g=new THREE.Group();cam.add(g);
   const cw=w*78/91,ch=h*125/127;cP.scale.set(cw,ch,1);cP.position.set(hw-cw*.5-hw*.08+bx*.7,-hh+ch*.5-.04+by*.8,-d);
   fl.position.set(tP.position.x+(63/91-.5)*w,tP.position.y+(.5-11/127)*h,-d);fl.scale.setScalar(h/.36*.42);
   VM.out=Math.min(1,(VM.out||0)+(ST.mat?dt_*1.2:0));const ko=VM.out*VM.out*(3-2*VM.out);cP.position.y-=ko*ch*1.35;cP.rotation.z=-ko*.22;
-  const k=.92+(torchL.intensity-(inHouse?7:20))/30;tM.color.setScalar(k);cM.color.setRGB(k*.76,k*.66,k*.54);if(DREAM&&DREAM.hand)cM.color.multiply(DREAM.hand);cP.visible=!!cImg&&!held&&VM.out<.999&&!VMo.rb;
+  const k=.92+(torchL.intensity-(inHouse?7:20))/30;tM.color.setScalar(k);cM.color.setRGB(k*.76,k*.66,k*.54);if(DREAM&&DREAM.hand)cM.color.multiply(DREAM.hand);cP.visible=!!cImg&&!held&&VM.out<.999&&!VMo.rb&&(ST.torch||ST.pw.flame||!!DREAM);
   const fm=!!(ST.pw.flame&&tS1&&tS2&&tM1);if(fm!==VMo.fm&&tM1){VMo.fm=fm;if(!fm){tM.map=tM1;tM.map.repeat.y=1;tM.needsUpdate=true}}
   if(fm){const T=performance.now()/1000,dtv=Math.min(.05,T-(VMo.pn||T));VMo.pn=T;let sh=hh*2*.62*.72,sw=sh*94/95;const mx2=hw*2*.46;if(sw>mx2){sh*=mx2/sw;sw=mx2}const px=sh/95,fire=POW.st.cur==='fire',on=FLAME.k;
    // the hand lags a little behind the eyes, breathes, and settles after a throw
@@ -2717,10 +2718,29 @@ async function finale(){busy=true;await say('',["La grand-rue s'ouvre devant toi
 if(COARSE)$('ctl').textContent='Pouce gauche pour marcher, glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
 Promise.all(Object.entries(CARDS).map(([k,c])=>ST[k]?loadImg(k,c.src):null)).then(()=>{restore();if(ST.bat&&IMG.bat)drawHandCard(IMG.bat,'I · Le Bateleur')});
 const START_AT=null;
+// ---- choisir un passage : on prépare la sauvegarde, on recharge, puis « Entrer » lance le passage
+const LVINT="J'avance vers ce que je ne connais pas.";
+const LEVELS={
+ debut:{n:"Le chevalier · le début",st:{}},
+ papesse:{n:"La Papesse · l'arbre",st:{torch:true,mat:true,intent:LVINT,pw:{}},go(){P.x=-262;P.z=352;P.yaw=Math.atan2(-(-250.9-P.x),-(331.8-P.z));obj("Entre dans l'arbre. La Papesse t'attend.")}},
+ astral:{n:"Le désert de l'éclipse",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true}},dream:'astral'},
+ temple:{n:"Le temple sous les dunes",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true}},dream:'temple'},
+ eaux:{n:"Le temple des eaux · le magicien",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true,throw:true,scarab:true}},dream:'eaux'},
+ village:{n:"Deux de bâtons · le village",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true,throw:true,scarab:true,sword:true}},dream:'village'}};
+{const box=$('lvls');if(box){box.innerHTML=Object.entries(LEVELS).map(([k,v])=>`<button data-lv="${k}">${v.n}</button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const L=LEVELS[b.dataset.lv],st=JSON.parse(JSON.stringify(L.st));
+   // on garde la date de naissance déjà donnée, sinon une date neutre pour le ciel
+   let birth=ST.birth;if(!birth)try{birth=JSON.parse(localStorage.getItem('arcanes-t1')||'{}').birth}catch(e){}
+   if(L.dream||b.dataset.lv==='papesse')st.birth=birth||(L.dream?{d:1,m:1,y:2000,n:0,h:12,mi:0,city:'Nantes',lat:47.22,lon:-1.55,tz:1}:undefined);
+   try{localStorage.setItem('arcanes-t2',JSON.stringify(st));sessionStorage.setItem('arc-lv',b.dataset.lv)}catch(e){}location.reload()})}
+ let LV=null;try{LV=sessionStorage.getItem('arc-lv')}catch(e){}
+ if(LV&&LEVELS[LV]){$('go').textContent='Entrer · '+LEVELS[LV].n;const sp=$('start').querySelector('h1+p');if(sp)sp.textContent="Passage choisi. Les artefacts des passages précédents sont déjà dans tes mains."}}
 $('go').onclick=()=>{audioStart();$('start').hidden=true;
+ {let LV=null;try{LV=sessionStorage.getItem('arc-lv');sessionStorage.removeItem('arc-lv')}catch(e){}const L=LEVELS[LV];
+  if(L&&LV!=='debut'){PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;if(L.dream){obj(L.n);enterDream(L.dream,{up:0})}else if(L.go)L.go();return}}
  // essai : on démarre directement au Deux de bâtons, tous les artefacts en main, le niveau remis à zéro
  if(START_AT){Object.assign(ST.pw,{flame:true,cup:true,throw:true,scarab:true,sword:true});ST.mat=true;delete ST.b2;delete ST.intent2;save();PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;obj("Deux de bâtons : descends au village.");enterDream(START_AT,{up:0});return}
- if(!ST.mat){if(!ST.torch)obj("Suis la lumière, entre les arbres.");if(!ST.torch)say('',["Tu te réveilles au fond du bois. Pas de nom, pas de souvenir. Rien dans les mains, qu'une carte blanche.","Le chemin tourne entre les arbres. Plus bas, une lumière tremble : quelqu'un veille."]).then(()=>obj("Suis la lumière, entre les arbres."));else say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))}};
+ if(!ST.mat){if(!ST.torch)obj("Suis la lumière, entre les arbres.");if(!ST.torch)say('',["Tu te réveilles au fond du bois. Pas de nom, pas de souvenir. Rien dans les mains.","Le chemin tourne entre les arbres. Plus bas, une lumière tremble : quelqu'un veille."]).then(()=>obj("Suis la lumière, entre les arbres."));else say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))}};
 requestAnimationFrame(frame);
 window.__g={P,ST,INT,doAct,stall,PIL,THREE,enterDream,exitDream,DREAMS,get DREAM(){return DREAM},get curInt(){return curInt},get busy(){return busy}};
 }
