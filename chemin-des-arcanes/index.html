@@ -69,6 +69,7 @@ h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;margin:0
 .vig{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(24,6,2,.55) 100%)}
 .fade{position:fixed;inset:0;background:#000;z-index:6;pointer-events:none;opacity:0;transition:opacity 1s}
 #hp{position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:calc(74px + env(safe-area-inset-top,0px));z-index:5;width:180px;pointer-events:none;font:14px "IM Fell English SC",Georgia,serif;color:var(--gold);text-shadow:0 1px 4px #000}
+@media (max-width:640px) and (orientation:portrait){.top{flex-wrap:wrap;gap:6px}.top button{flex:1 1 auto;padding:0 8px;font-size:14px}.obj{order:9;flex:1 0 100%}#hp{top:calc(108px + env(safe-area-inset-top,0px))}}
 #hp .bar{height:12px;margin-top:3px;border:2px solid #c9a24a;background:#160604;box-shadow:0 0 0 1px #000,0 2px 6px #000;position:relative}
 #hp .fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:repeating-linear-gradient(90deg,#c83a22 0 6px,#a82a18 6px 7px);transition:width .2s steps(12)}
 #hp .sh{position:absolute;inset:-5px;border:2px solid #ffd060;opacity:0;transition:opacity .3s;box-shadow:0 0 8px #ffb030,inset 0 0 6px #ffb030}
