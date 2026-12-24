@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Le tirage des mondes</title>
+<meta name="claude:search" content="Jeu de tarot à la première personne : on tire trois cartes du Rider-Waite, la première devient un lieu, la deuxième une épreuve, la troisième une réponse. On marche dans des paysages dessinés comme les cartes, en aplats de couleur et traits d'encre. À la fin, le tirage est lu et un petit exercice est proposé.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#17120e;--pap:#f3ecd8;--red:#c8321f;--jau:#f4cf3a;--ble:#8fc6da;--nuit:#14303b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--nuit);color:var(--pap);font:17px/1.45 Alegreya,Georgia,serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font:400 30px/1.05 "IM Fell English SC",Georgia,serif;margin:0}
+:focus-visible{outline:3px solid var(--jau);outline-offset:3px}
+/* la table */
+#table{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(16px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:var(--nuit);transition:opacity .5s}
+#table::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(243,236,216,.16) 1.2px,transparent 1.6px) 0 0/22px 22px;pointer-events:none}
+#table header{position:relative;text-align:center}#table h1{font-size:clamp(28px,6.4vmin,52px)}#table header p{margin:6px auto 0;max-width:36em;color:#d9d3bf}
+#tapis{position:relative}
+.c{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:392/692;margin:calc(var(--cw)*-.8827) 0 0 calc(var(--cw)*-.5);padding:0;border:0;background:none;perspective:1200px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s;will-change:transform}
+.c>span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.c.v>span{transform:rotateY(180deg)}.c.v.r>span{transform:rotateY(180deg) rotateZ(180deg)}
+.c i,.c img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--cw)*.045);border:calc(var(--cw)*.028) solid var(--pap);box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.c img{transform:rotateY(180deg);background:var(--pap);object-fit:fill}
+.c i{background:var(--red) repeating-conic-gradient(from 45deg,var(--ink) 0 25%,transparent 0 50%) 0 0/calc(var(--cw)*.13) calc(var(--cw)*.13)}
+.c i::after{content:"";position:absolute;inset:16%;border-radius:50%/36%;border:calc(var(--cw)*.02) solid var(--ink);background:radial-gradient(circle,var(--ink) 0 9%,var(--jau) 10% 22%,var(--ink) 23% 25%,var(--pap) 26%)}
+.pl{transition:transform .7s cubic-bezier(.2,.8,.2,1);position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:392/692;margin:calc(var(--cw)*-.8827) 0 0 calc(var(--cw)*-.5);border:2px dashed rgba(243,236,216,.35);border-radius:8px;display:grid;place-items:end center}
+.pl b{position:absolute;top:calc(100% + 8px);width:150%;left:-25%;text-align:center;font:400 clamp(15px,2.6vmin,20px)/1.15 "IM Fell English SC",Georgia,serif}.pl small{display:block;font:400 14px/1.2 Alegreya,serif;color:#d9d3bf}
+#table footer{position:relative;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.b{min-height:48px;padding:0 22px;border-radius:4px;border:2px solid var(--ink);background:var(--jau);color:var(--ink);font-weight:600;box-shadow:3px 3px 0 var(--ink)}.b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.b.s{background:var(--pap)}.b.t{background:none;border-color:transparent;box-shadow:none;color:var(--pap);font-weight:400;text-decoration:underline;text-underline-offset:4px}
+#zoom{position:fixed;inset:0;z-index:25;pointer-events:none;background-size:100% 100%;opacity:0}
+/* en jeu */
+#hud{position:fixed;inset:0;z-index:5;pointer-events:none}
+#but{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));max-width:min(26em,62vw);background:var(--pap);color:var(--ink);border:2px solid var(--ink);padding:7px 12px;line-height:1.3;box-shadow:3px 3px 0 rgba(23,18,14,.8)}
+#but:empty{display:none}
+#mini{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:6px;align-items:flex-start}
+#mini img{width:34px;border:2px solid var(--pap);border-radius:3px;opacity:.55}#mini img.on{opacity:1;outline:2px solid var(--ink)}#mini img.r{transform:rotate(180deg)}
+#mini button{pointer-events:auto;min-width:44px;min-height:44px;border:2px solid var(--ink);background:var(--pap);color:var(--ink);border-radius:4px;padding:0 10px}
+#act{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));pointer-events:auto;max-width:62vw}
+#dlg{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(660px,calc(100% - 24px));background:var(--pap);color:var(--ink);border:3px solid var(--ink);padding:14px 16px 12px;pointer-events:auto;box-shadow:5px 5px 0 var(--ink)}
+#dlg h3{font-size:21px;color:var(--red);margin-bottom:3px}#dlg p{margin:0 0 8px;font-size:18px;min-height:2.7em}#dlg div{text-align:right}
+#jauge{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:conic-gradient(var(--jau) calc(var(--k)*360deg),rgba(23,18,14,.55) 0);-webkit-mask:radial-gradient(circle,transparent 24px,#000 25px);mask:radial-gradient(circle,transparent 24px,#000 25px)}
+.stick{position:absolute;width:116px;height:116px;margin:-58px;border-radius:50%;border:3px solid var(--ink);background:rgba(243,236,216,.25)}.stick i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--pap);border:3px solid var(--ink)}
+#fin{position:fixed;inset:0;z-index:15;overflow-y:auto;touch-action:pan-y;background:rgba(20,48,59,.94);padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+#fin>div{max-width:760px;margin:auto}#fin h2{font-size:clamp(28px,6vmin,42px);text-align:center;margin-bottom:18px}
+#fin .l{display:grid;grid-template-columns:clamp(70px,20vw,120px) minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid rgba(243,236,216,.25)}#fin .l img{width:100%;border:3px solid var(--pap);border-radius:4px}#fin .l img.r{transform:rotate(180deg)}
+#fin h3{font-size:22px}#fin .l p{margin:4px 0 0;font-size:18px}#fin .l small{font-size:15px;color:var(--jau)}
+#fin .g{background:var(--jau);color:var(--ink);border:3px solid var(--ink);padding:16px 18px;margin:18px 0;box-shadow:5px 5px 0 rgba(0,0,0,.5)}#fin .g p{margin:6px 0 0;font-size:18px}
+#fin .rep{font-size:21px;font-style:italic;text-align:center;margin:16px 0}#fin footer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+@media(max-height:460px){#table header p{display:none}#dlg p{min-height:0;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.c,.c>span,#table{transition-duration:.01s}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="hud" hidden><div id="but" aria-live="polite"></div><div id="mini"></div><div id="jauge" hidden></div><button id="act" class="b" hidden></button><div id="dlg" hidden><h3></h3><p></p><div><button class="b">Suite</button></div></div></div>
+<main id="table"><header><h1>Le tirage des mondes</h1><p id="cons">Tire trois cartes. La première est un lieu, la deuxième une épreuve, la troisième une réponse.</p></header><div id="tapis"></div><footer id="pied"></footer></main>
+<div id="zoom"></div><section id="fin" hidden></section>
+<script type="module" src="monde.js"></script>
+</body></html>
