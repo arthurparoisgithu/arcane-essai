@@ -76,7 +76,7 @@
   /* ================================================================
      LE MOMENT : « Que faire de cette heure ? »
      ================================================================ */
-  EXT.momentCta = () => `<div class="mr-cta"><button type="button" class="btn big" data-mrque aria-expanded="false">Que faire de cette heure ?</button><div class="mr-que" hidden></div></div>`;
+  EXT.momentCta = () => `<div class="mr-cta"><button type="button" class="btn big" data-mrque aria-expanded="false">Que faire de cette heure ?</button><button type="button" class="btn ghost" data-mgo="seance">Faire ma séance</button><div class="mr-que" hidden></div></div>`;
   EXT.momentBind = r => {
     const b = q1("[data-mrque]", r), box = q1(".mr-que", r);
     if(b) b.onclick = () => {

@@ -613,9 +613,10 @@
     if(ev.mod && ev.quiz) return renderQuiz(root);
     if(ev.mod && ev.lec != null) return renderLecon(root);
     if(ev.mod) return renderModule(root);
+    if(EXT.ecole && EXT.ecole(root)) return;
     const {g, n} = grade(), tot = K.MODULES.reduce((a, m) => a + m.lecons.length, 0), lus = st.done.filter(x => /^m\d+l\d+$/.test(x)).length;
     const next = (() => { for(const m of K.MODULES) for(let i = 0; i < m.lecons.length; i++) if(!st.done.includes(m.lecons[i].id)) return [m, i]; return null; })();
-    root.innerHTML = `<header class="m-hero"><p class="eyebrow">Apprendre la magie</p><h1>L'école</h1>
+    root.innerHTML = `${EXT.biblioHead ? EXT.biblioHead() : ""}<header class="m-hero"${EXT.biblioHead ? " hidden" : ""}><p class="eyebrow">Apprendre la magie</p><h1>L'école</h1>
         <p class="m-lede">${K.MODULES.length > 8 ? `${["","","","","","","","","","","","","","Treize","Quatorze","Quinze","Seize","Dix-sept","Dix-huit"][K.MODULES.length] || K.MODULES.length} modules en deux cercles : d'abord la pratique, de la définition de la magie aux sigils de la magie du chaos ; puis les fondements et les arts, de l'âme du monde aux pentacles et aux écritures secrètes.` : "Huit modules, de la définition de la magie jusqu'aux rituels de la Golden Dawn et aux sigils de la magie du chaos."} Chaque leçon donne ses sources, avec leur statut : ce qui est documenté, ce qui relève d'une tradition, ce qui est une lecture moderne.</p></header>
       <section class="m-grade"><div class="m-grade-seal"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><circle r="40"/><path d="${(() => { const o = [0,3,6,2,5,1,4]; return o.map((i, k) => { const a = (-90 + i*360/7)*rad; return (k ? "L" : "M") + f1(Math.cos(a)*30) + " " + f1(Math.sin(a)*30); }).join("") + "Z"; })()}"/></svg><b>${g.code}</b></div>
         <div><p class="eyebrow">Ton degré</p><h2>${g.nom}</h2><p class="help m-left">${lus} leçon${lus > 1 ? "s" : ""} sur ${tot} · ${n} module${n > 1 ? "s" : ""} achevé${n > 1 ? "s" : ""} sur ${K.MODULES.length}. Ton degré compte les quatre arts d'Arcanes, pas seulement la magie. <button type="button" class="linkbtn" data-chemin>Voir le chemin</button></p>
@@ -629,7 +630,8 @@
   }
   function renderModule(root){
     const m = MOD(ev.mod); if(!m){ ev.mod = null; return renderEcole(); }
-    root.innerHTML = `<p class="crumb"><button type="button" class="linkbtn" data-mmod="">← L'école</button></p>
+    if(EXT.ecoleMod) EXT.ecoleMod();
+    root.innerHTML = `<p class="crumb"><button type="button" class="linkbtn" data-mmod="">← ${EXT.ecoleMod ? "La bibliothèque" : "L'école"}</button></p>
       <header class="m-modhead"><div class="m-modhead-img">${m.img === "sigil" ? sigilSVG(spareLetters("je trouve le calme", true).keep, 2) : img(m.img)}</div>
         <div><p class="eyebrow">Module ${m.n}</p><h1>${nb(m.t)}</h1><p class="m-lede">${m.sous}</p>${m.img !== "sigil" ? `<p class="help m-left">${CRED[m.img] || ""}</p>` : ""}</div></header>
       <ol class="m-lecs">${m.lecons.map((l, i) => `<li><button type="button" class="m-lec${st.done.includes(l.id) ? " done" : ""}" data-mlec="${m.id}:${i}"><span class="m-lec-n">${i + 1}</span><span><b>${l.t}</b><small>${l.sous}</small></span><span class="m-lec-ok" aria-label="${st.done.includes(l.id) ? "lue" : ""}">${st.done.includes(l.id) ? "✓" : ""}</span></button></li>`).join("")}
@@ -644,6 +646,7 @@
       return `<article class="m-fiche kept"><p class="eyebrow">Module ${mm.n} · leçon ${k + 1}</p><h3>${nb(L.t)}</h3><ol>${window.MAGIE_ETOFFE[id].ret.map(x => `<li>${x}</li>`).join("")}</ol>
         <div class="m-acts start"><button type="button" class="linkbtn" data-mgo="lec:${id}">Relire la leçon</button></div></article>`; }).join("")}</div>`; }});
   function renderLecon(root){
+    if(EXT.ecoleMod) EXT.ecoleMod();
     const m = MOD(ev.mod), i = ev.lec, l = m.lecons[i]; st.last = {mod:m.id, lec:i}; save();
     const prev = i > 0 ? `${m.id}:${i - 1}` : null, next = i < m.lecons.length - 1 ? `${m.id}:${i + 1}` : null;
     const exAct = l.ex && l.ex.outil ? (() => { const [k, v] = l.ex.outil.split(":"); return k === "rituel" ? `<button type="button" class="btn small" data-mrite="${v}">Lancer le rituel guidé</button>` : k === "outil" ? `<button type="button" class="btn small" data-mgo="atelier:${v}">Ouvrir l'atelier</button>` : k === "cycle" ? `<button type="button" class="btn small" data-mgo="carnet:cycle">Ouvrir le cycle</button>` : `<button type="button" class="btn small" data-mgo="carnet:new">Ouvrir le carnet</button>`; })() : "";
@@ -1265,7 +1268,7 @@
     const last = q1(".top .anav") || tNav; last.after(mNav);
     qa("button", mNav).forEach(b => b.onclick = () => { const v = b.dataset.mview;
       if(v === "atelier" && st.vue === "atelier") at = {tool:null, arg:null};
-      if(v === "ecole" && st.vue === "ecole") ev = {mod:null, lec:null, quiz:false};
+      if(v === "ecole" && st.vue === "ecole"){ ev = {mod:null, lec:null, quiz:false}; if(EXT.ecoleReset) EXT.ecoleReset(); }
       if(v === "carnet") cn = {edit:null, tab:cn.tab || "entrees"};
       mView(v); });
     const main = q1("main");
