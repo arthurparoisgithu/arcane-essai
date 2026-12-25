@@ -264,7 +264,7 @@ export default K => {
         [b.px, b.pz] = b.mond(...b.porte); [b.ax, b.az] = b.mond(0, b.devant); b.fini = fini(l.id); b.eclat = 0;
         D.ints.push({ x: b.px, z: b.pz, r: 6.5, label: () => D.cine ? null : `${l.porte}`, act: () => D.entrer(b) }); return b });
       D.entrer = async b => {
-        K.busy = true; let ok = false; try { const r = await fetch(`niveaux/${b.l.id}.js`, { method: 'HEAD' }); ok = r.ok && /script/.test(r.headers.get('content-type') || 'script') } catch (e) { }
+        K.busy = true; const ok = K.livres.includes(b.l.id);
         if (ok) { K.busy = false; mem.der = b.l.id; sauve(); K.aller(b.l.id); return }
         K.tone([110, 82.4], 'sine', 1.8, .1, .12); await K.say(b.l.nom, [b.l.clos, "La porte ne s'ouvre pas encore."])
       };
@@ -565,7 +565,7 @@ export default K => {
       if (u > Z) { D.fin = null; D.cine = 0; D.haute = 0; mem.fin = 1; sauve(); c.vu = 1; c.trait.geometry.setDrawRange(0, Infinity); c.haut.scale.y = 1; c.haut2.visible = false; D.leve = 1; P.x = 0; P.z = 52; P.y = 1.7; P.yaw = 0; P.pitch = .2; D.px = P.x; D.pz = P.z; FLAME.on = true; K.interface({ objectif: true, pouvoirs: true }); removeEventListener('keydown', D.passe); removeEventListener('pointerdown', D.passe); D.passe = null; K.busy = false; objectif(D); D.lapage() }
     };
     D.lapage = () => K.page({ k: 'La Brume', t: 'Ce que la brume cachait', html: '<p>Les cinq lieux sont aux pointes d\'un pentagramme. Chaque élément est à sa place, et le château est au milieu.</p>',
-      atteste: ['Les éléments autour de l\'étoile, Esprit en haut puis Eau, Feu, Terre et Air, suivent le rituel du pentagramme de la Golden Dawn, vers 1890.', 'Le solide à douze faces associé au Tout vient de Platon, dans le <i>Timée</i>.', 'L\'étoile à huit branches est le signe d\'Ishtar, le croissant couché celui du dieu Lune, Sîn.', 'Le cadran de Prague a bien un cercle du zodiaque décentré. Celui du XVᵉ siècle tourne encore.'],
+      atteste: ['Les éléments autour de l\'étoile, Esprit en haut puis Eau, Feu, Terre et Air, suivent les rituels du pentagramme de la Golden Dawn, à la fin du XIXᵉ siècle.', 'Le solide à douze faces associé au Tout vient de Platon, dans le <i>Timée</i>.', 'L\'étoile à huit branches est le signe d\'Ishtar, le croissant couché celui du dieu Lune, Sîn.', 'Le cadran de Prague a bien un cercle du zodiaque décentré. L\'horloge date de 1410 et marche encore, après bien des réparations.'],
       invente: ['La brume, le chevalier, le château et tout ce que tu as croisé en route.', 'La taille des bâtiments, et leur place les uns par rapport aux autres.'], boutons: ['Continuer'] });
     if (mem.fin) { D.dode.position.y = 96; D.chateau.haut.visible = true; D.chateau.vu = 1; D.leve = 1 }
     /* les routes d'or restent visibles après la fin */

@@ -1,0 +1,14 @@
+/* Le trajet entre les lieux : Brume → Éleusis → Brume → Ishtar → Brume, deux tours, une seule page.   node outils/essai-trajet.js [--tel] [dossier]
+   Il pousse les vraies portes de la Brume. Les lieux sont finis par K.finir, comme à leur dernière page. */
+const C = require('./capture.js'), fs = require('fs'); (async () => {
+  const tel = process.argv.includes('--tel'), dos = process.argv.slice(2).find(a => !a.startsWith('--')) || 'captures'; fs.mkdirSync(dos, { recursive: true });
+  const { s, url } = await C.serveur(), b = await C.navigateur(), p = await C.page(b, { tel, ctx: { viewport: tel ? { width: 640, height: 300 } : { width: 640, height: 360 } } }); await C.entre(p, url, 'brume'); let rate = 0;
+  const etat = () => p.evaluate(() => { const g = window.__g, K = g.K, D = g.DREAM, q = k => { const e = document.querySelector(`.pw button[data-k="${k}"]`); return e && e.offsetParent ? 1 : 0 }; return { lieu: D && D.id, pouvoirs: ['fire', 'cup', 'sword', 'coin'].map(q).join(''), x: +g.P.x.toFixed(1), z: +g.P.z.toFixed(1), pres: D && D.bat ? D.bat.map(b => [Math.hypot(b.ax - g.P.x, b.az - g.P.z), b.l.id]).sort((a, b) => a[0] - b[0])[0][1] : '', finis: D && D.bat ? D.bat.filter(b => b.fini).map(b => b.l.id).join() : '', but: document.getElementById('obj').innerText.replace(/\s+/g, ' ') } });
+  const attend = id => p.waitForFunction(i => { const d = document.getElementById('dlg'), q = d.hidden ? null : d.querySelector('.row button'); if (q) q.click(); return window.__g.DREAM && window.__g.DREAM.id === i && !window.__g.busy }, id, { timeout: 120000, polling: 700 }).then(() => p.waitForTimeout(3500));
+  console.log('départ', await etat());
+  for (let t = 0; t < 2; t++) for (const id of ['eleusis', 'ishtar']) {
+    await p.evaluate(i => { const g = window.__g, D = g.DREAM, b = D.bat.find(b => b.l.id === i); g.P.x = b.px; g.P.z = b.pz; D.ints.find(n => n.x === b.px && n.z === b.pz).act() }, id); await attend(id); let e = await etat(); console.log('entrée', id, e); if (e.lieu !== id) rate++;
+    await p.screenshot({ path: `${dos}/trajet-${t}-${id}.png` }); await p.evaluate(i => { window.__g.K.finir(i, {}) }, id); await attend('brume'); e = await etat(); console.log('retour de', id, e); if (e.pres !== id || !e.finis.includes(id)) rate++; await p.screenshot({ path: `${dos}/trajet-${t}-retour-${id}.png` }) }
+  /* une porte encore fermée répond par un texte */
+  await p.evaluate(() => { const g = window.__g, D = g.DREAM, b = D.bat.find(b => b.l.id === 'prague'); g.P.x = b.px; g.P.z = b.pz; D.entrer(b) }); await p.waitForTimeout(2500); console.log('Prague :', await p.evaluate(() => document.getElementById('dlg').innerText.replace(/\s+/g, ' ').slice(0, 140)));
+  console.log(p.err.length ? p.err : 'aucune erreur', rate ? rate + ' RATÉ' : 'trajet bon'); await b.close(); s.close(); process.exit(rate || p.err.length ? 1 : 0) })();

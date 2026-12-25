@@ -10,7 +10,7 @@ const C = require('./capture.js'), fs = require('fs'); (async () => {
   /* les lieux pas encore livrés répondent 404 à la vérification d'existence : c'est attendu */
   const attendu = e => /404/.test(e) && (/niveaux\/(ishtar|eleusis|egypte|prague|babylone|chateau)\.js/.test(e) || /Failed to load resource/.test(e));
   await p.evaluate(([tel, fin, pas]) => {
-    const g = window.__g, R = window.__r = { log: [], fini: '', trou: 0, bloque: 0, visites: 0, portes: [] }, cv = document.querySelector('canvas'); cv.setPointerCapture = () => { };
+    const g = window.__g; g.K.livres = []; /* toutes les portes restent fermées : le robot visite, il ne part pas (voir essai-trajet.js) */ const R = window.__r = { log: [], fini: '', trou: 0, bloque: 0, visites: 0, portes: [] }, cv = document.querySelector('canvas'); cv.setPointerCapture = () => { };
     const key = (c, t) => dispatchEvent(new KeyboardEvent(t, { code: c, bubbles: true })), pe = (t, x, y) => cv.dispatchEvent(new PointerEvent(t, { pointerId: 3, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true })); let m = false;
     const marche = v => { if (v === m) return; m = v; if (tel) { if (v) { pe('pointerdown', 90, 150); pe('pointermove', 90, 104) } else pe('pointerup', 90, 104) } else key('KeyW', v ? 'keydown' : 'keyup') };
     const bouton = k => { const e = document.querySelector(`.pw button[data-k="${k}"]`); if (tel) for (const t of ['pointerdown', 'pointerup']) e.dispatchEvent(new PointerEvent(t, { pointerId: 9, pointerType: 'touch', bubbles: true, cancelable: true })); else { key('Digit1', 'keydown'); key('Digit1', 'keyup') } };

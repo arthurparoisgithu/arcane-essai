@@ -96,7 +96,7 @@ h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;margin:0
   <p>Tu te réveilles au fond d'un bois, sans nom, les mains vides. Plus bas, entre les arbres, une lumière tremble.</p>
   <button id="go">Commencer</button>
   <p class="lvh">Ou choisis un passage</p><div class="lvls" id="lvls"></div>
-  <p class="ctl" id="ctl">Flèches ou ZQSD pour marcher, glisser pour regarder, E pour agir. 1 feu (maintenir pour charger), 2 coupe, 3 épée en main droite (maintenir pour parer), 4 pentacle. Casque conseillé.</p>
+  <p class="ctl" id="ctl">Flèches ou ZQSD pour marcher, Maj pour courir, glisser pour regarder, E pour agir. 1 feu (maintenir pour charger), 2 coupe, 3 épée en main droite (maintenir pour parer), 4 pentacle. Casque conseillé.</p>
 </div></div>
 <div class="top"><div class="obj" id="obj"><small>Tronçon 1</small><span id="objT"></span></div><button id="bBook">Carnet</button><button id="bSnd" aria-pressed="true">Son</button><button id="bSky">Ciel</button><button id="bLv">Passages</button></div>
 <button id="act" hidden></button>
@@ -2806,11 +2806,11 @@ const K={THREE,P,PL,cam,FLAME,FX,SMK,SHAKE,TRACE,POW,HUD,SND,sfx,mesh,lam,bas,wo
 // le registre : ajouter une ligne ici suffit pour qu'un niveau existe
 const NIVEAUX={brume:"La Brume",eleusis:"Éleusis",ishtar:"La descente d'Ishtar",babylone:"Babylone",egypte:"La nuit égyptienne",prague:"Prague",chateau:"Le château du gouffre",marais:"Essai · le marais gris"};
 // tant qu'un lieu n'est pas livré, il n'apparaît pas dans « Passages »
-const LIVRES=['eleusis','marais'];
-function quitteNiveau(D){K.vient=D.id;try{if(D.quitte)D.quitte(D)}catch(e){console.error(e)}try{if(D.zikN)D.zikN.stop();for(const n of[D.zik,...(D.sons||[])])if(n)n.disconnect()}catch(e){}D.scene.remove(cam);D.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of[].concat(o.material||[]))m.dispose()});delete DREAMS[D.id]}
+const LIVRES=['brume','eleusis','ishtar'];K.livres=LIVRES;
+function quitteNiveau(D){K.vient=D.id;obj('');try{if(D.quitte)D.quitte(D)}catch(e){console.error(e)}try{if(D.zikN)D.zikN.stop();for(const n of[D.zik,...(D.sons||[])])if(n)n.disconnect()}catch(e){}D.scene.remove(cam);D.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of[].concat(o.material||[]))m.dispose()});delete DREAMS[D.id]}
 async function chargeNiveau(id){try{if(!K.ombres)K.ombres=(await import('./moteur/ombres.js')).default(K);const D=(await import(`./niveaux/${id}.js`)).default(K);DREAMS[id]=Object.assign({id,noPortal:true,R:1e5,floorY:0,danger:true,fog:'#000000',bg:0,dens:.02,spawn:[0,0,0]},D);if(D.prepare)await D.prepare(DREAMS[id])}catch(e){delete DREAMS[id];console.error('niveau',id,e)}}
 // ---------- start ----------
-if(COARSE)$('ctl').textContent='Pouce gauche pour marcher, glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
+if(COARSE)$('ctl').textContent='Pouce gauche pour marcher (à fond pour courir), glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
 Promise.all(Object.entries(CARDS).map(([k,c])=>ST[k]?loadImg(k,c.src):null)).then(()=>{restore();if(ST.bat&&IMG.bat)drawHandCard(IMG.bat,'I · Le Bateleur')});
 const START_AT=null;
 // ---- choisir un passage : on prépare la sauvegarde, on recharge, puis « Entrer » lance le passage
