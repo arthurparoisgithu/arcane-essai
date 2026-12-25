@@ -257,11 +257,11 @@ export default K => {
 
       /* ---------- l'état du joueur : ce qu'il a encore, porte par porte ---------- */
       const bFeu = () => document.querySelector('.pw button[data-k="fire"]'); D.cle = e => { if (D.nuit && (e.code === 'Digit1' || e.code === 'Numpad1')) e.stopImmediatePropagation() }; addEventListener('keydown', D.cle, true);
-      const VIT = [10, 8.8, 8, 7.4, 6.8, 6.2, 4.4, 3.7];                         // vitesse de la remontée, selon ce qui manque encore
+      const VIT = [9.2, 8.2, 7.4, 6.7, 6.1, 5.5, 4, 3.3];                         // vitesse de la remontée, selon ce qui manque encore
       const etat = n => { D.perdu = n; D.nuit = n >= 7;
         K.interface({ pouvoirs: !D.trone }); { const ob = document.getElementById('obj'); if (ob) ob.style.visibility = n < 1 ? '' : 'hidden' } K.pouvoirs({ flame: true, throw: n < 7, scarab: n < 3, sword: n < 4, cup: n < 5 }); const b = bFeu(); if (b) b.style.display = D.nuit ? 'none' : ''; if (D.nuit) { FLAME.on = false; FLAME.k = 0 } else if (!FLAME.on) FLAME.on = true;
         if (n >= 5) PL.cups = 0; K.HUD.hp(); O.E.forEach(e => e.mk.scale.setScalar(n < 3 ? .36 : .0001));
-        if (D.monte) { D.allure = VIT[n] / 4.6; D.vmax = VIT[n] * 1.22 } else { D.allure = n < 6 ? 1 : .5; D.vmax = n < 6 ? 0 : 2.35 }
+        if (D.monte) { D.allure = VIT[n] / 4.6; D.vmax = VIT[n] * 1.15 } else { D.allure = n < 6 ? 1 : .5; D.vmax = n < 6 ? 0 : 2.35 }
         D.mix = n < 2 ? { air: .07, drone: .1 } : { air: 0, drone: 0 }; if (!D.monte) { K.musique(n < 1 ? .3 : 0, 2); D.grisBut = AMB[n].g } };
       const RAZ = { 5: () => { dY.fill(0); dV.fill(0); for (let i = 0; i < DN * 3; i++) poseDalle(i); dalles.instanceMatrix.needsUpdate = true; D.front = null } };
 
@@ -289,7 +289,7 @@ export default K => {
       const ceremonie = async n => { const q = G[n]; D.cine = 1; K.busy = true; document.getElementById('act').hidden = true; O.repos(); const x0 = P.x, z0 = P.z, zc = q.z + 7.2; q.eclatBut = 1; pierre(1.6, .16); if (n === 1) { const b = verrous[1].b; anim(1.4, u => { b.position.x = -sm(u) * 3.4; if (u >= 1) b.visible = false }) }
         anim(1.6, u => { P.x = mix(x0, 0, sm(u)); P.z = mix(z0, zc, sm(u)) }); await tourne3(0, n === 5 ? .5 : .62, 1.7); await attends(n < 3 ? 1.4 : .8);
         portier.vis = 1; portier.x = 0; portier.z = q.z - .4; portier.y = 0; habit(portier, 'portier'); portier.m.opacity = 1; coup(98, 97, 3, .12); coup(146.8, 146, 3, .06); anim(2.2, u => { portier.z = q.z + mix(-.6, 2.6, sm(u)); portier.pl = 1 - u }); await tourne3(0, .03, 2); portier.pl = 0; await attends(.5); habit(portier, 'portier_main'); plumeSon(.06); await attends(.7);
-        await PERTES[n](); etat(n); if (n < 7) D.grisBut = AMB[n].g; await attends(.4); if (DEMANDE[n]) await parle(DEMANDE[n], 1.9); habit(portier, 'portier'); coup(73.4, 73, 3.4, .16); await parle(REGLE, 3.3);
+        await PERTES[n](); PL.hp = PL.max; etat(n); if (n < 7) D.grisBut = AMB[n].g; await attends(.4); if (DEMANDE[n]) await parle(DEMANDE[n], 1.9); habit(portier, 'portier'); coup(73.4, 73, 3.4, .16); await parle(REGLE, 3.3);
         q.but = 1; pierre(n === 4 ? 1.8 : 3, .34); await anim(1.6, u => { portier.x = sm(u) * Math.min(q.p.a + 1.5, 6.2) }); await attends(.7); D.cine = 0; K.busy = false };
 
       const reprise = s => { const v = D.zikN, c = C(); if (!v || !c) return; const b = c.createBufferSource(); b.buffer = v.buffer; b.loop = true; b.loopStart = .2; b.loopEnd = 78.2; b.connect(D.zik); b.start(0, s); try { v.stop() } catch (e) { } D.zikN = b };   // la musique revient à son moment le plus haut
