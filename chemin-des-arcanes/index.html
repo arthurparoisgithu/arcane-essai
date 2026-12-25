@@ -108,6 +108,8 @@ h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;margin:0
 <script type="module">
 import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 {
+// un niveau de la Brume (niveaux/*.js) se joue hors du chemin : tous les pouvoirs en main, et la partie du chemin n'est jamais touchée
+const NIV=(()=>{let l=null;try{l=new URLSearchParams(location.search).get('niveau')||(sessionStorage.getItem('arc-lv')||'').replace(/^(?!brume:).*$/,'').replace('brume:','')}catch(e){}return l&&/^[a-z0-9-]+$/.test(l)?l:null})();
 // ---------- data: path order ----------
 const ACTS=["Acte I · La lisière et le village","Acte II · La route et le fort","Acte III · La montée","Acte IV · Le château"];
 const S=[
@@ -484,7 +486,7 @@ async function loadModel(url){const j=await (await fetch(url)).json();const b64=
  dv.setUint32(20+jl,bl,true);dv.setUint32(24+jl,0x004E4942,true);const o=28+jl;for(let i=0;i<n;i++)out[o+i]=b64.charCodeAt(i);return new Promise((res,rej)=>new GLTFLoader().parse(out.buffer,'',res,rej))}
 // the Bateleur, 3D model (Meshy, rigged) with hand-made idle animation
 const BAT3={};
-loadModel('models/bateleur_hd.json').then(gl=>{const m=gl.scene;m.rotation.y=Math.PI;m.scale.setScalar(1.12);
+(NIV?new Promise(()=>{}):loadModel('models/bateleur_hd.json')).then(gl=>{const m=gl.scene;m.rotation.y=Math.PI;m.scale.setScalar(1.12);
  m.traverse(o=>{if(o.isMesh){const om=o.material;const L=new THREE.MeshStandardMaterial({map:om.map,normalMap:om.normalMap,roughness:.82,metalness:0,side:THREE.DoubleSide,color:0xd0c4bc});if(L.normalMap)L.normalScale.set(1.2,1.2);o.material=L;o.castShadow=o.receiveShadow=true;o.frustumCulled=false}
   if(o.isBone){BAT3[o.name]=o;o.userData.q0=o.quaternion.clone()}});
  for(const c of [...bat.children])c.visible=false;bat.add(m);bat.userData.arm=new THREE.Object3D();BAT3.ok=true}).catch(e=>console.warn('bat glb',e));
@@ -549,7 +551,8 @@ $('bSnd').onclick=()=>{SND.on=!SND.on;$('bSnd').setAttribute('aria-pressed',SND.
 // ---------- state ----------
 const ST={mat:false,bat:false,talked:false,placed:{},carry:null,intent:'',end:false,lessons:[],found:{}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem('arcanes-t2')||'{}'));ST.carry=null}catch(e){}
-const save=()=>{try{localStorage.setItem('arcanes-t2',JSON.stringify({...ST,carry:null}))}catch(e){}};ST.pw=ST.pw||{};if(ST.torch===undefined)ST.torch=!!(ST.mat||ST.pw.flame);const FLAME={on:true,k:ST.pw.flame?1:0,away:0};
+if(NIV)Object.assign(ST,{torch:true,mat:true,bat:true,end:true,pw:{flame:true,cup:true,throw:true,scarab:true,sword:true}});
+const save=()=>{if(NIV)return;try{localStorage.setItem('arcanes-t2',JSON.stringify({...ST,carry:null}))}catch(e){}};ST.pw=ST.pw||{};if(ST.torch===undefined)ST.torch=!!(ST.mat||ST.pw.flame);const FLAME={on:true,k:ST.pw.flame?1:0,away:0};
 const IMG={};function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r(i)};i.onerror=()=>r(null);i.src=src})}
 const CARDS={mat:{n:"0",t:"Le Mat",src:"img/01.jpg"},bat:{n:"I",t:"Le Bateleur",src:"img/02.jpg"}};
 // ---------- UI ----------
@@ -954,7 +957,7 @@ const DREAMS={
    D.ints.push({x:0,z:4.6,r:1.6,label:()=>'Toucher la limite du cercle',act:()=>say("Le cercle",["Avant toute opération, le magicien trace un cercle. Rien de ce qu'il appelle ne peut le franchir.","Sortir du cercle, c'est se livrer. Ce n'est pas la craie qui protège : c'est la volonté de rester dedans."])})},
   tick(D,t,dt){for(const s of D.seals){s.a+=.004;s.p.position.set(Math.cos(s.a)*3,2.4+Math.sin(t+s.a)*.3,Math.sin(s.a)*3);s.p.rotation.y=t*.6}D.pg.rotation.y=t*.8;D.pg.position.y=1.3+Math.sin(t*1.4)*.12;
    const pr=Math.hypot(P.x,P.z);for(const s of D.sh){s.a+=s.sp*dt;const target=pr>3.8?6.6:s.r;s.cr=(s.cr||s.r)+(target-(s.cr||s.r))*Math.min(1,dt*.6);s.f.position.set(Math.cos(s.a)*s.cr,0,Math.sin(s.a)*s.cr);s.f.lookAt(P.x,0,P.z)}}}};
-async function enterDream(id,H){const D=DREAMS[id];if(!D)return;busy=true;$('act').hidden=true;fadeEl.style.opacity=1;sfx.dream();await wait(1000);
+async function enterDream(id,H){let D=DREAMS[id];if(!D&&!NIVEAUX[id])return;busy=true;$('act').hidden=true;fadeEl.style.opacity=1;sfx.dream();await Promise.all([wait(1000),D?0:chargeNiveau(id)]);D=DREAMS[id];if(!D){fadeEl.style.opacity=0;busy=false;toast("Ce lieu n'a pas pu se charger. Vérifie ta connexion.",5000);return}
  if(!D.scene){D.scene=new THREE.Scene();D.scene.background=new THREE.Color(D.bg);D.scene.fog=new THREE.FogExp2(D.bg,D.dens);D.fogCol=new THREE.Color(D.fog);D.ints=[];D.build(D);if(!D.noPortal)portal(D,D.exit[0],D.exit[1]);D.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false}})}
  DREAMRET={x:P.x,z:P.z,yaw:P.yaw,H,up:H.up};D.scene.add(cam);DREAM=D;P.x=D.spawn[0];P.z=D.spawn[1];P.yaw=D.spawn[2];P.pitch=.08;P.y=1.7;inL.intensity=0;inL2.intensity=0;dust.visible=false;
  fadeEl.style.opacity=0;await wait(800);busy=false;toast(D.title,2200);if(D.intro){await say('',D.intro);if(D.once)D.intro=null}}
@@ -1201,7 +1204,7 @@ const KNIGHT=(()=>{const TX=-291.6,TZ=410.6,dx=-.8,dz=.6,x=TX+dx*1.68,z=TZ+dz*1.
  COL.push([TX,TZ,1.25],[x+dx*.9,z+dz*.9,.95]);
  const g=new THREE.Group();g.rotation.order='YXZ';{const yb=ground(x-dx*.5,z-dz*.5),yf=ground(x+dx*1.5,z+dz*1.5);g.position.set(x,(ground(x,z)+yb*.25+yf*.25)/1.5-.02,z);g.rotation.set(Math.atan2(yb-yf,2),Math.atan2(dx,dz),0)}scene.add(g);
  const kt=new THREE.TextureLoader().load('tex/knight3d.png');kt.flipY=false;kt.magFilter=kt.minFilter=THREE.NearestFilter;kt.generateMipmaps=false;kt.colorSpace=THREE.SRGBColorSpace;const KM=lamUV2(kt,{emissive:0x5a4e48,emissiveMap:kt,side:THREE.DoubleSide});
- loadModel('models/knight.json').then(gl=>{const m=gl.scene;m.scale.setScalar(2.4);m.traverse(o=>{if(!o.isMesh)return;o.material=KM;o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false});g.add(m);g.userData.m=m}).catch(e=>console.error('knight',e));
+ (NIV?new Promise(()=>{}):loadModel('models/knight.json')).then(gl=>{const m=gl.scene;m.scale.setScalar(2.4);m.traverse(o=>{if(!o.isMesh)return;o.material=KM;o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false});g.add(m);g.userData.m=m}).catch(e=>console.error('knight',e));
  let n=0;const L=[["…","Ne t'arrête pas pour moi. J'ai porté cette épée jusqu'ici, et elle ne tranche pas ce que je suis venu combattre.","Dix épées dans le dos : c'est la dernière lame de la suite. On ne tombe pas plus bas. Alors la nuit ne peut que finir.","Deux arbres gardent la porte : la rigueur et la clémence. Passe entre les deux. Celui qui penche d'un côté ne voit plus l'entrée."],
   ["Elle te demandera le jour de ta naissance. Réponds juste.","Ce que tu es venu chercher, tu l'as apporté avec toi."],["Va. Je garde le chemin derrière toi."]];
  // sa torche, plantée dans la terre à côté de lui : la seule lumière du bois
@@ -2618,19 +2621,23 @@ const POW=(()=>{const g=new THREE.Group();cam.add(g);const S={},D={palm:[94,95],
  const fwd=new THREE.Vector3(),rgt=new THREE.Vector3();
  function down(k){if(busy||PL.dead)return;if(!({fire:ST.pw.flame,cup:ST.pw.cup,sword:ST.pw.sword,coin:ST.pw.scarab})[k])return;st.held[k]=performance.now();
   if(k==='fire'){if(!FLAME.on){FLAME.on=true;sfxNoise(.35,300,900,.1);delete st.held[k];return}if(!ST.pw.throw){FLAME.on=false;sfxNoise(.2,500,120,.08);delete st.held[k];return}if(st.cd.fire>0)return;use('fire');st.raise=1;VM.rb=0;st.act='charge';st.charge=0;sfxNoise(.5,200,600,.12)}
-  if(k==='cup'){if(st.act==='drink')return;if(PL.cups<=0){toast('La coupe est vide. Remplis-la au puits.',2200);return}if(PL.hp>=PL.max){toast('Tu n\'as pas besoin de boire.',1600);return}use('cup');st.act='drink';st.at=0}
-  if(k==='sword'){if(DGT){if(st.dA>=0&&st.dA<.3)return;use('dag');st.dA=0;st.dHit=false;st.act='dag';sfxNoise(.16,1800,5200,.1)}else{use('sword');st.swIdle=0;SWA.attack()}}
-  if(k==='coin'){if(st.cd.coin>0){toast('Le scarabée se recharge…',1400);return}use('coin');st.act='coin';st.at=0}}
+  if(k==='cup'){if(st.act==='drink')return;if(PL.cups<=0){toast('La coupe est vide. Remplis-la au puits.',2200);return}if(PL.hp>=PL.max&&!(DREAM&&DREAM.ombres)){toast('Tu n\'as pas besoin de boire.',1600);return}use('cup');st.act='drink';st.at=0}
+  if(k==='sword'){if(DREAM&&DREAM.ombres){st.cur='dag';VM.rb=1;return}if(DGT){if(st.dA>=0&&st.dA<.3)return;use('dag');st.dA=0;st.dHit=false;st.act='dag';sfxNoise(.16,1800,5200,.1)}else{use('sword');st.swIdle=0;SWA.attack()}}
+  if(k==='coin'){if(DREAM&&DREAM.ombres){if(st.act==='coin')return;const m=DREAM.ombres.scarabee();if(!m)return;use('coin');st.act='coin';st.at=0;return}if(st.cd.coin>0){toast('Le scarabée se recharge…',1400);return}use('coin');st.act='coin';st.at=0}}
  function up(k){const t0=st.held[k];delete st.held[k];if(k==='fire'&&st.act==='charge'&&performance.now()-(t0||0)<230){st.act=null;st.charge=0;st.cur=null;FLAME.on=false;sfxNoise(.2,500,120,.08);return}if(k==='fire'&&st.act==='charge'){FLAME.away=1.15;st.act='throw';st.at=0;const c=st.charge;st.pend=()=>{cam.getWorldDirection(fwd);rgt.set(1,0,0).applyQuaternion(cam.quaternion);const p=cam.position.clone().addScaledVector(fwd,.9).addScaledVector(rgt,.18).add(new THREE.Vector3(0,-.12,0));
-   fireball(p,fwd.clone().multiplyScalar(20+c*6).add(new THREE.Vector3(0,1.2,0)),.25+c*.45,'player',14+c*32);st.fov=5+c*5;SHAKE.a=Math.max(SHAKE.a,.03+c*.05);sfxNoise(.45,300+c*400,1400,.3);};st.cd.fire=.55;st.charge=0}
+   if(DREAM&&DREAM.ombres)DREAM.ombres.tir();if(DREAM&&DREAM.bruit)DREAM.bruit('feu',1);fireball(p,fwd.clone().multiplyScalar(20+c*6).add(new THREE.Vector3(0,1.2,0)),.25+c*.45,'player',14+c*32);st.fov=5+c*5;SHAKE.a=Math.max(SHAKE.a,.03+c*.05);sfxNoise(.45,300+c*400,1400,.3);};st.cd.fire=.55;st.charge=0}
+  if(k==='sword'&&DREAM&&DREAM.ombres){if(t0&&performance.now()-t0<330)trait();return}
   if(k==='sword'){st.parry=false}}
+ function trait(){if(busy||PL.dead||(st.dA>=0&&st.dA<.3))return;use('dag');st.dA=0;st.dHit=false;st.act='dag';sfxNoise(.16,1800,5200,.1)}
  function frame(dt){const d=.5,hh=d*Math.tan(cam.fov*Math.PI/360),hw=hh*cam.aspect;let h=hh*2*.62;const mx=hw*2*.46;
-  for(const k in st.cd)if(st.cd[k]>0){st.cd[k]=Math.max(0,st.cd[k]-dt);HUD.cd(k,st.cd[k]/(k==='coin'?18:k==='fire'?.55:1))}
+  for(const k in st.cd)if(st.cd[k]>0){st.cd[k]=Math.max(0,st.cd[k]-dt);HUD.cd(k,Math.min(1,st.cd[k]/((st.cdM&&st.cdM[k])||(k==='coin'?18:k==='fire'?.55:1))))}
   if(st.cur==='fire'){VM.rb=0;if(!st.act&&!st.held.fire){st.cur=null;st.raise=0;VM.kick=1}}
   // sheath the sword after a while, hide the right hand when idle
   if(st.cur==='sword'&&SWA.st.phase==='idle'&&!st.held.sword){st.swIdle+=dt;if(st.swIdle>4)st.cur=null}else st.swIdle=0;
   if(st.cur&&st.cur!=='sword'&&!st.act&&!Object.keys(st.held).length){st.idle=(st.idle||0)+dt;if(st.idle>(st.cur==='dag'?3.5:1.2))st.cur=null}else st.idle=0;
   if(st.held.sword&&performance.now()-st.held.sword>230&&st.cur==='sword'){st.parry=true}
+  // devant les ombres, garder la dague pressée trace le cercle au sol
+  if(DREAM&&DREAM.ombres&&st.held.sword&&!busy&&performance.now()-st.held.sword>=330){delete st.held.sword;if(DREAM.ombres.cercle()){st.cur='dag';st.dA=0;st.dHit=true;st.act='dag'}}
   if(st.cur){st.raise=Math.min(1,st.raise+dt*5.5);st.lastKey=st.cur}else{st.raise=Math.max(0,st.raise-dt*5);if(st.raise<=0)VM.rb=0}
   if(ST.pw.flame){FLAME.away=Math.max(st.act==='charge'?.3:0,FLAME.away-dt);const tg=FLAME.on&&FLAME.away<=0&&st.cur!=='sword'?1:0;FLAME.k+=(tg-FLAME.k)*Math.min(1,dt*(tg?4.5:11));VM.th=0}else VM.th=Math.max(0,Math.min(1,(VM.th||0)+dt*(!VM.cine&&(!ST.torch||st.cur==='sword'||SORC.S.in||DREAM===DREAMS.astral)?(ST.torch?4.5:9):-(VM.give?1.1:3))));SWA.update(dt,st.cur==='sword',st.parry&&st.cur==='sword',d,hh,hw);
   const bx=Math.sin(P.bob*.5)*.012,by=Math.abs(Math.cos(P.bob*.5))*.012;
@@ -2649,7 +2656,7 @@ const POW=(()=>{const g=new THREE.Group();cam.add(g);const S={},D={palm:[94,95],
       x+=hw*.05*(1-a)*(1-b)-k*hw*.17;y+=-sh*.08*(1-a)+k*sh*.16;rot=-.14*(1-a)+k*.22;sc=1+.04*(1-a)-k*.1;if(u<.3)x+=Math.sin(u*90)*.0025*k}
      if(u>.56)st.act=null}}
    if(key==='cup'&&st.act==='drink'){const u=st.at,k1=ease((u-.12)/.45),k2=ease((u-1.25)/.4);x-=(k1-k2)*hw*.3;y+=(k1-k2)*sh*.5;rot+=(k1-k2)*.22;sc=1+(k1-k2)*.16;hf=u<.3?0:u<.62?1:u<1.3?2:u<1.5?1:0;
-    if(u>.55&&!st.healed){st.healed=1;PL.cups--;st.heal=1.3;HUD.flash('heal');tone([523,659,784,1046],'sine',1.6,.07,.09);HUD.hp()}if(u>1.7){st.act=null;st.healed=0}}
+    if(u>.55&&!st.healed){st.healed=1;PL.cups--;if(DREAM&&DREAM.ombres)DREAM.ombres.coupe();st.heal=1.3;HUD.flash('heal');tone([523,659,784,1046],'sine',1.6,.07,.09);HUD.hp()}if(u>1.7){st.act=null;st.healed=0}}
    if(key==='sword'){const u=st.at;const s=st.combo?-1:1;
     if(st.parry){rot=1.3;x-=hw*.28;y+=sh*.42}
     else if(st.act==='slash'){const k0=ease(u/.07),k1=ease((u-.07)/.11),k2=ease((u-.2)/.3);const a=s>0?(-.4*k0+2.0*k1)*(1-k2):(.3*k0-1.4*k1)*(1-k2);rot=a;x-=k1*(1-k2)*hw*.22*s;y+=(k0-k1*.4)*(1-k2)*sh*.06;
@@ -2659,7 +2666,7 @@ const POW=(()=>{const g=new THREE.Group();cam.add(g);const S={},D={palm:[94,95],
     else rot=Math.sin(performance.now()*.0015)*.03;
     trail.position.set(x,y,-d+.01);trail.scale.set(sw*3.2,sw*3.2,1);trail.rotation.z=s>0?.75:-.35}
    if(key==='coin'&&st.act==='coin'){const u=st.at,k1=ease(u/.25),k2=ease((u-1.1)/.35);x-=(k1-k2)*hw*.24;y+=(k1-k2)*sh*.3;sc=1+(k1-k2)*.1;hf=u>.14&&u<1.22?1:0;
-    if(u>.3&&!st.cast){st.cast=1;PL.shield=10;st.cd.coin=18;st.glowT=0;HUD.flash('shield');HUD.hp();tone([392,523,659,784],'triangle',1.8,.06,.05);sfxNoise(.8,600,2400,.12)}if(u>1.5){st.act=null;st.cast=0}}
+    if(u>.3&&!st.cast&&DREAM&&DREAM.ombres){st.cast=1;st.glowT=0;DREAM.ombres.lance()}else if(u>.3&&!st.cast){st.cast=1;PL.shield=10;st.cd.coin=18;st.glowT=0;HUD.flash('shield');HUD.hp();tone([392,523,659,784],'triangle',1.8,.06,.05);sfxNoise(.8,600,2400,.12)}if(u>1.5){st.act=null;st.cast=0}}
    m.position.set(x,y,-d);m.rotation.z=rot;m.scale.multiplyScalar(sc);if(hm)m.material.map.offset.x=hf/hm.n;if(key==='palm'){m.position.x=-x;m.rotation.z=-rot;m.scale.x*=-1;if(VM.h3)m.visible=false}
    {const pm=S.push;pm.visible=!!(st.push&&key==='palm'&&pm.material.map);if(pm.visible){const u2=sh/95;pm.scale.set(77*u2*st.pS,86*u2*st.pS,1);pm.position.set(st.pX,st.pY,-d);pm.rotation.z=st.pR;
      for(let i=0;i<PG.length;i++){const g=PG[i];g.visible=st.pSm>.02;if(g.visible){g.material.map=pm.material.map;g.scale.copy(pm.scale);g.position.set(st.pX+hw*.035*(i+1)*st.pSm,st.pY-sh*.03*(i+1)*st.pSm,-d-.001);g.scale.multiplyScalar(1+.06*(i+1)*st.pSm);g.rotation.z=st.pR;g.material.opacity=st.pSm*(i?.18:.4)}}}else PG.forEach(g=>g.visible=false);if(key==='palm'){pm.position.x*=-1;pm.scale.x*=-1;pm.rotation.z*=-1;PG.forEach(g=>{g.position.x*=-1;g.scale.x*=-1;g.rotation.z*=-1});if(VM.h3){pm.visible=false;PG.forEach(g=>g.visible=false)}}}
@@ -2675,7 +2682,7 @@ const POW=(()=>{const g=new THREE.Group();cam.add(g);const S={},D={palm:[94,95],
   // fov kick
   st.fov*=Math.pow(.02,dt);const f=62+st.fov;if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix()}
   if(PL.shield>0){PL.shield-=dt;if(PL.shield<=0){PL.shield=0;HUD.hp();toast('La protection du scarabée se dissipe.',1600)}}}
- SWA.st.onHit=()=>{sfxNoise(.2,2600,500,.24,.8);cam.getWorldDirection(fwd);let any=false;for(const e of ENE){if(e.dead)continue;const dx=e.f.position.x-P.x,dz=e.f.position.z-P.z,dd=Math.hypot(dx,dz);if(dd<3.6&&(dx*fwd.x+dz*fwd.z)/dd>.4){damageEnemy(e,22,new THREE.Vector3(P.x,0,P.z));any=true;const p=e.f.position;for(let i=0;i<18;i++)FX.emit(p.x,p.y+1.3,p.z,(Math.random()-.5)*6,Math.random()*4,(Math.random()-.5)*6,.35,0xffffff,0xff5020,5)}}if(any){SWA.stop(.08);SHAKE.a=Math.max(SHAKE.a,.06);sfxNoise(.25,700,200,.3,1)}};
+ SWA.st.onHit=()=>{if(DREAM&&DREAM.ombres){DREAM.ombres.trait();return}sfxNoise(.2,2600,500,.24,.8);cam.getWorldDirection(fwd);let any=false;for(const e of ENE){if(e.dead)continue;const dx=e.f.position.x-P.x,dz=e.f.position.z-P.z,dd=Math.hypot(dx,dz);if(dd<3.6&&(dx*fwd.x+dz*fwd.z)/dd>.4){damageEnemy(e,22,new THREE.Vector3(P.x,0,P.z));any=true;const p=e.f.position;for(let i=0;i<18;i++)FX.emit(p.x,p.y+1.3,p.z,(Math.random()-.5)*6,Math.random()*4,(Math.random()-.5)*6,.35,0xffffff,0xff5020,5)}}if(any){SWA.stop(.08);SHAKE.a=Math.max(SHAKE.a,.06);sfxNoise(.25,700,200,.3,1)}};
  addEventListener('keydown',e=>{if(e.repeat||e.target.tagName==='INPUT')return;const k={Digit1:'fire',Digit2:'cup',Digit3:'sword',Digit4:'coin',Numpad1:'fire',Numpad2:'cup',Numpad3:'sword',Numpad4:'coin'}[e.code];if(k){audioStart();down(k)}});
  addEventListener('keyup',e=>{const k={Digit1:'fire',Digit2:'cup',Digit3:'sword',Digit4:'coin',Numpad1:'fire',Numpad2:'cup',Numpad3:'sword',Numpad4:'coin'}[e.code];if(k)up(k)});
  return{down,up,frame,st,drink(){st.cur='cup';st.raise=0;VM.rb=1;st.act='drink';st.at=0;st.healed=0;PL.cups++;PL.hp=Math.min(PL.hp,PL.max-1)}}})();
@@ -2740,7 +2747,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;T0+=dt;
  const gy=(DREAM?(DREAM.floorY||0):(HY!==null?HY:ground(P.x,P.z)))+1.7;P.y+=(gy-P.y)*Math.min(1,dt*10);cam.position.set(P.x,P.y+Math.sin(P.bob)*.04,P.z);cam.rotation.set(P.pitch,P.yaw,0,'YXZ');
  hand.position.set(Math.sin(P.bob*.5)*.012,Math.abs(Math.cos(P.bob*.5))*.014,0);
  // flames
- FLF.offset.x=(Math.floor(T0*11)%4)*.25;for(const sp of SMOKE){const t=(T0*.12+sp.userData.k)%1;sp.position.y=(sp.userData.y0||6.8)+t*7;sp.position.x=(sp.userData.x0??-1.65)+t*1.6;const sc=1.2+t*3.5;sp.scale.set(sc,sc,1);sp.material.opacity=.5*Math.sin(t*Math.PI)}FL.forEach((f,i)=>{const k=.9+Math.random()*.15;f.scale.set(k,k*(1+Math.random()*.12),k)});if(SND.music){const A=DREAM===DREAMS.astral,TP=DREAM===DREAMS.temple,EX=DREAM===DREAMS.eaux,e=A?(DREAM.ec||0):0,q=A?DREAM.seq:0,c=SND.ctx.currentTime,st=(g,v,k)=>g&&g.gain.setTargetAtTime(v,c,k);st(SND.music,A||TP||EX?0:.42,A?2.2:2);{const hs=A?(DREAM.hush??1):1,cl=x=>Math.max(0,Math.min(1,x));st(SND.air,TP?.1:EX?.07:!A?0:hs*(q>=1?.07:e>=1?.12:.44-.34*cl(e/.6)),hs<1?.05:A?2.5:1.5);st(SND.drone,TP?.2:EX?.1:!A?0:hs*(q>=1?.2:.3*cl((e-.66)/.12)),hs<1?.05:A?2.2:1.5)}st(SND.bell,EX?.2:A&&q>=1?.36:0,A?4:1.5)}torchL.intensity=((inHouse?7:20)+Math.sin(T0*13)*(inHouse?1:3)+Math.random()*(inHouse?1.5:4))*(DREAM===DREAMS.astral?.18:DREAM===DREAMS.temple?.4:DREAM===DREAMS.eaux?.55:DREAM===DREAMS.jardin?.5:DREAM===DREAMS.village?.6:SORC.S.in?.05:1)*(ST.pw.flame?FLAME.k:ST.torch?1:0);nightL.intensity+=(((!ST.torch&&!DREAM)?7:0)-nightL.intensity)*Math.min(1,.05);{const tp=DREAM===DREAMS.temple;torchL.distance=tp?64:24;torchL.decay=tp?.5:1.5}
+ FLF.offset.x=(Math.floor(T0*11)%4)*.25;for(const sp of SMOKE){const t=(T0*.12+sp.userData.k)%1;sp.position.y=(sp.userData.y0||6.8)+t*7;sp.position.x=(sp.userData.x0??-1.65)+t*1.6;const sc=1.2+t*3.5;sp.scale.set(sc,sc,1);sp.material.opacity=.5*Math.sin(t*Math.PI)}FL.forEach((f,i)=>{const k=.9+Math.random()*.15;f.scale.set(k,k*(1+Math.random()*.12),k)});if(SND.music){const A=DREAM===DREAMS.astral,TP=DREAM===DREAMS.temple,EX=DREAM===DREAMS.eaux,e=A?(DREAM.ec||0):0,q=A?DREAM.seq:0,c=SND.ctx.currentTime,st=(g,v,k)=>g&&g.gain.setTargetAtTime(v,c,k);st(SND.music,A||TP||EX?0:.42,A?2.2:2);{const hs=A?(DREAM.hush??1):1,cl=x=>Math.max(0,Math.min(1,x));st(SND.air,TP?.1:EX?.07:!A?0:hs*(q>=1?.07:e>=1?.12:.44-.34*cl(e/.6)),hs<1?.05:A?2.5:1.5);st(SND.drone,TP?.2:EX?.1:!A?0:hs*(q>=1?.2:.3*cl((e-.66)/.12)),hs<1?.05:A?2.2:1.5)}st(SND.bell,EX?.2:A&&q>=1?.36:0,A?4:1.5)}torchL.intensity=((inHouse?7:20)+Math.sin(T0*13)*(inHouse?1:3)+Math.random()*(inHouse?1.5:4))*(DREAM&&DREAM.torche!==undefined?DREAM.torche:DREAM===DREAMS.astral?.18:DREAM===DREAMS.temple?.4:DREAM===DREAMS.eaux?.55:DREAM===DREAMS.jardin?.5:DREAM===DREAMS.village?.6:SORC.S.in?.05:1)*(ST.pw.flame?FLAME.k:ST.torch?1:0);nightL.intensity+=(((!ST.torch&&!DREAM)?7:0)-nightL.intensity)*Math.min(1,.05);{const tp=DREAM===DREAMS.temple;torchL.distance=tp?64:24;torchL.decay=tp?.5:1.5}
  LAMPS.forEach((L,i)=>{if(L)L.intensity=24+Math.sin(T0*7+i)*3});
  // ash & fireflies
  const ap=ashG.attributes.position;for(let i=0;i<ASH;i++){let y=ap.getY(i)-dt*(.6+(i%5)*.15),x=ap.getX(i)+dt*.5;if(y<0)y+=24;ap.setXYZ(i,x>30?x-60:x,y,ap.getZ(i))}ap.needsUpdate=true;ash.position.set(P.x,P.y-8,P.z);
@@ -2758,11 +2765,28 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;T0+=dt;
   if(DREAM){}else if(ST.bat&&!ST.end&&near(END.x,END.z)<7){ST.end=true;save();finale()}else if(!ST.bat&&near(END.x,END.z)<7&&!toast.e){toast.e=1;toast("Le Bateleur t'attend à la sortie de la forêt.")}
   if(!DREAM)houseLight()}
  else $('act').hidden=true;
- if(DREAM&&DREAM.tick)DREAM.tick(DREAM,T0,dt);
+ if(DREAM&&DREAM.ombres)DREAM.ombres.tick(dt);if(DREAM&&DREAM.tick)DREAM.tick(DREAM,T0,dt);
  sky.position.copy(cam.position);lookFrame(dt);PP.render();requestAnimationFrame(frame)}
 async function finale(){busy=true;await say('',["La grand-rue s'ouvre devant toi. Des fenêtres s'allument une à une, comme si le village t'attendait.","Le Bateleur est déjà là, adossé au puits. Il ne dit rien. Il sourit."]);
  const ov=$('ov');ov.hidden=false;ov.innerHTML=`<div class="panel"><p class="k">Fin du tronçon 1</p><h2>La lisière et le village</h2><p>Tu as rendu leur image à <b>2 cartes sur 22</b> : le Mat et le Bateleur. Tu as trouvé <b>${Object.keys(ST.found).length} protection${Object.keys(ST.found).length>1?'s':''} sur 6</b> dans les maisons.</p><p>La suite du chemin passe par la maison voilée, l'herboriste et la chapelle, puis la croisée. Elle arrive avec le prochain tronçon.</p><div class="row"><button id="fRe">Recommencer</button><button class="main" id="fOk">Continuer à explorer</button></div></div>`;
  $('fOk').onclick=()=>{ov.hidden=true;busy=false};$('fRe').onclick=()=>{try{localStorage.removeItem('arcanes-t2')}catch(e){}location.reload()}}
+// ---------- la trousse : tout ce qu'un niveau séparé (niveaux/<id>.js) a le droit d'utiliser ----------
+const BRUME={lieux:{},...(()=>{try{return JSON.parse(localStorage.getItem('arcanes-brume-v1')||'{}')}catch(e){return{}}})()};
+const K={THREE,P,PL,cam,FLAME,FX,SMK,SHAKE,TRACE,POW,HUD,SND,sfx,mesh,lam,bas,worldMat,lamUV2,pxCanvas,nearestTex,flame,haloT,discT,ringT,sealT,addM,glyph,glyphT,hooded,stars,motes,
+ say,ask,toast,obj,tone,sfxNoise,blast,hurtPlayer,wait,fadeEl,fondu:v=>{fadeEl.style.opacity=v},COARSE,near,
+ get busy(){return busy},set busy(v){busy=v},get DREAM(){return DREAM},get T0(){return T0},
+ brume:BRUME,sauve(){try{localStorage.setItem('arcanes-brume-v1',JSON.stringify(BRUME))}catch(e){}},
+ ombres:null,
+ lieu:t=>{const e=$('obj').querySelector('small');if(e)e.textContent=t},
+ // aller d'un niveau à un autre
+ aller:id=>hopDream(id),
+ // la page de fin d'un lieu : ce qui est attesté, ce qu'on a inventé
+ page:p=>new Promise(res=>{busy=true;const ov=$('ov'),li=a=>(a||[]).map(t=>`<li style="display:block">${t}</li>`).join('');ov.hidden=false;ov.innerHTML=`<div class="panel"><p class="k">${p.k||''}</p><h2>${p.t}</h2>${p.html||''}${p.atteste?`<p class="k" style="margin-top:16px">Ce qui est attesté</p><ul>${li(p.atteste)}</ul>`:''}${p.invente?`<p class="k">Ce qu'on a inventé</p><ul>${li(p.invente)}</ul>`:''}<div class="row">${(p.boutons||['Continuer']).map((b,i,a)=>`<button data-i="${i}"${i===a.length-1?' class="main"':''}>${b}</button>`).join('')}</div></div>`;ov.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ov.hidden=true;busy=false;res(+b.dataset.i)})}),
+ // un lieu est fini : on le note, puis retour à la Brume si elle existe
+ async finir(id,r={}){BRUME.lieux[id]={...(BRUME.lieux[id]||{}),fini:true,...r};K.sauve();if(NIVEAUX.brume&&id!=='brume')await hopDream('brume')}};
+// le registre : ajouter une ligne ici suffit pour qu'un niveau existe
+const NIVEAUX={marais:"Essai · le marais gris"};
+async function chargeNiveau(id){try{if(!K.ombres)K.ombres=(await import('./moteur/ombres.js')).default(K);const D=(await import(`./niveaux/${id}.js`)).default(K);DREAMS[id]=Object.assign({noPortal:true,R:1e5,floorY:0,danger:true,fog:'#000000',bg:0,dens:.02,spawn:[0,0,0]},D)}catch(e){console.error('niveau',id,e)}}
 // ---------- start ----------
 if(COARSE)$('ctl').textContent='Pouce gauche pour marcher, glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
 Promise.all(Object.entries(CARDS).map(([k,c])=>ST[k]?loadImg(k,c.src):null)).then(()=>{restore();if(ST.bat&&IMG.bat)drawHandCard(IMG.bat,'I · Le Bateleur')});
@@ -2776,24 +2800,25 @@ const LEVELS={
  temple:{n:"Le temple sous les dunes",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true}},dream:'temple'},
  eaux:{n:"Le temple des eaux · le magicien",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true,throw:true,scarab:true}},dream:'eaux'},
  village:{n:"Deux de bâtons · le village",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true,throw:true,scarab:true,sword:true}},dream:'village'}};
-const pickLv=k=>{const b={dataset:{lv:k}};const L=LEVELS[b.dataset.lv],st=JSON.parse(JSON.stringify(L.st));
+for(const[k,n]of Object.entries(NIVEAUX))LEVELS['brume:'+k]={n,brume:k};
+const pickLv=k=>{const b={dataset:{lv:k}};const L=LEVELS[b.dataset.lv];const U=new URL(location.href);U.searchParams.delete('niveau');if(L.brume){try{sessionStorage.setItem('arc-lv',k)}catch(e){U.searchParams.set('niveau',L.brume)}location.href===U.href?location.reload():location.href=U.href;return}const st=JSON.parse(JSON.stringify(L.st));
    // on garde la date de naissance déjà donnée, sinon une date neutre pour le ciel
    let birth=ST.birth;if(!birth)try{birth=JSON.parse(localStorage.getItem('arcanes-t1')||'{}').birth}catch(e){}
    if(L.dream||b.dataset.lv==='papesse')st.birth=birth||(L.dream?{d:1,m:1,y:2000,n:0,h:12,mi:0,city:'Nantes',lat:47.22,lon:-1.55,tz:1}:undefined);
-   try{localStorage.setItem('arcanes-t2',JSON.stringify(st));sessionStorage.setItem('arc-lv',b.dataset.lv)}catch(e){}location.reload()};
+   try{localStorage.setItem('arcanes-t2',JSON.stringify(st));sessionStorage.setItem('arc-lv',b.dataset.lv)}catch(e){}location.href===U.href?location.reload():location.href=U.href};
 const lvBtns=box=>{box.innerHTML=Object.entries(LEVELS).map(([k,v])=>`<button data-lv="${k}">${v.n}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>pickLv(b.dataset.lv))};
 {const box=$('lvls');if(box){lvBtns(box)}
- let LV=null;try{LV=sessionStorage.getItem('arc-lv')}catch(e){}
+ let LV=null;try{LV=sessionStorage.getItem('arc-lv')}catch(e){}if(NIV)LV='brume:'+NIV;
  if(LV&&LEVELS[LV]){$('go').textContent='Entrer · '+LEVELS[LV].n;const sp=$('start').querySelector('h1+p');if(sp)sp.textContent="Passage choisi. Les artefacts des passages précédents sont déjà dans tes mains."}}
 $('bLv').onclick=()=>{if(document.querySelector('.lvpan'))return;const d=document.createElement('div');d.className='lvpan';d.innerHTML='<div><p class="lvh">Aller à un passage</p><div class="lvls"></div><button class="x">Retour au jeu</button></div>';document.body.appendChild(d);lvBtns(d.querySelector('.lvls'));d.querySelector('.x').onclick=()=>d.remove()};
 $('go').onclick=()=>{audioStart();$('start').hidden=true;
- {let LV=null;try{LV=sessionStorage.getItem('arc-lv');sessionStorage.removeItem('arc-lv')}catch(e){}const L=LEVELS[LV];
-  if(L&&LV!=='debut'){PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;if(L.dream){obj(L.n);enterDream(L.dream,{up:0})}else if(L.go)L.go();return}}
+ {let LV=null;try{LV=sessionStorage.getItem('arc-lv');sessionStorage.removeItem('arc-lv')}catch(e){}if(NIV)LV='brume:'+NIV;const L=LEVELS[LV];
+  if(L&&LV!=='debut'){PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;if(L.brume){obj('');enterDream(L.brume,{up:0})}else if(L.dream){obj(L.n);enterDream(L.dream,{up:0})}else if(L.go)L.go();return}}
  // essai : on démarre directement au Deux de bâtons, tous les artefacts en main, le niveau remis à zéro
  if(START_AT){Object.assign(ST.pw,{flame:true,cup:true,throw:true,scarab:true,sword:true});ST.mat=true;delete ST.b2;delete ST.intent2;save();PL.cups=3;HUD.pw();HUD.hp();FLAME.on=true;obj("Deux de bâtons : descends au village.");enterDream(START_AT,{up:0});return}
  if(!ST.mat){if(!ST.torch)obj("Suis la lumière, entre les arbres.");if(!ST.torch)say('',["Tu te réveilles au fond du bois. Pas de nom, pas de souvenir. Rien dans les mains.","Le chemin tourne entre les arbres. Plus bas, une lumière tremble : quelqu'un veille."]).then(()=>obj("Suis la lumière, entre les arbres."));else say('',["Tu te réveilles à la lisière. Pas de nom, pas de souvenir. Une torche dans une main, une carte blanche dans l'autre.","Au loin, sur son rocher, un château en ruine. Le chemin descend vers lui."]).then(()=>obj("Approche-toi de la pierre gravée, au bord du chemin."))}};
 requestAnimationFrame(frame);
-window.__g={P,ST,INT,doAct,stall,PIL,THREE,enterDream,exitDream,DREAMS,get DREAM(){return DREAM},get curInt(){return curInt},get busy(){return busy}};
+window.__g={K,PL,POW,FLAME,keys,joy,cam,P,ST,INT,doAct,stall,PIL,THREE,enterDream,exitDream,DREAMS,get DREAM(){return DREAM},get curInt(){return curInt},get busy(){return busy}};
 }
 </script>
 </body></html>
