@@ -354,8 +354,8 @@ Le jeu lui-même ne dépense aucun crédit quand on y joue.
 
 ## 10. Ce qui reste à décider par Arthur
 
-1. **Le combat test** : amusant ou non, trop facile ou trop dur.
-2. **Les voix :** les siennes, des voix générées, ou aucune. Par défaut : texte seul, avec l'emplacement des voix prévu.
+1. **Le combat test :** validé le 25 décembre.
+2. **Les voix :** décidé le 25 décembre, texte seul. Aucune voix à générer.
 3. **Les cartes associées** aux lieux : proposées ici, faciles à changer.
 
 ## Sources
