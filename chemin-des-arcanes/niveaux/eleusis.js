@@ -148,6 +148,7 @@ export default K => ({
         // la torche
         w.feu.k = Math.min(1, w.k); if (w.k > .4 && w.k < 1) w.k = Math.min(1, w.k + dt * 1.5); const c = w.k > .4 ? .62 + .1 * Math.sin(t * 11 + w.i * 3) : 0; w.m = (w.m ?? c) + (c - (w.m ?? c)) * Math.min(1, dt * 5); w.a.m.color.setRGB(.3 + w.m * 1.0, .36 + w.m * .48, .52 - w.m * .02);
         if (w.k < .4) { if (dehors && FLAME.on && FLAME.k > .5 && pd < 2.5 && t - (w.mort || 0) > 1) { rallume(w); D.rallumees = (D.rallumees || 0) + 1 } else if (B.calme > 4.5 && t - der > 0 && t > (D.prochain || 0) && mode !== 'salle' && !D.vent) { D.prochain = t + 1.5; rallume(w) } } }
+      if (D.vent) B.v = Math.min(B.v, .3);   // le vent couvre les pas : on peut quitter le chemin clair pour rallumer les torches
       if (B.v > .42 && t > (B.suiv || 0) && D.moment <= 3 && dehors) { const L = FILE.filter(w => w.k > .4 && w.voit).sort((a, b) => Math.hypot(P.x - a.x, P.z + a.s) - Math.hypot(P.x - b.x, P.z + b.s)); if (L[0]) { souffle(L[0]); D.eteintes++; B.suiv = t + mix(.42, .1, cl((B.v - .42) / .5)) }
         if (L.length === 1 && t > (B.noir || 0)) { B.noir = t + 14; K.tone([98, 92.5], 'sine', 3, .12, .3); if (!B.dit && D.moment === 1) { B.dit = 1; K.toast('Le bruit éteint les torches.', 4200) } } } }
 
