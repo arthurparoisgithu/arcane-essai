@@ -12,7 +12,7 @@ Base : dépôt `arthurparoisgithu/arcane-essai`, branche `essai`, dossier `chemi
 
 > Lis `chemin-des-arcanes/fiche/FICHE-BRUME.md` en entier, puis `moteur/ombres.js` et `niveaux/marais.js`, qui servent de modèle. L'étape 1 est faite et j'ai validé le combat. Lance l'étape 2 : un sous-agent par lieu, en parallèle, chacun dans son worktree, en respectant la propriété des fichiers. Ne dépasse pas les budgets de crédits de la section 9.
 
-**État au 25 décembre 2026 : l'étape 1 est construite.** Le combat s'essaie à l'adresse du site d'essai, `chemin-des-arcanes/?niveau=marais`. Il reste à Arthur à le valider.
+**État au 25 décembre 2026 :** l'étape 1 est construite et Arthur a validé le combat (`chemin-des-arcanes/?niveau=marais`). L'étape 2 part en vagues de trois lieux, chacun sur sa branche `brume/<id>` : d'abord Brume, Éleusis et Ishtar, puis Babylone, Égypte et Prague, puis le château.
 
 **Règle d'or :** un sous-agent ne modifie que ses fichiers. S'il lui manque quelque chose dans le moteur, il le demande au chef d'orchestre. Il ne le bricole pas.
 
@@ -102,7 +102,16 @@ Ils se dessinent **en code** (`pxCanvas`), jamais à l'image générée, parce q
 - **Sauvegarde à part :** `arcanes-brume-v1`, dans `K.brume`, écrite par `K.sauve()`. La partie du chemin n'est jamais touchée.
 - **Bruit :** `options.surBruit(quoi, force)` prévient quand le joueur frappe ou lance. Prévu pour Éleusis.
 
+- **Pouvoirs :** `K.pouvoirs({flame:false, sword:false…})` les coupe ou les rend. Ils reviennent tous à l'entrée du lieu suivant.
+- **Image :** `K.gris(0 à 1)` retire la couleur. `D.scene.fog.density` règle la brume en direct. `D.allure` règle la vitesse de marche (1 = normal). `D.sky` : une seconde scène, dessinée nette, pour un vrai ciel.
+- **Interface :** `K.interface({objectif:false, pouvoirs:false})`.
+- **Son :** `K.musique(volume, secondes)` joue `niveaux/<id>.mp3` en boucle. `D.mix = {music, air, drone, bell}` règle les nappes communes. `K.volume(0, 2)` fait le silence. `K.son3d({x, y, z, ref, max})` donne un point dans l'espace où brancher un son.
+- **Images du lieu :** `async prepare(D){ D.tx = await K.pack('<id>') }`, puis `build(D)` utilise `D.tx.nom`.
+- **Entrée et sortie :** `entree(D)` après l'introduction, `quitte(D)` en partant. Un lieu est reconstruit à neuf à chaque visite. `K.vient` dit d'où l'on arrive.
+- **Registre :** les sept lieux sont déjà déclarés. Un lieu s'ouvre avec `?niveau=<id>` dès que son fichier existe, et n'apparaît dans « Passages » qu'une fois ajouté à `LIVRES`, à la fusion.
+
 ### Les outils
+- `python3 outils/empaquette.py <id>` : range `sources/<id>/final/*` dans `niveaux/<id>.pack.json`.
 - `node outils/capture.js <id> [secondes] [dossier] [--tel]` : cinq vues, les mesures, les erreurs.
 - `node outils/essai-marais.js [--tel] [--lent]` : un robot joue la salle d'essai du début à la fin. À copier pour chaque lieu.
 - `node outils/essai-regles.js` : vérifie les règles des ombres une par une.

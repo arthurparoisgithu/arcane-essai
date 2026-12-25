@@ -958,9 +958,10 @@ const DREAMS={
   tick(D,t,dt){for(const s of D.seals){s.a+=.004;s.p.position.set(Math.cos(s.a)*3,2.4+Math.sin(t+s.a)*.3,Math.sin(s.a)*3);s.p.rotation.y=t*.6}D.pg.rotation.y=t*.8;D.pg.position.y=1.3+Math.sin(t*1.4)*.12;
    const pr=Math.hypot(P.x,P.z);for(const s of D.sh){s.a+=s.sp*dt;const target=pr>3.8?6.6:s.r;s.cr=(s.cr||s.r)+(target-(s.cr||s.r))*Math.min(1,dt*.6);s.f.position.set(Math.cos(s.a)*s.cr,0,Math.sin(s.a)*s.cr);s.f.lookAt(P.x,0,P.z)}}}};
 async function enterDream(id,H){let D=DREAMS[id];if(!D&&!NIVEAUX[id])return;busy=true;$('act').hidden=true;fadeEl.style.opacity=1;sfx.dream();await Promise.all([wait(1000),D?0:chargeNiveau(id)]);D=DREAMS[id];if(!D){fadeEl.style.opacity=0;busy=false;toast("Ce lieu n'a pas pu se charger. Vérifie ta connexion.",5000);return}
+ if(D.id){Object.assign(ST.pw,{flame:true,cup:true,throw:true,scarab:true,sword:true});FLAME.on=true;PL.hp=PL.max;PL.cups=3;PL.shield=0;PL.dead=false;HUD.pw();HUD.hp();HUD.show(true);PPGRIS(0);$('obj').hidden=false;K.volume(1,.1)}
  if(!D.scene){D.scene=new THREE.Scene();D.scene.background=new THREE.Color(D.bg);D.scene.fog=new THREE.FogExp2(D.bg,D.dens);D.fogCol=new THREE.Color(D.fog);D.ints=[];D.build(D);if(!D.noPortal)portal(D,D.exit[0],D.exit[1]);D.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false}})}
  DREAMRET={x:P.x,z:P.z,yaw:P.yaw,H,up:H.up};D.scene.add(cam);DREAM=D;P.x=D.spawn[0];P.z=D.spawn[1];P.yaw=D.spawn[2];P.pitch=.08;P.y=1.7;inL.intensity=0;inL2.intensity=0;dust.visible=false;
- fadeEl.style.opacity=0;await wait(800);busy=false;toast(D.title,2200);if(D.intro){await say('',D.intro);if(D.once)D.intro=null}}
+ fadeEl.style.opacity=0;await wait(800);busy=false;toast(D.title,2200);if(D.intro){await say('',D.intro);if(D.once)D.intro=null}if(D.entree)D.entree(D)}
 async function exitDream(){busy=true;fadeEl.style.opacity=1;await wait(1000);scene.add(cam);const r=DREAMRET;DREAM=null;P.x=r.x;P.z=r.z;P.yaw=r.yaw;r.H.up=r.up;inKey='';inHouse=null;fadeEl.style.opacity=0;await wait(700);busy=false}
 function dreamMove(ox,oz,nx,nz){const D=DREAM;if(D.clamp)return D.clamp(nx,nz);const d=Math.hypot(nx,nz);if(d>D.R){nx=nx/d*D.R;nz=nz/d*D.R}if(D===DREAMS.veuve&&nz<-1.4)nz=-1.4;if(D.col)for(const[cx,cz,rr]of D.col){const q=Math.hypot(nx-cx,nz-cz);if(q<rr){nx=cx+(nx-cx)/q*rr;nz=cz+(nz-cz)/q*rr}}return[nx,nz]}
 for(const H of HOUSES){INT.push({x:H.item.x,z:H.item.z,r:3,label:()=>ST.found[H.def.id]?null:H.def.label,act:async()=>{await say(H.def.name,H.def.text);ST.found[H.def.id]=true;save();H.glint.visible=false;sfx.pick();
@@ -1507,7 +1508,7 @@ DREAMS.astral={title:"Le désert de l'éclipse",bg:0x120a08,dens:.0019,fog:'#c86
    if(D.gk>=1&&D.said!==best){D.said=best;toast(best.c?`${ZSG[best.i][1]}︎ ${ZSG[best.i][0]} · « ${ZSG[best.i][2]} »`:`${best.p[0]}︎ ${best.p[1]} en ${ZSG[best.sign][0]} : ${best.p[2]}.`,4200);tone([293.7,440],'sine',1.8,.04,.12)}}else{D.ret.material.opacity*=.85;D.said=null}}};
 
 // ---------- the temple under the dunes : the dark, the flame, the colossi, the bridge, the scarab ----------
-async function hopDream(id){const keep=DREAMRET;busy=true;fadeEl.style.opacity=1;await wait(900);DREAM=null;await enterDream(id,keep.H);DREAMRET=keep}
+async function hopDream(id){const keep=DREAMRET;busy=true;fadeEl.style.opacity=1;await wait(900);const vieux=DREAM;DREAM=null;if(vieux&&vieux.id)quitteNiveau(vieux);await enterDream(id,keep.H);DREAMRET=keep}
 DREAMS.temple={title:"Le temple sous les dunes",bg:0x000000,dens:.034,fog:'#000000',R:1e5,spawn:[0,-1,0],noPortal:true,floorY:0,danger:true,once:true,intro:["La porte se referme derrière toi.","Plus rien. Pas même tes mains."],
  build(D){const S=D.scene,V3=(x,y,z)=>new THREE.Vector3(x,y,z),sm=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));let sd=7;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
   S.add(new THREE.AmbientLight(0x1a1410,.05));
@@ -1816,8 +1817,8 @@ const PP=(()=>{const H=COARSE?240:270;let w,h;
  const mBlur=new THREE.ShaderMaterial({uniforms:{t:{value:null},dir:{value:new THREE.Vector2()}},vertexShader:VS,fragmentShader:`uniform sampler2D t;uniform vec2 dir;varying vec2 vUv;
   void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+dir*1.38).rgb+texture2D(t,vUv-dir*1.38).rgb)*.316;c+=(texture2D(t,vUv+dir*3.23).rgb+texture2D(t,vUv-dir*3.23).rgb)*.07;gl_FragColor=vec4(c,1.);}`,depthTest:false,depthWrite:false});
  // 3) composite : height fog, grade, bloom, palette dither, vignette, grain
- const mFin=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:null},tB:{value:null},res:{value:new THREE.Vector2()},time:{value:0},pInv:{value:new THREE.Matrix4()},cW:{value:new THREE.Matrix4()},baseY:{value:0},fogC:{value:new THREE.Color('#8a3424')},on:{value:1},wk:{value:1},tS:{value:null},sky:{value:0}},vertexShader:VS,fragmentShader:`
-  uniform sampler2D tC,tD,tB,tS;uniform vec2 res;uniform float time,baseY,on,wk,sky;uniform mat4 pInv,cW;uniform vec3 fogC;varying vec2 vUv;${NOISE}
+ const mFin=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:null},tB:{value:null},res:{value:new THREE.Vector2()},time:{value:0},pInv:{value:new THREE.Matrix4()},cW:{value:new THREE.Matrix4()},baseY:{value:0},fogC:{value:new THREE.Color('#8a3424')},on:{value:1},wk:{value:1},gris:{value:0},tS:{value:null},sky:{value:0}},vertexShader:VS,fragmentShader:`
+  uniform sampler2D tC,tD,tB,tS;uniform vec2 res;uniform float time,baseY,on,wk,sky,gris;uniform mat4 pInv,cW;uniform vec3 fogC;varying vec2 vUv;${NOISE}
   float bay(vec2 p){p=mod(p,4.);int i=int(p.x)+int(p.y)*4;float m[16];m[0]=0.;m[1]=8.;m[2]=2.;m[3]=10.;m[4]=12.;m[5]=4.;m[6]=14.;m[7]=6.;m[8]=3.;m[9]=11.;m[10]=1.;m[11]=9.;m[12]=15.;m[13]=7.;m[14]=13.;m[15]=5.;
    for(int k=0;k<16;k++)if(k==i)return m[k]/16.;return 0.;}
   vec3 oetf(vec3 c){c=max(c,0.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
@@ -1829,6 +1830,7 @@ const PP=(()=>{const H=COARSE?240:270;let w,h;
     c=mix(c,fogC*(.5+.3*n),clamp(amt,0.,.45));}
    c+=texture2D(tB,vUv).rgb*.9;
    c=clamp(oetf(c*1.5),0.,1.);
+   if(gris>0.)c=mix(c,vec3(dot(c,vec3(.299,.587,.114))),gris);
    if(on>.5){float l=dot(c,vec3(.299,.587,.114));
     float sat=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));vec3 cool=c*vec3(.8,.9,1.14)+vec3(.004,.012,.036);cool=mix(cool,c,smoothstep(.015,.08,sat));vec3 warm=c*mix(vec3(1.),vec3(1.06,.94,.8),wk);c=mix(cool,warm,smoothstep(.03,.32,l));
     c=mix(c,c*c*(3.-2.*c),.25);
@@ -1837,7 +1839,7 @@ const PP=(()=>{const H=COARSE?240:270;let w,h;
     float d=bay(floor(vUv*res))-.47;const float Q=11.;c=floor(c*Q+d+.5)/Q;}
    gl_FragColor=vec4(clamp(c,0.,1.),1.);}`,depthTest:false,depthWrite:false});
  function size(){h=H;w=Math.round(H*innerWidth/innerHeight);rtC.setSize(w,h);rtA.setSize(w>>1,h>>1);rtB.setSize(w>>1,h>>1);mFin.uniforms.res.value.set(w,h);ffM.size=PX?.22*H/(innerHeight*R.getPixelRatio()):.22;emb.material.size=PX?1:2;ash.material.size=PX?1:2}size();addEventListener('resize',size);
- const sv=new THREE.Vector3();window.PPMOOD=v=>{mRay.uniforms.rc.value.set(v?0:1,v?0:.55,v?0:.3);mFin.uniforms.wk.value=v?.3:1;window.__wk0=v?.3:1};window.PPWK=k=>{mFin.uniforms.wk.value=(window.__wk0??1)*k};if(window.__ppv!==undefined)PPMOOD(window.__ppv);
+ const sv=new THREE.Vector3();window.PPMOOD=v=>{mRay.uniforms.rc.value.set(v?0:1,v?0:.55,v?0:.3);mFin.uniforms.wk.value=v?.3:1;window.__wk0=v?.3:1};window.PPGRIS=v=>{mFin.uniforms.gris.value=v};window.PPWK=k=>{mFin.uniforms.wk.value=(window.__wk0??1)*k};if(window.__ppv!==undefined)PPMOOD(window.__ppv);
  function pass(m,target){quad.material=m;R.setRenderTarget(target);R.render(qs,qc)}
  return{render(){const SC=DREAM?DREAM.scene:scene,SKY2=DREAM&&DREAM.sky;if(!PX){R.setRenderTarget(null);if(SKY2){R.render(SKY2,cam);R.autoClear=false;R.clearDepth();R.render(SC,cam);R.autoClear=true}else R.render(SC,cam);if(VMS.st.visible||VMS.st.h3){R.autoClear=false;R.clearDepth();R.render(VMS.sc,VMS.vc);R.autoClear=true}return}
   R.setRenderTarget(rtC);R.render(SC,cam);if(VMS.st.visible||VMS.st.h3){R.autoClear=false;R.clearDepth();R.render(VMS.sc,VMS.vc);R.autoClear=true}
@@ -2741,13 +2743,13 @@ let last=performance.now(),T0=0;const fwd=new THREE.Vector3();
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;T0+=dt;
  if(!busy){let f=0,s=0;if(keys.has('KeyW')||keys.has('ArrowUp'))f+=1;if(keys.has('KeyS')||keys.has('ArrowDown'))f-=1;if(keys.has('KeyA')||keys.has('ArrowLeft'))s-=1;if(keys.has('KeyD')||keys.has('ArrowRight'))s+=1;f-=joy.y;s+=joy.x;
   const sp=(keys.has('ShiftLeft')||keys.has('ShiftRight')?9:4.6)*(Math.hypot(joy.x,joy.y)>.95?1.6:1);const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);const mv=Math.min(1,Math.hypot(f,s));
-  let nx=P.x+(-sy*f+cy*s)*sp*dt,nz=P.z+(-cy*f-sy*s)*sp*dt;if(DREAM){[nx,nz]=dreamMove(P.x,P.z,nx,nz)}else{if(T1D(nx,nz)>0){if(T1D(nx,P.z)<=0)nz=P.z;else if(T1D(P.x,nz)<=0)nx=P.x;else{nx=P.x;nz=P.z}const sa=(P.x-A1.x)*PDIR.x+(P.z-A1.z)*PDIR.z;if(sa>120&&!toast.f){toast.f=1;toast('Les champs sont clos. Le chemin mène au village.');setTimeout(()=>toast.f=0,6000)}}if(!ST.torch&&nz<KNIGHT.stopZ&&nz<P.z){nz=P.z;if(!(T0<KNIGHT.tn)){KNIGHT.tn=T0+6;toast("Plus loin, il fait trop noir. Le chevalier tient la seule lumière.",4200)}}[nx,nz]=houseCollide(P.x,P.z,nx,nz);[nx,nz]=houseStairs(P.x,P.z,nx,nz);[nx,nz]=SORC.move(P.x,P.z,nx,nz);
+  const al=DREAM&&DREAM.allure!==undefined?DREAM.allure:1;let nx=P.x+(-sy*f+cy*s)*sp*al*dt,nz=P.z+(-cy*f-sy*s)*sp*al*dt;if(DREAM){[nx,nz]=dreamMove(P.x,P.z,nx,nz)}else{if(T1D(nx,nz)>0){if(T1D(nx,P.z)<=0)nz=P.z;else if(T1D(P.x,nz)<=0)nx=P.x;else{nx=P.x;nz=P.z}const sa=(P.x-A1.x)*PDIR.x+(P.z-A1.z)*PDIR.z;if(sa>120&&!toast.f){toast.f=1;toast('Les champs sont clos. Le chemin mène au village.');setTimeout(()=>toast.f=0,6000)}}if(!ST.torch&&nz<KNIGHT.stopZ&&nz<P.z){nz=P.z;if(!(T0<KNIGHT.tn)){KNIGHT.tn=T0+6;toast("Plus loin, il fait trop noir. Le chevalier tient la seule lumière.",4200)}}[nx,nz]=houseCollide(P.x,P.z,nx,nz);[nx,nz]=houseStairs(P.x,P.z,nx,nz);[nx,nz]=SORC.move(P.x,P.z,nx,nz);
   for(const [cx,cz,rr] of [...COL,[MAT.x,MAT.z,1.2],[CIR.x,CIR.z,1.8],...Object.values(PIL).map(p=>[p.x,p.z,.8])]){const d=Math.hypot(nx-cx,nz-cz);if(d<rr){nx=cx+(nx-cx)/d*rr;nz=cz+(nz-cz)/d*rr}}}
   P.x=nx;P.z=nz;P.bob+=mv*dt*sp*1.6}
  const gy=(DREAM?(DREAM.floorY||0):(HY!==null?HY:ground(P.x,P.z)))+1.7;P.y+=(gy-P.y)*Math.min(1,dt*10);cam.position.set(P.x,P.y+Math.sin(P.bob)*.04,P.z);cam.rotation.set(P.pitch,P.yaw,0,'YXZ');
  hand.position.set(Math.sin(P.bob*.5)*.012,Math.abs(Math.cos(P.bob*.5))*.014,0);
  // flames
- FLF.offset.x=(Math.floor(T0*11)%4)*.25;for(const sp of SMOKE){const t=(T0*.12+sp.userData.k)%1;sp.position.y=(sp.userData.y0||6.8)+t*7;sp.position.x=(sp.userData.x0??-1.65)+t*1.6;const sc=1.2+t*3.5;sp.scale.set(sc,sc,1);sp.material.opacity=.5*Math.sin(t*Math.PI)}FL.forEach((f,i)=>{const k=.9+Math.random()*.15;f.scale.set(k,k*(1+Math.random()*.12),k)});if(SND.music){const A=DREAM===DREAMS.astral,TP=DREAM===DREAMS.temple,EX=DREAM===DREAMS.eaux,e=A?(DREAM.ec||0):0,q=A?DREAM.seq:0,c=SND.ctx.currentTime,st=(g,v,k)=>g&&g.gain.setTargetAtTime(v,c,k);st(SND.music,A||TP||EX?0:.42,A?2.2:2);{const hs=A?(DREAM.hush??1):1,cl=x=>Math.max(0,Math.min(1,x));st(SND.air,TP?.1:EX?.07:!A?0:hs*(q>=1?.07:e>=1?.12:.44-.34*cl(e/.6)),hs<1?.05:A?2.5:1.5);st(SND.drone,TP?.2:EX?.1:!A?0:hs*(q>=1?.2:.3*cl((e-.66)/.12)),hs<1?.05:A?2.2:1.5)}st(SND.bell,EX?.2:A&&q>=1?.36:0,A?4:1.5)}torchL.intensity=((inHouse?7:20)+Math.sin(T0*13)*(inHouse?1:3)+Math.random()*(inHouse?1.5:4))*(DREAM&&DREAM.torche!==undefined?DREAM.torche:DREAM===DREAMS.astral?.18:DREAM===DREAMS.temple?.4:DREAM===DREAMS.eaux?.55:DREAM===DREAMS.jardin?.5:DREAM===DREAMS.village?.6:SORC.S.in?.05:1)*(ST.pw.flame?FLAME.k:ST.torch?1:0);nightL.intensity+=(((!ST.torch&&!DREAM)?7:0)-nightL.intensity)*Math.min(1,.05);{const tp=DREAM===DREAMS.temple;torchL.distance=tp?64:24;torchL.decay=tp?.5:1.5}
+ FLF.offset.x=(Math.floor(T0*11)%4)*.25;for(const sp of SMOKE){const t=(T0*.12+sp.userData.k)%1;sp.position.y=(sp.userData.y0||6.8)+t*7;sp.position.x=(sp.userData.x0??-1.65)+t*1.6;const sc=1.2+t*3.5;sp.scale.set(sc,sc,1);sp.material.opacity=.5*Math.sin(t*Math.PI)}FL.forEach((f,i)=>{const k=.9+Math.random()*.15;f.scale.set(k,k*(1+Math.random()*.12),k)});if(SND.music){const A=DREAM===DREAMS.astral,TP=DREAM===DREAMS.temple,EX=DREAM===DREAMS.eaux,e=A?(DREAM.ec||0):0,q=A?DREAM.seq:0,c=SND.ctx.currentTime,st=(g,v,k)=>g&&g.gain.setTargetAtTime(v,c,k);const NM=DREAM&&DREAM.id?{music:0,air:.1,drone:.2,bell:0,...(DREAM.mix||{})}:null;st(SND.music,NM?NM.music:A||TP||EX?0:.42,A?2.2:2);{const hs=A?(DREAM.hush??1):1,cl=x=>Math.max(0,Math.min(1,x));st(SND.air,NM?NM.air:TP?.1:EX?.07:!A?0:hs*(q>=1?.07:e>=1?.12:.44-.34*cl(e/.6)),hs<1?.05:A?2.5:1.5);st(SND.drone,NM?NM.drone:TP?.2:EX?.1:!A?0:hs*(q>=1?.2:.3*cl((e-.66)/.12)),hs<1?.05:A?2.2:1.5)}st(SND.bell,NM?NM.bell:EX?.2:A&&q>=1?.36:0,A?4:1.5)}torchL.intensity=((inHouse?7:20)+Math.sin(T0*13)*(inHouse?1:3)+Math.random()*(inHouse?1.5:4))*(DREAM&&DREAM.torche!==undefined?DREAM.torche:DREAM===DREAMS.astral?.18:DREAM===DREAMS.temple?.4:DREAM===DREAMS.eaux?.55:DREAM===DREAMS.jardin?.5:DREAM===DREAMS.village?.6:SORC.S.in?.05:1)*(ST.pw.flame?FLAME.k:ST.torch?1:0);nightL.intensity+=(((!ST.torch&&!DREAM)?7:0)-nightL.intensity)*Math.min(1,.05);{const tp=DREAM===DREAMS.temple;torchL.distance=tp?64:24;torchL.decay=tp?.5:1.5}
  LAMPS.forEach((L,i)=>{if(L)L.intensity=24+Math.sin(T0*7+i)*3});
  // ash & fireflies
  const ap=ashG.attributes.position;for(let i=0;i<ASH;i++){let y=ap.getY(i)-dt*(.6+(i%5)*.15),x=ap.getX(i)+dt*.5;if(y<0)y+=24;ap.setXYZ(i,x>30?x-60:x,y,ap.getZ(i))}ap.needsUpdate=true;ash.position.set(P.x,P.y-8,P.z);
@@ -2765,7 +2767,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;T0+=dt;
   if(DREAM){}else if(ST.bat&&!ST.end&&near(END.x,END.z)<7){ST.end=true;save();finale()}else if(!ST.bat&&near(END.x,END.z)<7&&!toast.e){toast.e=1;toast("Le Bateleur t'attend à la sortie de la forêt.")}
   if(!DREAM)houseLight()}
  else $('act').hidden=true;
- if(DREAM&&DREAM.ombres)DREAM.ombres.tick(dt);if(DREAM&&DREAM.tick)DREAM.tick(DREAM,T0,dt);
+ if(DREAM&&DREAM.id&&SND.ctx){const L=SND.ctx.listener,y=P.yaw;if(L.positionX){L.positionX.value=P.x;L.positionY.value=P.y;L.positionZ.value=P.z;L.forwardX.value=-Math.sin(y);L.forwardY.value=0;L.forwardZ.value=-Math.cos(y)}else{L.setPosition(P.x,P.y,P.z);L.setOrientation(-Math.sin(y),0,-Math.cos(y),0,1,0)}}if(DREAM&&DREAM.ombres)DREAM.ombres.tick(dt);if(DREAM&&DREAM.tick)DREAM.tick(DREAM,T0,dt);
  sky.position.copy(cam.position);lookFrame(dt);PP.render();requestAnimationFrame(frame)}
 async function finale(){busy=true;await say('',["La grand-rue s'ouvre devant toi. Des fenêtres s'allument une à une, comme si le village t'attendait.","Le Bateleur est déjà là, adossé au puits. Il ne dit rien. Il sourit."]);
  const ov=$('ov');ov.hidden=false;ov.innerHTML=`<div class="panel"><p class="k">Fin du tronçon 1</p><h2>La lisière et le village</h2><p>Tu as rendu leur image à <b>2 cartes sur 22</b> : le Mat et le Bateleur. Tu as trouvé <b>${Object.keys(ST.found).length} protection${Object.keys(ST.found).length>1?'s':''} sur 6</b> dans les maisons.</p><p>La suite du chemin passe par la maison voilée, l'herboriste et la chapelle, puis la croisée. Elle arrive avec le prochain tronçon.</p><div class="row"><button id="fRe">Recommencer</button><button class="main" id="fOk">Continuer à explorer</button></div></div>`;
@@ -2778,15 +2780,34 @@ const K={THREE,P,PL,cam,FLAME,FX,SMK,SHAKE,TRACE,POW,HUD,SND,sfx,mesh,lam,bas,wo
  brume:BRUME,sauve(){try{localStorage.setItem('arcanes-brume-v1',JSON.stringify(BRUME))}catch(e){}},
  ombres:null,
  lieu:t=>{const e=$('obj').querySelector('small');if(e)e.textContent=t},
+ // couper ou rendre des pouvoirs : K.pouvoirs({flame:false}). Clés : flame, cup, throw (boule de feu), scarab, sword. Tout revient à l'entrée du lieu suivant.
+ pouvoirs(o){if(o){Object.assign(ST.pw,o);HUD.pw();if(o.flame===false)FLAME.on=false}return{...ST.pw}},
+ // 0 = couleurs normales, 1 = noir et blanc
+ gris:v=>PPGRIS(v),
+ // afficher ou cacher la vie, les boutons, l'objectif
+ interface(o){if('objectif'in o)$('obj').hidden=!o.objectif;if('pouvoirs'in o)HUD.show(o.pouvoirs)},
+ // tout le son du jeu, de 0 à 1, en tant de secondes
+ volume(v,s=1){if(SND.ctx)SND.master.gain.setTargetAtTime(v*.9,SND.ctx.currentTime,Math.max(.01,s/3))},
+ // la musique du lieu : niveaux/<id>.mp3, en boucle. K.musique(.4), puis K.musique(0) pour la faire taire. D.mix règle les nappes communes {music,air,drone,bell}
+ async musique(v=.4,s=3){const D=DREAM,C=SND.ctx;if(!C||!D||!D.id)return;if(!D.zik){if(v<=0)return;const g=C.createGain();g.gain.value=0;g.connect(SND.master);D.zik=g;try{const b=await C.decodeAudioData(await(await fetch(`niveaux/${D.id}.mp3`)).arrayBuffer());if(DREAM!==D)return;const n=C.createBufferSource();n.buffer=b;n.loop=true;n.connect(g);n.start();D.zikN=n}catch(e){console.warn('musique',D.id,e)}}D.zik.gain.setTargetAtTime(v,C.currentTime,Math.max(.05,s/3))},
+ // un point d'où vient un son : renvoie un GainNode où brancher ses oscillateurs ou ses échantillons (null tant que le son n'est pas démarré)
+ son3d({x,y=1.7,z,ref=6,max=200,force=1}){const C=SND.ctx;if(!C)return null;const p=C.createPanner(),g=C.createGain();p.panningModel=COARSE?'equalpower':'HRTF';p.distanceModel='inverse';p.refDistance=ref;p.maxDistance=max;p.rolloffFactor=force;const pos=(a,b,c)=>{if(p.positionX){p.positionX.value=a;p.positionY.value=b;p.positionZ.value=c}else p.setPosition(a,b,c)};pos(x,y,z);g.connect(p).connect(SND.master);g.place=pos;if(DREAM&&DREAM.id)(DREAM.sons||(DREAM.sons=[])).push(g,p);return g},
+ // les images du lieu : niveaux/<id>.pack.json, fabriqué par outils/empaquette.py. À appeler dans prepare(D). Renvoie {nom: texture}, au plus proche voisin et répétable
+ async pack(id){const j=await(await fetch(`niveaux/${id}.pack.json`)).json(),o={};await Promise.all(Object.entries(j).map(([n,u])=>new Promise(ok=>{const i=new Image();i.onload=()=>{const t=new THREE.Texture(i);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;o[n]=t;ok()};i.onerror=()=>{console.error('image',id,n);ok()};i.src=u})));return o},
+ // le lieu d'où l'on vient (pour la Brume : reparaître devant le bon bâtiment)
+ vient:null,
  // aller d'un niveau à un autre
  aller:id=>hopDream(id),
  // la page de fin d'un lieu : ce qui est attesté, ce qu'on a inventé
  page:p=>new Promise(res=>{busy=true;const ov=$('ov'),li=a=>(a||[]).map(t=>`<li style="display:block">${t}</li>`).join('');ov.hidden=false;ov.innerHTML=`<div class="panel"><p class="k">${p.k||''}</p><h2>${p.t}</h2>${p.html||''}${p.atteste?`<p class="k" style="margin-top:16px">Ce qui est attesté</p><ul>${li(p.atteste)}</ul>`:''}${p.invente?`<p class="k">Ce qu'on a inventé</p><ul>${li(p.invente)}</ul>`:''}<div class="row">${(p.boutons||['Continuer']).map((b,i,a)=>`<button data-i="${i}"${i===a.length-1?' class="main"':''}>${b}</button>`).join('')}</div></div>`;ov.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ov.hidden=true;busy=false;res(+b.dataset.i)})}),
  // un lieu est fini : on le note, puis retour à la Brume si elle existe
- async finir(id,r={}){BRUME.lieux[id]={...(BRUME.lieux[id]||{}),fini:true,...r};K.sauve();if(NIVEAUX.brume&&id!=='brume')await hopDream('brume')}};
+ async finir(id,r={}){BRUME.lieux[id]={...(BRUME.lieux[id]||{}),fini:true,...r};K.sauve();if(LIVRES.includes('brume')&&id!=='brume')await hopDream('brume')}};
 // le registre : ajouter une ligne ici suffit pour qu'un niveau existe
-const NIVEAUX={marais:"Essai · le marais gris"};
-async function chargeNiveau(id){try{if(!K.ombres)K.ombres=(await import('./moteur/ombres.js')).default(K);const D=(await import(`./niveaux/${id}.js`)).default(K);DREAMS[id]=Object.assign({noPortal:true,R:1e5,floorY:0,danger:true,fog:'#000000',bg:0,dens:.02,spawn:[0,0,0]},D)}catch(e){console.error('niveau',id,e)}}
+const NIVEAUX={brume:"La Brume",eleusis:"Éleusis",ishtar:"La descente d'Ishtar",babylone:"Babylone",egypte:"La nuit égyptienne",prague:"Prague",chateau:"Le château du gouffre",marais:"Essai · le marais gris"};
+// tant qu'un lieu n'est pas livré, il n'apparaît pas dans « Passages »
+const LIVRES=['marais'];
+function quitteNiveau(D){K.vient=D.id;try{if(D.quitte)D.quitte(D)}catch(e){console.error(e)}try{if(D.zikN)D.zikN.stop();for(const n of[D.zik,...(D.sons||[])])if(n)n.disconnect()}catch(e){}D.scene.remove(cam);D.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of[].concat(o.material||[]))m.dispose()});delete DREAMS[D.id]}
+async function chargeNiveau(id){try{if(!K.ombres)K.ombres=(await import('./moteur/ombres.js')).default(K);const D=(await import(`./niveaux/${id}.js`)).default(K);DREAMS[id]=Object.assign({id,noPortal:true,R:1e5,floorY:0,danger:true,fog:'#000000',bg:0,dens:.02,spawn:[0,0,0]},D);if(D.prepare)await D.prepare(DREAMS[id])}catch(e){delete DREAMS[id];console.error('niveau',id,e)}}
 // ---------- start ----------
 if(COARSE)$('ctl').textContent='Pouce gauche pour marcher, glisser à droite pour regarder, bouton ✋ pour agir. Casque conseillé.';
 Promise.all(Object.entries(CARDS).map(([k,c])=>ST[k]?loadImg(k,c.src):null)).then(()=>{restore();if(ST.bat&&IMG.bat)drawHandCard(IMG.bat,'I · Le Bateleur')});
@@ -2800,13 +2821,13 @@ const LEVELS={
  temple:{n:"Le temple sous les dunes",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true}},dream:'temple'},
  eaux:{n:"Le temple des eaux · le magicien",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true,throw:true,scarab:true}},dream:'eaux'},
  village:{n:"Deux de bâtons · le village",st:{torch:true,mat:true,intent:LVINT,pw:{flame:true,cup:true,throw:true,scarab:true,sword:true}},dream:'village'}};
-for(const[k,n]of Object.entries(NIVEAUX))LEVELS['brume:'+k]={n,brume:k};
+for(const[k,n]of Object.entries(NIVEAUX))LEVELS['brume:'+k]={n,brume:k,cache:!LIVRES.includes(k)};
 const pickLv=k=>{const b={dataset:{lv:k}};const L=LEVELS[b.dataset.lv];const U=new URL(location.href);U.searchParams.delete('niveau');if(L.brume){try{sessionStorage.setItem('arc-lv',k)}catch(e){U.searchParams.set('niveau',L.brume)}location.href===U.href?location.reload():location.href=U.href;return}const st=JSON.parse(JSON.stringify(L.st));
    // on garde la date de naissance déjà donnée, sinon une date neutre pour le ciel
    let birth=ST.birth;if(!birth)try{birth=JSON.parse(localStorage.getItem('arcanes-t1')||'{}').birth}catch(e){}
    if(L.dream||b.dataset.lv==='papesse')st.birth=birth||(L.dream?{d:1,m:1,y:2000,n:0,h:12,mi:0,city:'Nantes',lat:47.22,lon:-1.55,tz:1}:undefined);
    try{localStorage.setItem('arcanes-t2',JSON.stringify(st));sessionStorage.setItem('arc-lv',b.dataset.lv)}catch(e){}location.href===U.href?location.reload():location.href=U.href};
-const lvBtns=box=>{box.innerHTML=Object.entries(LEVELS).map(([k,v])=>`<button data-lv="${k}">${v.n}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>pickLv(b.dataset.lv))};
+const lvBtns=box=>{box.innerHTML=Object.entries(LEVELS).filter(([,v])=>!v.cache).map(([k,v])=>`<button data-lv="${k}">${v.n}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>pickLv(b.dataset.lv))};
 {const box=$('lvls');if(box){lvBtns(box)}
  let LV=null;try{LV=sessionStorage.getItem('arc-lv')}catch(e){}if(NIV)LV='brume:'+NIV;
  if(LV&&LEVELS[LV]){$('go').textContent='Entrer · '+LEVELS[LV].n;const sp=$('start').querySelector('h1+p');if(sp)sp.textContent="Passage choisi. Les artefacts des passages précédents sont déjà dans tes mains."}}
