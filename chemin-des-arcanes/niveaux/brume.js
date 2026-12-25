@@ -569,6 +569,6 @@ export default K => {
       invente: ['La brume, le chevalier, le château et tout ce que tu as croisé en route.', 'La taille des bâtiments, et leur place les uns par rapport aux autres.'], boutons: ['Continuer'] });
     if (mem.fin) { D.dode.position.y = 96; D.chateau.haut.visible = true; D.chateau.vu = 1; D.leve = 1 }
     /* les routes d'or restent visibles après la fin */
-    const av = D.metteur; D.metteur = (t, dt) => { for (const r of D.route) { r.o.visible = r.k > 0; r.o.material.depthTest = !D.haute; r.o.scale.set(D.haute ? 5.5 : 1.4, 1, Math.max(.001, r.l * r.k)); r.o.material.uniforms.uI.value = (D.haute ? 1.5 : .32) * (.9 + .1 * Math.sin(t * 1.4)) } av(t, dt) }
+    const av = D.metteur; D.metteur = (t, dt) => { for (const r of D.route) { r.o.visible = r.k > 0; r.o.material.depthTest = !(D.haute && D.fin && D.fin.t < 48.5); r.o.scale.set(D.haute ? 5.5 : 1.4, 1, Math.max(.001, r.l * r.k)); r.o.material.uniforms.uI.value = (D.haute ? 1.5 : .32) * (.9 + .1 * Math.sin(t * 1.4)) } av(t, dt) }
   }
 };
