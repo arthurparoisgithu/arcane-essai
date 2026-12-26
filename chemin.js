@@ -37,7 +37,8 @@
       {id:"astro", nom:"L'astrologie", dit:"Le ciel", fait:new Set(arr(A.done)).size, tot:tot(() => ASTRO_COURS.reduce((t, m) => t + m.lecons.length, 0), 34), go:["astro","apprendre"], unite:"leçons"},
       {id:"alchimie", nom:"L'alchimie", dit:"La matière", fait:new Set(arr(C.done)).size, tot:tot(() => window.ALCH_COURS.reduce((t, m) => t + m.lec.length, 0), 12), go:["alchimie","ecole"], unite:"leçons"},
       {id:"magie", nom:"La magie", dit:"L'acte", fait:Math.max(new Set(arr(M.done).filter(x => /^m\d+l\d+$/.test(x))).size, Math.round(Object.keys((M.voie && M.voie.ok) || {}).length/35*tot(() => MAGIE_COURS.MODULES.reduce((t, m) => t + m.lecons.length, 0), 42))), tot:tot(() => MAGIE_COURS.MODULES.reduce((t, m) => t + m.lecons.length, 0), 42), go:["magie","ecole"], unite:"leçons"},
-      ...(window.ArcanesPsyche ? [{id:"psyche", nom:"Psyché", dit:"L'âme", fait:new Set(arr(P.done)).size, tot:tot(() => window.PSY_COURS.MODULES.reduce((t, m) => t + m.lecons.length, 0), 30), go:["psyche","apprendre"], unite:"leçons"}] : [])
+      ...(window.ArcanesPsyche ? [{id:"psyche", nom:"Psyché", dit:"L'âme", fait:new Set(arr(P.done)).size, tot:tot(() => window.PSY_COURS.MODULES.reduce((t, m) => t + m.lecons.length, 0), 30), go:["psyche","apprendre"], unite:"leçons"}] : []),
+      ...(window.ArcanesChaman ? [{id:"chaman", nom:"Le chamanisme", dit:"Les esprits", fait:new Set(arr(read("arcanes.chaman.v1").done)).size, tot:window.ArcanesChaman.NB, go:["chaman","ecole"], unite:"leçons"}] : [])
     ];
     arts.forEach(a => { a.fait = Math.min(a.fait, a.tot); a.seuil = Math.ceil(a.tot/2); a.marque = a.fait >= a.seuil; a.fini = a.fait >= a.tot; });
     const n = arts.filter(a => a.marque).length, tout = arts.every(a => a.fini), g = GRADES[tout ? 5 : Math.min(n, 4)];

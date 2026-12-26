@@ -346,9 +346,9 @@ legend em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0
 .ritual{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:34px;position:relative;z-index:2;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .rit-moon{display:flex;gap:14px;align-items:center}
 .moon{width:52px;height:52px;flex:none}
-.moon-dark{fill:var(--cloth-2)}
-.moon-lit{fill:var(--or)}
-.moon-rim{fill:none;stroke:var(--line);stroke-width:1}
+.moon-dark{fill:#272d47}
+.moon-lit{fill:#f0e2b6}
+.moon-rim{fill:none;stroke:color-mix(in srgb,var(--or) 60%,transparent);stroke-width:1}
 .rit-h{font-family:var(--f-display);font-size:22px;line-height:1.1;margin:2px 0}
 .rit-s{font-family:var(--f-ui);font-size:14px;color:var(--ink-soft);margin:0}
 .rit-tip{margin:0;align-self:center;font-style:italic}
@@ -2097,3 +2097,4 @@ button.pt-astre:hover{border-color:var(--ink);background:color-mix(in srgb,var(-
 .anim .rd-text.shown>*:nth-child(4){animation-delay:.36s}
 .anim .rd-text.shown>*:nth-child(n+5){animation-delay:.48s}
 @keyframes rdin{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:460px){ .esp-bar{flex-wrap:wrap;border-radius:22px} }

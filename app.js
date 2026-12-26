@@ -1940,9 +1940,11 @@ const GLOSS = [
 const GL_SKIP = "button, a, svg, h1, h2, h3, h4, h5, h6, summary, label, textarea, input, select, .eyebrow, .gl, .heb, .stoc, th, figcaption, .chip, .tag, .mots, .qopt, .quiz-q, #glbub, .ar-li, .ap-meta, .mt-when";
 const GL_BLOCK = "p, li, dd, td";
 /* Une seule bulle par terme et par bloc (paragraphe, élément de liste…) : le texte reste lisible */
-function applyGloss(root){
+const GL_LISTS = [GLOSS];
+function applyGloss(root, list, skip){
+  const LG = list || GLOSS, SK = GL_SKIP + (skip || ""); if(!GL_LISTS.includes(LG)) GL_LISTS.push(LG);
   if(!root || !root.ownerDocument) return;
-  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => { const p = n.parentElement; return n.nodeValue.trim().length > 2 && p && !p.closest(GL_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => { const p = n.parentElement; return n.nodeValue.trim().length > 2 && p && !p.closest(SK) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
   const nodes = []; while(tw.nextNode()) nodes.push(tw.currentNode);
   const usedIn = new Map(), sectionUse = new Map();
   nodes.forEach(n0 => {
@@ -1953,7 +1955,7 @@ function applyGloss(root){
     let n = n0;
     for(let guard = 0; n && guard < 6; guard++){
       let best = null;
-      for(const g of GLOSS){ if(used.has(g.k) || sused.has(g.k)) continue; const m = g.rx.exec(n.nodeValue); if(m && (!best || m.index < best.m.index)) best = {g, m}; }
+      for(const g of LG){ if(used.has(g.k) || sused.has(g.k)) continue; const m = g.rx.exec(n.nodeValue); if(m && (!best || m.index < best.m.index)) best = {g, m}; }
       if(!best) break;
       const mid = n.splitText(best.m.index), rest = mid.splitText(best.m[0].length);
       const b = document.createElement("button"); b.type = "button"; b.className = "gl"; b.dataset.gl = best.g.k; b.textContent = mid.nodeValue;
@@ -1965,7 +1967,7 @@ function applyGloss(root){
 let glOpen = null;
 function glClose(){ const bub = $("#glbub"); if(bub) bub.hidden = true; if(glOpen){ glOpen.setAttribute("aria-expanded","false"); glOpen = null; } }
 function glShow(btn){
-  const g = GLOSS.find(x => x.k === btn.dataset.gl); if(!g) return;
+  let g = null; for(const L of GL_LISTS){ g = L.find(x => x.k === btn.dataset.gl); if(g) break; } if(!g) return;
   let bub = $("#glbub");
   if(!bub){ bub = document.createElement("div"); bub.id = "glbub"; bub.className = "glbub"; bub.setAttribute("role","dialog"); bub.setAttribute("aria-labelledby","glbub-t");
     bub.innerHTML = `<p class="glbub-t" id="glbub-t"></p><p class="glbub-d"></p><button type="button" class="glbub-x" aria-label="Fermer la définition">Fermer</button>`;
@@ -7945,6 +7947,7 @@ function drawBackground(){
   for(let i=0;i<nStars;i++){ const r = rnd()*1.2+.25; x.globalAlpha = .25 + rnd()*.6; x.beginPath(); x.arc(rnd()*w, rnd()*h, r, 0, Math.PI*2); x.fill(); }
   x.globalAlpha = 1;
   if(document.documentElement.classList.contains("u-alch") && typeof window.alchBackdrop === "function"){ try{ window.alchBackdrop(x, w, h, v); }catch(e){} x.globalAlpha = 1; return; }
+  if(document.documentElement.classList.contains("u-cham") && typeof window.chamBackdrop === "function"){ try{ window.chamBackdrop(x, w, h, v); }catch(e){} x.globalAlpha = 1; return; }
   if(document.documentElement.classList.contains("u-psy") && typeof window.psyBackdrop === "function"){ try{ window.psyBackdrop(x, w, h, v); }catch(e){} x.globalAlpha = 1; return; }
   if(document.documentElement.classList.contains("u-magie") && typeof window.magieBackdrop === "function"){ try{ window.magieBackdrop(x, w, h, v); }catch(e){} x.globalAlpha = 1; return; }
   if(document.documentElement.classList.contains("u-astro") && typeof window.astroBackdrop === "function"){ try{ window.astroBackdrop(x, w, h, v); }catch(e){} x.globalAlpha = 1; return; }

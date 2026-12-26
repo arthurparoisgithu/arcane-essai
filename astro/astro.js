@@ -697,10 +697,11 @@
         <article class="lesson a-lesson"><header class="lesson-top"><p class="eyebrow">Leçon ${lv.lec + 1} sur ${M.lecons.length}</p><h1>${L.t}</h1></header>
           ${L.p.slice(0, 1).map(p => `<p class="lead">${p}</p>`).join("")}
           ${sch}
-          ${L.p.slice(1).map(p => `<p>${p}</p>`).join("")}
+          ${L.p.slice(1).map(p => p[0] === "@" ? ASTRO_SCHEMAS.un(p.slice(1)) : `<p>${p}</p>`).join("")}
           ${L.ret ? `<aside class="a-ret"><h3>À retenir</h3><ul>${L.ret.map(r => `<li>${r}</li>`).join("")}</ul></aside>` : ""}</article>
         <div class="a-acts a-lnav">${lv.lec > 0 ? `<button type="button" class="btn ghost" data-llec="${lv.lec - 1}">← Précédente</button>` : ""}${last ? (M.quiz ? `<button type="button" class="btn" data-lquiz="${M.quiz}">Tester ce module</button>` : "") + (nextM ? `<button type="button" class="btn${M.quiz ? " ghost" : ""}" data-lnext>Module suivant →</button>` : "") : `<button type="button" class="btn" data-llec="${lv.lec + 1}">Leçon suivante →</button>`}</div>`;
       ASTRO_SCHEMAS.bind(root);
+      if(typeof applyGloss === "function" && typeof ASTRO_GLOSS !== "undefined") applyGloss(q1(".a-lesson", root), ASTRO_GLOSS, ", b, .sc, .a-ret");
     }
     qa("[data-lhome]", root).forEach(b => b.onclick = () => { lv = {mod:null, lec:null, fiches:null}; renderLearn(); scrollTo({top:0}); });
     qa("[data-lmod]", root).forEach(b => b.onclick = () => { lv = {mod:b.dataset.lmod, lec:null, fiches:null}; renderLearn(); scrollTo({top:0}); });
@@ -744,6 +745,10 @@
       () => { const p = pick(P7); return mk(`Quel jour de la semaine est consacré ${PL[p].genre === "f" ? "à la" : "à"} ${PL[p].court} ?`, cap(PL[p].jour), P7.map(x => cap(PL[x].jour)), `Les noms des jours viennent des sept astres : ${PL[p].jour} pour ${PL[p].court}.`); },
       () => { const p = pick(P7); return mk(`Quel métal correspond ${PL[p].genre === "f" ? "à la" : "à"} ${PL[p].court} ?`, cap(PL[p].metal), P7.map(x => cap(PL[x].metal)), `Les alchimistes associaient ${PL[p].metal} à ${PL[p].court}.`); },
       () => { const p = pick(["venus","jupiter"]); return mk("Quelle planète est la « grande bénéfique » de la tradition ?", "Jupiter", ["Vénus","Saturne","Mars"], "Jupiter est le grand bénéfique, Vénus la petite."); },
+      () => mk("En astrologie, qu'est-ce qu'une « secte » ?", "Un camp : celui du jour ou celui de la nuit", ["Un groupe secret d'astrologues","Un signe caché","Une planète maudite"], "Le mot traduit le grec hairesis, « le parti ». Le jour a le Soleil, Jupiter et Saturne ; la nuit, la Lune, Vénus et Mars."),
+      () => mk("Dans un thème de jour, quel maléfique est le plus difficile ?", "Mars", ["Saturne","Jupiter","Vénus"], "Mars est du camp de la nuit : le jour ne le tempère pas."),
+      () => { const x = pick([["Jupiter","l'initiale de Zeus, barrée"],["Mercure","le caducée d'Hermès"],["Saturne","les premières lettres de Kronos"],["Neptune","le trident du dieu de la mer"]]); return mk(`D'où vient le signe de ${x[0]} ?`, cap(x[1]), ["L'initiale de Zeus, barrée","Le caducée d'Hermès","Les premières lettres de Kronos","Le trident du dieu de la mer"], `${x[0]} : ${x[1]}.`); },
+      () => mk("À la nouvelle lune, où est la Lune ?", "Entre la Terre et le Soleil", ["De l'autre côté de la Terre","Derrière le Soleil","Dans l'ombre de la Terre"], "Le Soleil éclaire alors le dos de la Lune : le côté tourné vers nous est sombre."),
       () => mk("Quelle planète la tradition appelle-t-elle le « grand maléfique » ?", "Saturne", ["Mars","Pluton","Mercure"], "Saturne le grand, Mars le petit."),
       () => { const p = pick(["uranus","neptune","pluton"]); const y = {uranus:"1781", neptune:"1846", pluton:"1930"}; return mk(`En quelle année ${p === "pluton" ? "Pluton a-t-il" : p === "uranus" ? "Uranus a-t-il" : "Neptune a-t-il"} été découvert ?`, y[p], ["1781","1846","1930","1610"], PL[p].cycle); },
       () => { const p = pick(P7.concat(["uranus","neptune","pluton"])); return mk(`Quel mot-clé correspond le mieux ${PL[p].genre === "f" ? "à la" : "à"} ${PL[p].court} ?`, PL[p].mots[0], P7.concat(["uranus","neptune","pluton"]).filter(x => x !== p).map(x => PL[x].mots[0]), `${PL[p].court} : ${PL[p].mots.join(", ")}.`); }
@@ -756,6 +761,7 @@
       () => { const k = Math.floor(Math.random()*12); return mk(`Quel signe correspond à la période ${SG[k].dates} ?`, SG[k].nom, SN, `Dates approximatives : elles varient d'un jour selon les années.`); },
       () => { const p = pick(["mercure","venus","mars","jupiter","saturne"]), dom = SG.filter(s => s.maitre === p).map(s => s.nom); return mk(`Lequel de ces signes est un domicile de ${PL[p].court} ?`, pick(dom), SN.filter(n => !dom.includes(n)), `${PL[p].court} gouverne ${dom.join(" et ")}.`); },
       () => mk("Quels signes ouvrent les saisons ?", "Les signes cardinaux", ["Les signes fixes","Les signes mutables","Les signes d'eau"], "Bélier, Cancer, Balance, Capricorne : équinoxes et solstices."),
+      () => { const x = pick([["feu",["Bélier","Lion","Sagittaire"]],["terre",["Capricorne","Taureau","Vierge"]],["air",["Balance","Verseau","Gémeaux"]],["eau",["Cancer","Scorpion","Poissons"]]]), i = Math.floor(Math.random()*3); return mk(`Quel signe est ${x[0] === "air" ? "l'air" : x[0] === "eau" ? "l'eau" : x[0] === "feu" ? "le feu" : "la terre"} ${["qui commence (cardinal)","qui tient (fixe)","qui se transforme (mutable)"][i]} ?`, x[1][i], x[1].concat(pick(SN.filter(n => !x[1].includes(n)))), `${x[1][0]} commence, ${x[1][1]} tient, ${x[1][2]} transforme.`); },
       () => mk("Deux signes du même élément forment…", "un trigone", ["un carré","une opposition","un sextile"], "Ils sont séparés de 120°.")
     ],
     maisons: [
@@ -928,8 +934,9 @@
   const MG = () => window.ArcanesMagie, inMagie = () => !!(MG() && MG().active());
   const AL = () => window.ArcanesAlchimie, inAlch = () => !!(AL() && AL().active());
   const PS = () => window.ArcanesPsyche, inPsy = () => !!(PS() && PS().active());
+  const CH = () => window.ArcanesChaman, inCham = () => !!(CH() && CH().active());
   function enterAstro(v, silent){
-    if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inPsy()) PS().leave();
+    if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inPsy()) PS().leave(); if(inCham()) CH().leave();
     st.univers = "astro"; save();
     tNav.hidden = true; aNav.hidden = false;
     if(foot) foot.innerHTML = ASTRO_FOOT;
@@ -937,7 +944,7 @@
     if(!silent) aView(v || st.vue || "ciel");
   }
   function enterTarot(v){
-    if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inPsy()) PS().leave();
+    if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inPsy()) PS().leave(); if(inCham()) CH().leave();
     st.univers = "tarot"; save();
     tNav.hidden = false; aNav.hidden = true;
     if(foot && tarotFoot) foot.innerHTML = tarotFoot;
@@ -945,10 +952,10 @@
     if(typeof setView === "function") setView(v || "jour");
   }
   /* Changer d'art, avec un fondu enchaîné quand le navigateur sait le faire */
-  const curU = () => inPsy() ? "psyche" : inAlch() ? "alchimie" : inMagie() ? "magie" : document.documentElement.classList.contains("u-astro") ? "astro" : "tarot";
+  const curU = () => inCham() ? "chaman" : inPsy() ? "psyche" : inAlch() ? "alchimie" : inMagie() ? "magie" : document.documentElement.classList.contains("u-astro") ? "astro" : "tarot";
   function enterAlch(v){
     if(!AL()) return;
-    if(inMagie()) MG().leave(); if(inPsy()) PS().leave();
+    if(inMagie()) MG().leave(); if(inPsy()) PS().leave(); if(inCham()) CH().leave();
     if(document.documentElement.classList.contains("u-astro")){ document.documentElement.classList.remove("u-astro", "u-night"); document.body.classList.remove("u-astro", "u-night"); }
     if(foot && tarotFoot && aNav && !aNav.hidden) foot.innerHTML = tarotFoot;
     st.univers = "alchimie"; save();
@@ -956,7 +963,7 @@
   }
   function enterMagie(v){
     if(!MG()) return;
-    if(inAlch()) AL().leave(); if(inPsy()) PS().leave();
+    if(inAlch()) AL().leave(); if(inPsy()) PS().leave(); if(inCham()) CH().leave();
     if(document.documentElement.classList.contains("u-astro")){ document.documentElement.classList.remove("u-astro", "u-night"); document.body.classList.remove("u-astro", "u-night"); }
     if(foot && tarotFoot && aNav && !aNav.hidden) foot.innerHTML = tarotFoot;
     st.univers = "magie"; save();
@@ -964,15 +971,23 @@
   }
   function enterPsy(v){
     if(!PS()) return;
-    if(inMagie()) MG().leave(); if(inAlch()) AL().leave();
+    if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inCham()) CH().leave();
     if(document.documentElement.classList.contains("u-astro")){ document.documentElement.classList.remove("u-astro", "u-night"); document.body.classList.remove("u-astro", "u-night"); }
     if(foot && tarotFoot && aNav && !aNav.hidden) foot.innerHTML = tarotFoot;
     st.univers = "psyche"; save();
     PS().enter(v); redraw(); syncPill();
   }
+  function enterCham(v){
+    if(!CH()) return;
+    if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inPsy()) PS().leave();
+    if(document.documentElement.classList.contains("u-astro")){ document.documentElement.classList.remove("u-astro", "u-night"); document.body.classList.remove("u-astro", "u-night"); }
+    if(foot && tarotFoot && aNav && !aNav.hidden) foot.innerHTML = tarotFoot;
+    st.univers = "chaman"; save();
+    CH().enter(v); redraw(); syncPill();
+  }
   function switchTo(u, v){
-    if(u === curU()){ if(v){ if(u === "psyche") PS().view(v); else if(u === "alchimie") AL().go(v); else if(u === "magie") MG().view(v); else if(u === "astro") aView(v); else if(typeof setView === "function") setView(v); } return; }
-    const go = () => { if(u === "psyche") enterPsy(v); else if(u === "alchimie") enterAlch(v); else if(u === "magie") enterMagie(v); else if(u === "astro") enterAstro(v || (VIEWS.includes(st.vue) ? st.vue : "ciel")); else enterTarot(v); };
+    if(u === curU()){ if(v){ if(u === "chaman") CH().go(v); else if(u === "psyche") PS().view(v); else if(u === "alchimie") AL().go(v); else if(u === "magie") MG().view(v); else if(u === "astro") aView(v); else if(typeof setView === "function") setView(v); } return; }
+    const go = () => { if(u === "chaman") enterCham(v); else if(u === "psyche") enterPsy(v); else if(u === "alchimie") enterAlch(v); else if(u === "magie") enterMagie(v); else if(u === "astro") enterAstro(v || (VIEWS.includes(st.vue) ? st.vue : "ciel")); else enterTarot(v); };
     if(document.startViewTransition && !reduce()){ try{ document.startViewTransition(go); return; }catch(e){} }
     go();
   }
@@ -986,8 +1001,8 @@
   }
   function makePill(){
     const p = document.createElement("div"); p.className = "u-pill"; p.setAttribute("role", "tablist"); p.setAttribute("aria-label", "Choisir un art");
-    p.innerHTML = `<i class="u-ind" aria-hidden="true"></i><button type="button" role="tab" data-u="tarot">Tarot</button><button type="button" role="tab" data-u="astro"><span class="u-l">Astrologie</span><span class="u-s">Astro</span></button>${window.ArcanesMagie ? `<button type="button" role="tab" data-u="magie">Magie</button>` : ""}${window.ArcanesAlchimie ? `<button type="button" role="tab" data-u="alchimie"><span class="u-l">Alchimie</span><span class="u-s">Alchi</span></button>` : ""}${window.ArcanesPsyche ? `<button type="button" role="tab" data-u="psyche"><span class="u-l">Psyché</span><span class="u-s">Psy</span></button>` : ""}`;
-    if(window.ArcanesAlchimie) p.classList.add("four"); if(window.ArcanesPsyche) p.classList.add("five");
+    p.innerHTML = `<i class="u-ind" aria-hidden="true"></i><button type="button" role="tab" data-u="tarot">Tarot</button><button type="button" role="tab" data-u="astro"><span class="u-l">Astrologie</span><span class="u-s">Astro</span></button>${window.ArcanesMagie ? `<button type="button" role="tab" data-u="magie">Magie</button>` : ""}${window.ArcanesAlchimie ? `<button type="button" role="tab" data-u="alchimie"><span class="u-l">Alchimie</span><span class="u-s">Alchi</span></button>` : ""}${window.ArcanesPsyche ? `<button type="button" role="tab" data-u="psyche"><span class="u-l">Psyché</span><span class="u-s">Psy</span></button>` : ""}${window.ArcanesChaman ? `<button type="button" role="tab" data-u="chaman" aria-label="Chamanisme"><span class="u-l">Chamanisme</span><span class="u-s">Cham</span></button>` : ""}`;
+    if(window.ArcanesAlchimie) p.classList.add("four"); if(window.ArcanesPsyche) p.classList.add("five"); if(window.ArcanesChaman) p.classList.add("six");
     qa("[data-u]", p).forEach(b => b.onclick = () => switchTo(b.dataset.u));
     p.addEventListener("keydown", e => { if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return; e.preventDefault();
       const U = qa("[data-u]", p).map(b => b.dataset.u), i = U.indexOf(curU());
@@ -995,8 +1010,8 @@
     return p;
   }
   /* Mon espace : un seul espace, deux onglets (tarot, astrologie) */
-  const espaceBar = cur => `<div class="esp-bar" role="tablist" aria-label="Mon espace"><button type="button" role="tab" data-esp="tarot" aria-selected="${cur === "tarot"}">Tarot</button><button type="button" role="tab" data-esp="astro" aria-selected="${cur === "astro"}">Astrologie</button>${window.ArcanesMagie ? `<button type="button" role="tab" data-esp="magie" aria-selected="${cur === "magie"}">Magie</button>` : ""}${window.ArcanesAlchimie ? `<button type="button" role="tab" data-esp="alchimie" aria-selected="${cur === "alchimie"}">Alchimie</button>` : ""}${window.ArcanesPsyche ? `<button type="button" role="tab" data-esp="psyche" aria-selected="${cur === "psyche"}">Psyché</button>` : ""}</div>${window.ArcanesChemin ? window.ArcanesChemin.chip() : ""}`;
-  function bindEspace(root){ qa("[data-esp]", root).forEach(b => b.onclick = () => { if(b.dataset.esp === "psyche") switchTo("psyche", "carnet"); else if(b.dataset.esp === "alchimie") switchTo("alchimie", "carnet"); else if(b.dataset.esp === "magie") switchTo("magie", "carnet"); else if(b.dataset.esp === "astro") switchTo("astro", "moi"); else switchTo("tarot", "journal"); }); }
+  const espaceBar = cur => `<div class="esp-bar" role="tablist" aria-label="Mon espace"><button type="button" role="tab" data-esp="tarot" aria-selected="${cur === "tarot"}">Tarot</button><button type="button" role="tab" data-esp="astro" aria-selected="${cur === "astro"}">Astrologie</button>${window.ArcanesMagie ? `<button type="button" role="tab" data-esp="magie" aria-selected="${cur === "magie"}">Magie</button>` : ""}${window.ArcanesAlchimie ? `<button type="button" role="tab" data-esp="alchimie" aria-selected="${cur === "alchimie"}">Alchimie</button>` : ""}${window.ArcanesPsyche ? `<button type="button" role="tab" data-esp="psyche" aria-selected="${cur === "psyche"}">Psyché</button>` : ""}${window.ArcanesChaman ? `<button type="button" role="tab" data-esp="chaman" aria-selected="${cur === "chaman"}">Chamanisme</button>` : ""}</div>${window.ArcanesChemin ? window.ArcanesChemin.chip() : ""}`;
+  function bindEspace(root){ qa("[data-esp]", root).forEach(b => b.onclick = () => { if(b.dataset.esp === "chaman") switchTo("chaman", "carnet"); else if(b.dataset.esp === "psyche") switchTo("psyche", "carnet"); else if(b.dataset.esp === "alchimie") switchTo("alchimie", "carnet"); else if(b.dataset.esp === "magie") switchTo("magie", "carnet"); else if(b.dataset.esp === "astro") switchTo("astro", "moi"); else switchTo("tarot", "journal"); }); }
 
   function init(){
     tNav = q1(".top .nav"); if(!tNav) return;
@@ -1011,27 +1026,29 @@
       if(g.hasAttribute("data-ades")){ desFrom = st.vue; thMode = "des"; } else { thMode = "natal"; editing = false; thTab = g.dataset.thgo; const me = st.themes.find(x => x.moi); if(me) st.cur = me.id; }
       aView("theme"); if(!g.hasAttribute("data-ades")) setTimeout(() => { const tb = q1("#v-a-theme .a-tabs"); if(tb) tb.scrollIntoView({block:"start"}); }, 60); });
     document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-agoto]"); if(b){ if(typeof closeSheet === "function" && !document.getElementById("sheet").hidden) closeSheet(); aView(b.dataset.agoto); } });
-    document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-afiche^="l:"]'); if(b){ lv = {mod:b.dataset.afiche.slice(2), lec:null, fiches:null}; if(typeof closeSheet === "function") closeSheet(); aView("apprendre"); } }, true);
+    document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-afiche^="l:"]'); if(b){ const [, m0, l0] = b.dataset.afiche.split(":"); lv = {mod:m0, lec:l0 != null ? +l0 : null, fiches:null}; if(typeof closeSheet === "function") closeSheet(); aView("apprendre"); } }, true);
     // l'en-tête : le logo ramène à l'accueil de l'art en cours, la pilule change d'art
     const brand = q1(".brand");
     if(brand){ brand.removeAttribute("data-view"); brand.setAttribute("aria-label", "Arcanes, accueil");
-      brand.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if(inPsy()) PS().view("jour"); else if(inAlch()) AL().view("athanor"); else if(inMagie()) MG().view("moment"); else if(st.univers === "astro") aView("ciel"); else if(typeof setView === "function") setView("jour"); }, true);
+      brand.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if(inCham()) CH().go("tambour"); else if(inPsy()) PS().view("jour"); else if(inAlch()) AL().view("athanor"); else if(inMagie()) MG().view("moment"); else if(st.univers === "astro") aView("ciel"); else if(typeof setView === "function") setView("jour"); }, true);
       pillEl = makePill(); const grp = document.createElement("div"); grp.className = "brand-grp"; brand.before(grp); grp.append(brand, pillEl); }
-    document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#v-a-moi [data-esp]"); if(!b) return; if(b.dataset.esp === "psyche") switchTo("psyche", "carnet"); else if(b.dataset.esp === "alchimie") switchTo("alchimie", "carnet"); else if(b.dataset.esp === "magie") switchTo("magie", "carnet"); else if(b.dataset.esp === "tarot") switchTo("tarot", "journal"); });
+    document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#v-a-moi [data-esp]"); if(!b) return; if(b.dataset.esp === "chaman") switchTo("chaman", "carnet"); else if(b.dataset.esp === "psyche") switchTo("psyche", "carnet"); else if(b.dataset.esp === "alchimie") switchTo("alchimie", "carnet"); else if(b.dataset.esp === "magie") switchTo("magie", "carnet"); else if(b.dataset.esp === "tarot") switchTo("tarot", "journal"); });
     window.addEventListener("resize", syncPill);
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncPill);
     // un lien interne du tarot alors qu'on est en astrologie : on revient au tarot
     if(typeof setView === "function"){ const sv = setView; window.setView = setView = function(v){
-        if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inPsy()) PS().leave();
-        if(document.documentElement.classList.contains("u-astro") || st.univers === "magie" || st.univers === "alchimie" || st.univers === "psyche"){ st.univers = "tarot"; save(); tNav.hidden = false; aNav.hidden = true; if(foot && tarotFoot) foot.innerHTML = tarotFoot; setAmbiance(false); }
+        if(inMagie()) MG().leave(); if(inAlch()) AL().leave(); if(inPsy()) PS().leave(); if(inCham()) CH().leave();
+        if(document.documentElement.classList.contains("u-astro") || st.univers === "magie" || st.univers === "alchimie" || st.univers === "psyche" || st.univers === "chaman"){ st.univers = "tarot"; save(); tNav.hidden = false; aNav.hidden = true; if(foot && tarotFoot) foot.innerHTML = tarotFoot; setAmbiance(false); }
         const r = sv.apply(this, arguments);
         if(v === "journal"){ const j = document.getElementById("v-journal"); if(j && !q1(".esp-bar", j)){ j.insertAdjacentHTML("afterbegin", espaceBar("tarot")); bindEspace(j); } }
         return r; }; }
     const h0 = (window.__arcanesHash || "").replace("#", "");
-    if(h0.startsWith("psyche-") && PS()) enterPsy(h0.slice(7));
+    if(h0.startsWith("chaman-") && CH()) enterCham(h0.slice(7));
+    else if(h0.startsWith("psyche-") && PS()) enterPsy(h0.slice(7));
     else if(h0.startsWith("alchimie-") && AL()) enterAlch(h0.slice(9));
     else if(h0.startsWith("magie-") && MG()) enterMagie(h0.slice(6));
     else if(h0.startsWith("astro-")) enterAstro(h0.slice(6));
+    else if(st.univers === "chaman" && CH() && !VIEWS_T.includes(h0)) enterCham();
     else if(st.univers === "psyche" && PS() && !VIEWS_T.includes(h0)) enterPsy();
     else if(st.univers === "alchimie" && AL() && !VIEWS_T.includes(h0)) enterAlch();
     else if(st.univers === "magie" && MG() && !VIEWS_T.includes(h0)) enterMagie();

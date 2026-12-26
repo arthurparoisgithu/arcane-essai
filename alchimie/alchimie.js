@@ -139,6 +139,10 @@
      L'ÉCOLE
      ================================================================ */
   let ev = {lec:null}, quizSt = {};
+  /* les mots du glossaire, à toucher dans le texte des leçons */
+  const GL_RX = {"Mercure philosophique":"mercure philosophique", "Hermétique":"scellé d'Hermès|Hermès Trismégiste", "Projection":null, "Soufflet":"soufflets?|souffleurs?", "Vitriol":"vitriols?", "Amalgame":"amalgames?"};
+  const GL_PLUS = [["quintessence","La « cinquième essence » : la part la plus pure d'une chose.","quintessence"], ["volatil","Qui s'évapore facilement.","volatil(?:e|s|es)?"], ["fixe","Qui résiste au feu et ne s'évapore pas.","fixes?"], ["dissolvant","Un liquide qui fait fondre un solide en lui, comme l'eau avec le sucre.","dissolvants?"], ["alliage","Un métal obtenu en en fondant plusieurs ensemble.","alliages?"], ["ouroboros","Le serpent qui se mord la queue.","ouroboros"], ["emblème","Une image accompagnée d'une devise et d'un texte, à déchiffrer.","emblèmes?"], ["Dom Pernety","Antoine-Joseph Pernety (1716-1796), moine et érudit français, auteur d'un dictionnaire d'alchimie.","(?:Dom )?Pernety"], ["Jābir","Jābir ibn Ḥayyān, savant auquel on attribue des centaines de traités arabes, écrits en réalité par plusieurs mains.","Jābir"], ["Paracelse","Médecin suisse (1493-1541), qui voulait mettre l'alchimie au service des remèdes.","Paracelse"], ["Zosime","Zosime de Panopolis, vers 300 : le premier alchimiste dont on lit encore les textes.","Zosime"], ["antimoine","Un métal cassant et toxique, autrefois utilisé en médecine.","antimoine"], ["éther","Le cinquième élément d'Aristote, dont seraient faits les astres.","éther"]];
+  const GL_AL = D.GLOSS.map(g => [g[0], g[1], g[0] in GL_RX ? GL_RX[g[0]] : g[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "s?"]).concat(GL_PLUS).filter(g => g[2]).map(g => ({k:"al-" + g[0], t:g[0], d:g[1], rx:new RegExp("(?<![\\p{L}])(?:" + g[2] + ")(?![\\p{L}])", "iu")}));
   const LECS = K.flatMap(m => m.lec.map(l => Object.assign({mod:m}, l)));
   const lecOf = id => LECS.find(l => l.id === id);
   const MODIMG = {m1:["table","50% 30%"], m2:["clef","30% 40%"], m3:["p_union","50% 22%"], m4:["ata42","20% 30%"], m5:["wright","50% 70%"]};
@@ -169,7 +173,7 @@
         <h1>${h(l.t)}</h1>${rule4}
         <figure class="al-lesson-img"><img src="${IMG(MODIMG[l.mod.id][0])}" style="object-position:${MODIMG[l.mod.id][1]}" alt=""><figcaption>${h(D.CRED[MODIMG[l.mod.id][0]] || "")}</figcaption></figure>
         <p class="al-acc">${nb(h(l.acc))}</p>
-        ${l.idee.map(p => `<p class="al-p">${nb(h(p))}</p>`).join("")}
+        ${l.idee.map((p, k) => `<p class="al-p">${nb(h(p))}</p>${k === (l.id === "l5" || l.id === "l2" ? 1 : l.id === "l3" || l.id === "l8" ? 2 : 0) && window.ALCH_SCH && window.ALCH_SCH[l.id] ? `<figure class="al-sch"></figure>` : ""}`).join("")}
         <aside class="al-card al-src"><p class="al-src-k">La source ${badge(l.src.st)}</p><h3>${h(l.src.t)}</h3><p class="al-p">${nb(h(l.src.x))}</p></aside>
         <section class="al-ret"><h2>À retenir</h2><ul>${l.ret.map(r => `<li>${nb(h(r))}</li>`).join("")}</ul></section>
         <section class="al-card al-prat"><p class="al-src-k">La pratique</p><h3>${h(l.prat.t)}</h3><p class="al-p">${nb(h(l.prat.x))}</p>
@@ -179,6 +183,8 @@
         <div class="al-lesson-end">${st.done.includes(l.id) ? `<p class="al-done">Leçon lue.</p>` : `<button type="button" class="btn" data-aldone>J'ai lu cette leçon</button>`}
           ${nx ? `<button type="button" class="btn ghost" data-algo="ecole:${nx.id}">Leçon suivante : ${h(nx.t)}</button>` : `<button type="button" class="btn ghost" data-algo="ecole">Retour à l'école</button>`}</div>
       </article>`;
+    const sf = q1(".al-sch", root); if(sf){ try{ window.ALCH_SCH[l.id](sf); }catch(e){ sf.remove(); } }
+    if(typeof applyGloss === "function") try{ applyGloss(q1(".al-lesson", root), GL_AL, ", b, .al-ret, .al-sch, .al-q"); }catch(e){}
     const finish = () => { if(!st.done.includes(l.id)){ st.done.push(l.id); save(); if(l.mod.lec.every(x => st.done.includes(x.id)) && l.mod.id === "m1" && gagne("dragon")) toast("Une planche gagnée : L'enfant et le dragon."); } };
     qa(".al-q", root).forEach(f => qa("[data-o]", f).forEach(b => b.onclick = () => { const qi = +f.dataset.q, q = l.quiz[qi]; qs[qi] = +b.dataset.o;
       qa("[data-o]", f).forEach((x, oi) => { x.disabled = true; if(oi === q.r) x.classList.add("ok"); else if(oi === qs[qi]) x.classList.add("ko"); });

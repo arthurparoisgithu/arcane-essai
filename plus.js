@@ -86,6 +86,14 @@
   ]
  ],
  [
+  "Le chamanisme",
+  [
+   "Image : gravure de <i>Noord en Oost Tartarye</i>, de Nicolaas Witsen (première édition en 1692), via <a href=\"https://commons.wikimedia.org/\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a> (domaine public). Fond de carte : <a href=\"https://www.naturalearthdata.com/\" target=\"_blank\" rel=\"noopener\">Natural Earth</a> (domaine public), simplifié.",
+   "Sources du cours : Roberte Hamayon, <i>La chasse à l'âme</i> (1990) ; Ronald Hutton, <i>Shamans</i> (2001) ; Piers Vitebsky, <i>Les Chamanes</i> (1995) ; Knud Rasmussen, <i>Intellectual Culture of the Iglulik Eskimos</i> (1929) ; Mircea Eliade, <i>Le Chamanisme et les techniques archaïques de l'extase</i> (1951), avec ses critiques ; Jean Clottes et David Lewis-Williams, <i>Les Chamanes de la préhistoire</i> (1996) ; Michael Harner, <i>The Way of the Shaman</i> (1980) ; la page de l'<a href=\"https://ich.unesco.org/fr/listes\" target=\"_blank\" rel=\"noopener\">UNESCO</a> sur le rituel de Jeju.",
+   "Les pictogrammes, le tambour, le costume et les schémas sont inventés pour Arcanes, sans reproduire d'objet sacré. Le son du tambour est fabriqué par l'application : ce n'est pas l'enregistrement d'un rituel."
+  ]
+ ],
+ [
   "La magie",
   [
    "Heures planétaires et phases de la Lune calculées sur l'appareil avec Astronomy Engine (Don Cross, licence MIT), pour le lieu choisi en astrologie.",

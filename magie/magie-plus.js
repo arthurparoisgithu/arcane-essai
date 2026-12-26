@@ -540,7 +540,7 @@
     const L = [["saturne","Plomb"],["jupiter","Étain"],["mars","Fer"],["venus","Cuivre"],["mercure","Vif-argent"],["lune","Argent"],["soleil","Or"]];
     let k = 0;
     const draw = () => { fig.innerHTML = `<div class="m-met"><ol class="m-met-l">${L.map(([id, m], i) => `<li class="${i <= k ? "on" : ""}" style="--pc:${PL[id].hex}"><button type="button" data-mt="${i}"><span class="ag mg">${PL[id].gl}${T}</span><b>${m}</b><small>${PL[id].nom}</small></button></li>`).join("")}</ol>
-        <svg viewBox="-70 -70 140 130" class="m-tria" role="img" aria-label="Les trois principes"><path d="M0 -56 L52 36 L-52 36Z" class="m-tria-t"/><text x="0" y="-62" class="m-tria-x">Soufre · l'âme</text><text x="-56" y="54" class="m-tria-x">Mercure · l'esprit</text><text x="56" y="54" class="m-tria-x">Sel · le corps</text><text y="10" class="m-tria-c">tria prima</text></svg></div>
+        <svg viewBox="-96 -72 192 134" class="m-tria" role="img" aria-label="Les trois principes"><path d="M0 -56 L52 36 L-52 36Z" class="m-tria-t"/><text x="0" y="-62" class="m-tria-x">Soufre · l'âme</text><text x="-56" y="54" class="m-tria-x">Mercure · l'esprit</text><text x="56" y="54" class="m-tria-x">Sel · le corps</text><text y="10" class="m-tria-c">tria prima</text></svg></div>
         <figcaption>L'échelle des métaux, du plus lourd au plus pur, et les trois principes de Paracelse. Touche un barreau.</figcaption>`;
       qa("[data-mt]", fig).forEach(b => b.onclick = () => { k = +b.dataset.mt; draw(); }); };
     draw();
@@ -776,7 +776,10 @@
      LES NOTES EN MARGE
      ================================================================ */
   const plain = s => String(s).replace(/<[^>]+>/g, " ");
-  X.marge = (l, m) => {
+/* les mots à toucher dans le texte : les notes de Magie, et des mots plus simples */
+  const MOTS_SIMPLES = {"macrocosme":"Le grand monde : l'univers entier, vu comme un être vivant.", "microcosme":"Le petit monde : l'être humain, vu comme un résumé de l'univers.", "correspondances":"Des liens de ressemblance entre des choses de nature différente : une planète, un métal, un jour, une couleur.", "évocation":"Appeler une puissance pour qu'elle se présente devant soi.", "invocation":"Appeler une puissance en soi, pour s'en remplir.", "émanation":"L'idée que tout sort de l'Un par degrés, comme la lumière sort d'une source.", "hermétisme":"Le courant qui se réclame d'Hermès Trismégiste.", "occultisme":"Le mouvement du XIXe siècle qui remet à l'honneur les savoirs cachés.", "ésotérisme":"Des enseignements présentés comme réservés ou cachés. Le mot regroupe beaucoup de courants différents.", "bannissement":"Le geste qui nettoie symboliquement un lieu avant ou après un rite.", "visualisation":"Former une image dans son esprit et la garder.", "néoplatonicien":"Qui suit la philosophie de Plotin, au IIIe siècle : tout vient de l'Un et y retourne.", "Yates":"Frances Yates (1899-1981), historienne anglaise de la Renaissance, qui a remis l'hermétisme au centre des études.", "Frazer":"James Frazer (1854-1941), anthropologue écossais, auteur du Rameau d'or.", "Malinowski":"Bronisław Malinowski (1884-1942), anthropologue, qui a vécu aux îles Trobriand."};
+  window.MAGIE_GLOSS = Object.entries(C2.GLOSSAIRE).concat(Object.entries(MOTS_SIMPLES)).map(([k, d]) => { const bas = k[0] === k[0].toLowerCase(), p = k === "néoplaton" ? "néoplaton\\p{L}*" : k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (bas && !/s$/.test(k) ? "s?" : ""); return {k:"mg-" + k, t:k === "néoplaton" ? "néoplatonisme" : k, d:String(d).replace(/<[^>]+>/g, ""), rx:new RegExp("(?<![\\p{L}])" + p + "(?![\\p{L}])", bas ? "iu" : "u")}; });
+    X.marge = (l, m) => {
     const items = (l.marge || C2.MARGES[l.id] || []).slice(), text = plain(l.idee.join(" ")), seen = plain(items.map(i => i.txt).join(" ")).toLowerCase();
     const gl = Object.entries(C2.GLOSSAIRE).filter(([k]) => { const re = new RegExp("(^|[^\\p{L}])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), k[0] === k[0].toLowerCase() ? "iu" : "u"); return re.test(text) && !seen.includes(k.toLowerCase()); }).slice(0, 3);
     if(!items.length && !gl.length) return "";

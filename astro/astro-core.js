@@ -365,10 +365,11 @@ const ASTRO_COURS = [
       "« Vénus en Bélier en maison VII », c'est donc : ta façon d'aimer (Vénus) se vit avec élan et franchise (Bélier) dans tes relations de couple (maison VII). Toute l'astrologie consiste à combiner ces briques, puis à les hiérarchiser."],
       ret:["Planète = quoi · Signe = comment · Maison = où","Les aspects relient les planètes entre elles","Un thème se dresse pour un instant et un lieu"]},
     {t:"Le zodiaque et l'écliptique", w:"zodiaque", p:[
-      "Vue de la Terre, le Soleil semble faire le tour du ciel en un an, en suivant toujours le même chemin parmi les étoiles : l'<b>écliptique</b>. La Lune et les planètes restent tout près de ce chemin, dans une bande d'une quinzaine de degrés de large : le <b>zodiaque</b>, « le cercle des animaux ».",
+      "Vue de la Terre, le Soleil semble faire le tour du ciel en un an, en suivant toujours le même chemin parmi les étoiles : l'<b>écliptique</b>. En réalité, c'est la Terre qui tourne autour de lui ; mais comme nous sommes dessus, c'est le Soleil qui paraît avancer, d'un degré par jour environ. Lance l'animation : elle montre cette route vue de trois endroits. La Lune et les planètes restent tout près de ce chemin, dans une bande d'une quinzaine de degrés de large : le <b>zodiaque</b>, « le cercle des animaux ».",
       "Les astronomes babyloniens ont découpé cette bande en douze parts égales de 30° vers le Ve siècle avant notre ère. Ce sont les signes. En Occident, on les compte depuis l'équinoxe de printemps : le 0° Bélier est le point où le Soleil se trouve au premier jour du printemps. C'est le <b>zodiaque tropical</b>, lié aux saisons.",
       "Les <b>constellations</b> qui ont donné leur nom aux signes, elles, ont glissé. L'axe de la Terre tourne lentement comme une toupie, et le point du printemps recule d'un degré tous les 72 ans environ : c'est la <b>précession des équinoxes</b>, découverte par Hipparque vers 130 avant notre ère. Aujourd'hui, l'écart atteint presque 25° : le Soleil du « Bélier » se trouve en réalité devant la constellation des Poissons.",
-      "L'astrologie indienne (jyotish) suit le zodiaque des étoiles, dit <b>sidéral</b>. L'astrologie occidentale, ancienne comme moderne, garde le zodiaque des saisons. Ce n'est pas une erreur : ce sont deux conventions différentes."],
+      "L'astrologie indienne (jyotish) suit le zodiaque des étoiles, dit <b>sidéral</b>. L'astrologie occidentale, ancienne comme moderne, garde le zodiaque des saisons. Ce n'est pas une erreur : ce sont deux conventions différentes.",
+      "Un détail pour finir : la route du Soleil traverse en fait treize constellations. Entre le Scorpion et le Sagittaire, il passe une quinzaine de jours devant le <b>Serpentaire</b>. Ce n'est pas un « treizième signe » oublié : les signes sont douze parts égales, un calendrier, pas une liste d'étoiles."],
       ret:["Zodiaque = bande du ciel autour de l'écliptique","Signes = 12 secteurs de 30°, comptés depuis l'équinoxe de printemps","Constellations ≠ signes, à cause de la précession"]},
     {t:"Comment bougent les astres", w:"retro", p:[
       "Toutes les planètes avancent dans le même sens à travers le zodiaque, du Bélier vers le Taureau, mais à des vitesses très différentes : la Lune parcourt un signe en deux jours et demi, Saturne en deux ans et demi, Pluton en vingt ans ou plus.",
@@ -379,8 +380,9 @@ const ASTRO_COURS = [
     {t:"Deux écoles, une même carte", p:[
       "Arcanes présente toujours deux lectures, parce que l'astrologie d'aujourd'hui en a deux grandes, qui utilisent la même carte du ciel mais ne la lisent pas de la même façon.",
       "L'<b>astrologie traditionnelle</b> est celle des auteurs grecs, arabes et latins, de Ptolémée et Vettius Valens à Guido Bonatti, William Lilly et Morin de Villefranche. Elle travaille avec les sept astres visibles à l'œil nu, mesure la force de chaque planète par ses <b>dignités</b>, distingue les thèmes de jour et de nuit (la <b>secte</b>), et vise des jugements concrets : santé, biens, mariage, métier, événements. Depuis les années 1980, elle connaît un vrai renouveau grâce aux traductions de textes anciens et à des praticiens comme Robert Hand aux États-Unis ou Denis Labouré dans le monde francophone.",
+      "Pourquoi sept ? Parce que ce sont les seuls astres qui bougent parmi les étoiles et qu'on voit sans instrument. <i>Planète</i> vient d'un mot grec qui veut dire « errant ». Leurs signes, eux, ont chacun leur histoire : une lettre, un bâton, une lance.",
       "L'<b>astrologie moderne</b>, née à la fin du XIXe siècle avec Alan Leo puis renouvelée par Dane Rudhyar, André Barbault et Liz Greene, ajoute Uranus, Neptune et Pluton, s'appuie sur la psychologie (Freud, Jung) et parle plutôt de caractère, de potentiel et d'évolution intérieure que d'événements.",
-      "Concrètement, elles diffèrent sur : le nombre de planètes, les maîtres du Scorpion, du Verseau et des Poissons, le système de maisons (signes entiers ou Regiomontanus pour beaucoup de traditionalistes, Placidus pour la plupart des modernes), la taille des orbes, et la façon de hiérarchiser. Dans le module « Mon espace », tu peux choisir l'école utilisée par défaut pour calculer tes thèmes."],
+      "Concrètement, elles diffèrent sur : le nombre de planètes, les maîtres du Scorpion, du Verseau et des Poissons, le système de maisons (signes entiers ou Regiomontanus pour beaucoup de traditionalistes, Placidus pour la plupart des modernes), la taille des orbes, et la façon de hiérarchiser. Au-dessus de ton thème et du ciel du jour, deux boutons, Tradition et Moderne, te laissent passer d'une lecture à l'autre."],
       ret:["Tradition : 7 astres, dignités, secte, jugements concrets","Moderne : 10 planètes, psychologie, évolution","Même ciel, deux grilles de lecture"]}
   ]},
 
@@ -389,7 +391,7 @@ const ASTRO_COURS = [
       "Le Soleil et la Lune ne sont pas des planètes au sens astronomique, mais l'astrologie les compte parmi les « planètes », c'est-à-dire les astres errants. On les appelle les <b>luminaires</b>.",
       "Le <b>Soleil</b> est le principe actif, la conscience, la vitalité, la volonté. Il règne sur le jour. La <b>Lune</b> est le principe réceptif, la sensibilité, le corps, la mémoire. Elle règne sur la nuit.",
       "Dans un thème, ce sont les deux premiers points à regarder, avec l'Ascendant : le Soleil dit ce vers quoi tu vas, la Lune ce dont tu as besoin pour te sentir bien. Un Soleil en Lion avec une Lune en Vierge, par exemple, veut briller mais a besoin d'ordre et d'utilité pour être tranquille.",
-      "La tradition y lit aussi le père (Soleil le jour) et la mère (Lune la nuit), et pour les thèmes de jour ou de nuit, le luminaire « de secte » est le chef du thème."],
+      "La tradition y lit aussi le père (Soleil le jour) et la mère (Lune la nuit), et le luminaire du moment est le chef du thème : le Soleil si l'on naît de jour, la Lune si l'on naît de nuit."],
       ret:["Soleil = conscience, volonté, père","Lune = besoins, émotions, mère","Avec l'Ascendant, le trio de base de toute lecture"]},
     {t:"Mercure, Vénus et Mars", p:[
       "Ce sont les planètes dites <b>personnelles</b> : rapides, elles décrivent ta façon de penser, d'aimer et d'agir.",
@@ -409,11 +411,15 @@ const ASTRO_COURS = [
       "Elles ont reçu des « maîtrises » modernes : Uranus le Verseau, Neptune les Poissons, Pluton le Scorpion. La tradition garde les maîtres anciens : Saturne, Jupiter et Mars."],
       ret:["Planètes modernes = invisibles à l'œil nu","Générationnelles : regarde leur maison et leurs aspects","Maîtrises modernes : ♅ Verseau, ♆ Poissons, ♇ Scorpion"]},
     {t:"Bénéfiques, maléfiques et secte", p:[
-      "Pour la tradition, les planètes ne se valent pas. <b>Jupiter</b> et <b>Vénus</b> sont les <b>bénéfiques</b> : tempérées, elles favorisent. <b>Saturne</b> et <b>Mars</b> sont les <b>maléfiques</b> : excessivement froid pour l'un, excessivement chaud pour l'autre, ils éprouvent. Mercure est neutre, les luminaires à part.",
-      "Mais tout dépend de la <b>secte</b>. Un thème est <b>diurne</b> si le Soleil est au-dessus de l'horizon (maisons VII à XII), <b>nocturne</b> s'il est en dessous. Le parti du jour réunit le Soleil, Jupiter et Saturne ; celui de la nuit, la Lune, Vénus et Mars.",
-      "Une planète « de secte » est plus à l'aise. Dans un thème de jour, Saturne est tempéré par la chaleur du jour et Mars est le plus difficile ; dans un thème de nuit, c'est l'inverse : Mars est adouci par la fraîcheur nocturne et Saturne devient le plus lourd. Robert Hand a consacré un livre entier à cette règle oubliée, redécouverte dans les textes grecs.",
-      "L'astrologie moderne ne parle plus de bénéfiques ni de maléfiques : chaque planète est une fonction nécessaire, ni bonne ni mauvaise. C'est l'une des grandes différences entre les deux écoles."],
-      ret:["Bénéfiques : ♃ ♀ · Maléfiques : ♄ ♂","Thème diurne = Soleil au-dessus de l'horizon","Le maléfique contraire à la secte est le plus difficile"]},
+      "Pour la tradition, les planètes ne se valent pas. <b>Jupiter</b> et <b>Vénus</b> sont les <b>bénéfiques</b> : elles aident. <b>Saturne</b> et <b>Mars</b> sont les <b>maléfiques</b> : ils éprouvent. Touche chaque planète pour voir ce qu'on lui attribue, et pourquoi.",
+      "Mercure est neutre : il prend la couleur de la planète qu'il touche. Le Soleil et la Lune sont à part : ce sont les deux chefs.",
+      "<b>Le mot « secte ».</b> Oublie le sens d'aujourd'hui. Il n'y a ni gourou ni groupe fermé. Le mot traduit le grec <i>hairesis</i>, « le choix », « le parti » : on disait la secte des stoïciens comme on dit une école. En astrologie, une secte est donc un <b>camp</b> : les sept astres se partagent en deux équipes, celle du jour et celle de la nuit.",
+      "Tout dépend de l'heure de naissance. Le Soleil est au-dessus de l'horizon : le thème est <b>diurne</b>, et l'équipe du jour joue à domicile. Il est en dessous : le thème est <b>nocturne</b>, et c'est l'équipe de la nuit.",
+      "@secte",
+      "Pourquoi ce partage ? Ptolémée l'explique au IIe siècle par une idée d'équilibre. On a donné Saturne, qui est froid, à la chaleur du jour ; et Mars, qui est sec, à l'humidité de la nuit. Chacun est corrigé par son camp. Le maléfique qui se trouve dans le mauvais camp, lui, garde tous ses défauts : c'est lui qu'il faut surveiller dans un thème.",
+      "Un exemple. Deux personnes ont Mars dans la maison du métier. Née de nuit, la première a un Mars tempéré : de l'énergie, du cran. Née de jour, la seconde a un Mars sans frein : le même élan, avec plus de conflits.",
+      "L'astrologie moderne ne parle plus de bénéfiques ni de maléfiques : chaque planète est une fonction nécessaire, ni bonne ni mauvaise. C'est l'une des grandes différences entre les deux écoles. La secte, presque oubliée, a été remise en lumière par Robert Hand, qui lui a consacré un livre."],
+      ret:["Bénéfiques : ♃ ♀ · Maléfiques : ♄ ♂","Secte = camp : celui du jour (☉ ♃ ♄), celui de la nuit (☽ ♀ ♂)","Thème diurne = Soleil au-dessus de l'horizon","Le maléfique de l'autre camp est le plus difficile"]},
     {t:"Les nœuds de la Lune", p:[
       "L'orbite de la Lune est inclinée d'environ 5° sur l'écliptique. Elle la croise en deux points opposés : les <b>nœuds</b>. Le nœud nord (ou ascendant), là où la Lune passe au-dessus de l'écliptique ; le nœud sud, là où elle repasse dessous.",
       "Les éclipses ont lieu quand une nouvelle lune ou une pleine lune tombe près d'un nœud : le Soleil, la Lune et la Terre sont alors alignés. D'où les noms anciens de <b>Tête</b> et de <b>Queue du Dragon</b>, le dragon qui avale le Soleil.",
@@ -423,11 +429,12 @@ const ASTRO_COURS = [
 
   {id:"signes", t:"Les signes", d:"Éléments, modes et le tour du zodiaque", fiches:"signes", quiz:"signes", lecons:[
     {t:"Les quatre éléments", w:"elements", p:[
-      "Chaque signe appartient à l'un des quatre éléments de la physique grecque, ceux d'Empédocle et d'Aristote : le <b>feu</b>, la <b>terre</b>, l'<b>air</b> et l'<b>eau</b>. Ils reviennent dans cet ordre, trois fois, autour du zodiaque.",
+      "Chaque signe appartient à l'un des quatre éléments de la physique grecque, ceux d'Empédocle et d'Aristote : le <b>feu</b>, la <b>terre</b>, l'<b>air</b> et l'<b>eau</b>. Ils reviennent dans cet ordre, trois fois, autour du zodiaque. Chaque élément a donc trois signes, et chacun en montre un état différent.",
+      "Prends le feu. Le Bélier est l'étincelle, le Lion le foyer, le Sagittaire la torche qu'on emporte. C'est toujours du feu, mais il ne fait pas la même chose. La règle est la même partout : le signe <b>cardinal</b> commence, le signe <b>fixe</b> tient, le signe <b>mutable</b> transforme.",
       "Pour les anciens, chaque élément combine deux qualités : le feu est chaud et sec, la terre froide et sèche, l'air chaud et humide, l'eau froide et humide. Le chaud dilate et active, le froid resserre ; le sec sépare et définit, l'humide unit et assouplit. Toute l'astrologie traditionnelle raisonne avec ces qualités, jusqu'au tempérament et à la médecine.",
       "Les modernes y lisent quatre façons d'être : le feu agit et inspire, la terre construit et concrétise, l'air pense et relie, l'eau ressent et accueille. Compter les planètes par élément donne une première image d'un thème : un manque de terre, un excès d'eau.",
       "Les signes d'un même élément forment un triangle : on parle de <b>triplicité</b>. Ils se regardent en trigone, l'aspect le plus harmonieux."],
-      ret:["Feu ♈♌♐ · Terre ♉♍♑ · Air ♊♎♒ · Eau ♋♏♓","Chaud/froid, sec/humide","Même élément = trigone"]},
+      ret:["Feu ♈♌♐ · Terre ♉♍♑ · Air ♊♎♒ · Eau ♋♏♓","Trois états : cardinal commence, fixe tient, mutable transforme","Chaud/froid, sec/humide","Même élément = trigone"]},
     {t:"Cardinaux, fixes, mutables", p:[
       "Le zodiaque tropical est un calendrier des saisons. Chaque saison compte trois signes, et ils jouent toujours le même rôle.",
       "Les signes <b>cardinaux</b> ouvrent les saisons, aux équinoxes et aux solstices : Bélier, Cancer, Balance, Capricorne. Ils lancent, ils initient. Les signes <b>fixes</b> sont le cœur des saisons : Taureau, Lion, Scorpion, Verseau. Ils stabilisent et persévèrent. Les signes <b>mutables</b> (les anciens disaient « doubles » ou « bicorporels ») terminent les saisons et préparent la suivante : Gémeaux, Vierge, Sagittaire, Poissons. Ils s'adaptent.",
@@ -461,12 +468,12 @@ const ASTRO_COURS = [
       "Partager le ciel en douze n'a rien d'évident, et les astrologues ont proposé de nombreuses méthodes au cours des siècles.",
       "La plus ancienne est celle des <b>signes entiers</b> : le signe qui se lève tout entier forme la maison I, le suivant la maison II, et ainsi de suite. C'est la méthode des astrologues hellénistiques, simple et robuste, revenue en force aujourd'hui. Le système <b>égal</b> compte des maisons de 30° depuis le degré de l'Ascendant.",
       "Au Moyen Âge et à la Renaissance, on a cherché à partager l'espace ou le temps : <b>Porphyre</b> coupe en trois chaque quart du ciel, <b>Regiomontanus</b> (XVe siècle) partage l'équateur céleste ; c'est le système de William Lilly et de Morin de Villefranche. <b>Placidus</b> (XVIIe siècle) partage le temps que met chaque degré à monter de l'horizon au méridien : diffusé par les éphémérides anglaises du XIXe siècle, il est devenu le standard de l'astrologie moderne.",
-      "Ces systèmes se mettent d'accord sur les angles, mais pas sur les cuspides intermédiaires, surtout loin de l'équateur : une planète peut changer de maison selon le système. Au-delà du cercle polaire, Placidus ne fonctionne plus du tout. Arcanes propose les signes entiers, Placidus, Regiomontanus et le système égal."],
+      "Ces systèmes se mettent d'accord sur les angles, mais pas sur les autres <b>cuspides</b> (la cuspide est le début d'une maison, le trait qui l'ouvre), surtout loin de l'équateur : une planète peut changer de maison selon le système. Au-delà du cercle polaire, Placidus ne fonctionne plus du tout. Arcanes propose les signes entiers, Placidus, Regiomontanus et le système égal."],
       ret:["Signes entiers = la méthode hellénistique","Regiomontanus = Lilly, Morin","Placidus = le standard moderne"]},
     {t:"Les joies des planètes", p:[
       "Chaque planète se réjouit dans une maison où elle est particulièrement à son aise. C'est une très vieille doctrine grecque, et elle explique le nom ancien de plusieurs maisons.",
       "Mercure se réjouit en I. La Lune en III, la maison de « la Déesse », et le Soleil en IX, celle du « Dieu » : les deux luminaires se font face. Vénus en V, « la Bonne Fortune », et Mars en VI, « la Mauvaise Fortune ». Jupiter en XI, « le Bon Génie », et Saturne en XII, « le Mauvais Génie ».",
-      "On remarque la logique : les bénéfiques se réjouissent dans les maisons succédentes de droite (V et XI), les maléfiques dans les cadentes (VI et XII), les luminaires sur l'axe III-IX, celui de la religion. Les joies sont une clé précieuse pour comprendre le sens traditionnel des maisons."],
+      "On remarque la logique. Les astres du jour se réjouissent au-dessus de l'horizon, ceux de la nuit en dessous. Les bénéfiques vont dans des maisons qui aident l'Ascendant (V et XI), les maléfiques dans celles qui ne le voient pas (VI et XII), et les luminaires sur l'axe III-IX, celui de la religion. Les joies sont une clé précieuse pour comprendre le sens traditionnel des maisons."],
       ret:["☿ I · ☽ III · ♀ V · ♂ VI · ☉ IX · ♃ XI · ♄ XII"]}
   ]},
 
@@ -480,7 +487,7 @@ const ASTRO_COURS = [
     {t:"Orbes, appliquant, séparant", p:[
       "Un aspect est rarement exact au degré près. On accepte une marge, l'<b>orbe</b>. Les modernes donnent des orbes fixes à chaque aspect : 8° pour la conjonction et l'opposition, 7° pour le carré et le trigone, 4° pour le sextile, davantage quand un luminaire est en jeu.",
       "La tradition arabe raisonne autrement : chaque planète a son propre rayon de lumière, une <b>moitié d'orbe</b> (moiety) : 7°30' pour le Soleil, 6° pour la Lune, 4°30' pour Jupiter et Saturne, 4° pour Mars, 3°30' pour Vénus et Mercure. Deux planètes sont en aspect quand leurs rayons se touchent, c'est-à-dire quand l'écart est inférieur à la somme de leurs moitiés.",
-      "Un aspect est <b>appliquant</b> quand la planète rapide se rapproche de l'exactitude : l'événement est à venir, l'effet grandit. Il est <b>séparant</b> quand elle s'en éloigne : c'est déjà fait, l'effet décline. Cette distinction est capitale en astrologie horaire."],
+      "Un aspect est <b>appliquant</b> quand la planète rapide se rapproche de l'exactitude : l'événement est à venir, l'effet grandit. Il est <b>séparant</b> quand elle s'en éloigne : c'est déjà fait, l'effet décline. Cette distinction est capitale en astrologie <b>horaire</b>, la branche qui répond à une question précise en dressant le ciel de l'instant où on la pose."],
       ret:["Orbe = marge de tolérance","Tradition : moitiés d'orbes propres à chaque planète","Appliquant = à venir · Séparant = passé"]},
     {t:"Aspects mineurs et configurations", p:[
       "Au début du XVIIe siècle, Johannes Kepler, astronome et astrologue, ajouta des aspects nouveaux, fondés sur l'harmonie musicale : le semi-sextile (30°), le semi-carré (45°), le quintile (72°), le sesqui-carré (135°), le <b>quinconce</b> (150°). Les modernes utilisent surtout ce dernier, signe d'un ajustement difficile.",
@@ -502,12 +509,12 @@ const ASTRO_COURS = [
       "L'origine de ces degrés reste discutée. Certains historiens y voient les positions de planètes dans un ciel babylonien ancien ; d'autres, une logique symbolique : le Soleil exalté au printemps quand les jours grandissent, en chute en automne quand ils raccourcissent ; Saturne, l'astre du temps et de la justice, exalté dans la Balance."],
       ret:["Exaltation = honneur · Chute = en face","☉ ♈ 19° · ☽ ♉ 3° · ☿ ♍ 15° · ♀ ♓ 27° · ♂ ♑ 28° · ♃ ♋ 15° · ♄ ♎ 21°"]},
     {t:"Triplicités, termes et faces", w:"termes", p:[
-      "La tradition ajoute trois dignités plus fines. Les <b>triplicités</b> : chaque élément a trois maîtres, l'un pour les thèmes de jour, l'autre pour ceux de nuit, le troisième participant. Selon Dorothée de Sidon : le feu, Soleil, Jupiter et Saturne ; la terre, Vénus, Lune et Mars ; l'air, Saturne, Mercure et Jupiter ; l'eau, Vénus, Mars et la Lune.",
+      "Le domicile et l'exaltation ne concernent que quelques signes. Pour que chaque planète ait un petit quelque chose partout, la tradition ajoute trois dignités plus fines. Les <b>triplicités</b> : chaque élément a trois maîtres, l'un pour les thèmes de jour, l'autre pour ceux de nuit, le troisième participant. Selon Dorothée de Sidon : le feu, Soleil, Jupiter et Saturne ; la terre, Vénus, Lune et Mars ; l'air, Saturne, Mercure et Jupiter ; l'eau, Vénus, Mars et la Lune.",
       "Les <b>termes</b> (ou bornes) découpent chaque signe en cinq parts inégales attribuées aux cinq planètes. Arcanes utilise les termes dits égyptiens, les plus anciens et les plus employés. Les <b>faces</b> (ou décans) découpent chaque signe en trois tranches de 10°, attribuées dans l'ordre chaldéen à partir de Mars au début du Bélier.",
       "William Lilly a popularisé un barème : domicile 5 points, exaltation 4, triplicité 3, terme 2, face 1 ; exil −5, chute −4. Une planète sans aucune dignité est <b>pérégrine</b>, comme un voyageur sans abri. Arcanes calcule ce barème pour chaque planète de ton thème."],
       ret:["Domicile 5 · Exaltation 4 · Triplicité 3 · Terme 2 · Face 1","Exil −5 · Chute −4","Sans dignité = pérégrine"]},
     {t:"Réceptions et maîtrises", p:[
-      "Quand une planète se trouve dans le domicile (ou l'exaltation) d'une autre, cette autre la <b>reçoit</b>. Quand les deux se reçoivent l'une l'autre, par exemple Mars en Balance et Vénus en Bélier, c'est une <b>réception mutuelle</b> : chacune est chez l'autre, et elles peuvent s'entraider, même si elles sont mal placées.",
+      "Quand une planète se trouve dans le domicile (ou l'exaltation) d'une autre, cette autre la <b>reçoit</b>. Quand les deux se reçoivent l'une l'autre, par exemple Vénus en Bélier et Mars en Taureau, c'est une <b>réception mutuelle</b> : chacune est chez l'autre, et elles peuvent s'entraider, même si elles sont mal placées.",
       "Toute la méthode traditionnelle repose sur cette idée de maître. Chaque maison a pour maître la planète qui gouverne le signe de sa cuspide. Pour juger de l'argent, on regarde la maison II, les planètes qui s'y trouvent, et surtout le maître de la II : où il est, dans quel état, avec quels aspects. Morin de Villefranche a fait de cette méthode un système complet.",
       "En suivant de dispositeur en dispositeur, on remonte parfois jusqu'à une planète en domicile qui « dispose » de tout le thème : le <b>dispositeur final</b>."],
       ret:["Recevoir = accueillir dans son signe","Réception mutuelle = entraide","Maison jugée par son maître"]},
@@ -527,7 +534,7 @@ const ASTRO_COURS = [
       ret:["Répartition → planètes fortes → trio Soleil, Lune, Ascendant"]},
     {t:"La méthode traditionnelle", p:[
       "La tradition procède dans un ordre strict, que l'on retrouve de Ptolémée à Morin. D'abord, le thème est-il <b>diurne ou nocturne</b> ? Cela désigne le luminaire principal et les planètes favorisées.",
-      "Ensuite, l'<b>état de chaque planète</b>. Sa dignité essentielle : domicile, exaltation, termes… ou au contraire exil et chute. Puis ses dignités <b>accidentelles</b> : est-elle angulaire, rapide, directe, libre des rayons du Soleil, aspectée par des bénéfiques ? Une planète bien née et bien placée tient ses promesses ; une planète débile les tient mal.",
+      "Ensuite, l'<b>état de chaque planète</b>. Sa dignité essentielle : domicile, exaltation, termes… ou au contraire exil et chute. Puis ses dignités <b>accidentelles</b> : est-elle angulaire, rapide, directe, libre des rayons du Soleil, aspectée par des bénéfiques ? Une planète bien née et bien placée tient ses promesses ; une planète « débile » (le mot ancien pour dire affaiblie) les tient mal.",
       "Puis le <b>maître de l'Ascendant</b>, qui représente la personne, et sa relation aux autres maîtres.",
       "Enfin, on juge chaque domaine de la vie par sa maison : la maison elle-même, les planètes qui l'occupent, son maître et son état. C'est une lecture plus analytique, presque juridique. Elle demande de la patience, et elle est d'une grande précision."],
       ret:["Secte → état des planètes → maître de l'AS → maison par maison"]},
@@ -551,14 +558,14 @@ const ASTRO_COURS = [
       "La méthode est ancienne : elle vient des astrologues arabes et persans. Morin de Villefranche en a fait l'un des piliers de sa méthode, et elle reste aujourd'hui l'une des techniques les plus pratiquées, par les traditionalistes comme par les modernes. Arcanes calcule le moment exact de ta prochaine révolution solaire."],
       ret:["Révolution solaire = retour du Soleil à sa place natale","Un thème pour chaque année"]},
     {t:"Directions et progressions", p:[
-      "Les <b>directions primaires</b> sont la grande technique de prévision de la tradition, de Ptolémée à Placidus. Elles utilisent le mouvement diurne : après la naissance, le ciel continue de tourner, et chaque degré d'ascension droite qui passe correspond à une année de vie. Quand un point du thème est « dirigé » sur un autre, un événement se produit. Le calcul est délicat, et c'est une affaire de spécialiste.",
+      "Les <b>directions primaires</b> sont la grande technique de prévision de la tradition, de Ptolémée à Placidus. Elles utilisent le mouvement diurne : après la naissance, le ciel continue de tourner, et chaque degré de rotation du ciel qui passe correspond à une année de vie. Quand un point du thème est « dirigé » sur un autre, un événement se produit. Le calcul est délicat, et c'est une affaire de spécialiste.",
       "Les <b>progressions secondaires</b>, popularisées au XIXe siècle, appliquent une règle plus simple : <b>un jour = un an</b>. La position des astres 30 jours après ta naissance décrit ta trentième année. Le Soleil progressé avance d'un degré par an, la Lune progressée fait le tour du thème en 27 ans.",
       "Ces techniques montrent l'idée centrale de la prévision astrologique : le thème n'est pas une image figée, il se déploie dans le temps."],
       ret:["Directions primaires : 1° = 1 an (tradition)","Progressions secondaires : 1 jour = 1 an"]},
     {t:"Les profections annuelles", p:[
       "Les <b>profections</b> sont une technique hellénistique très simple, remise en lumière par les traductions des années 1990. Chaque année de vie, l'Ascendant « avance » d'un signe.",
       "De la naissance à ton premier anniversaire, c'est le signe de l'Ascendant qui est actif ; de 1 à 2 ans, le signe suivant ; et ainsi de suite. À 12 ans, on revient au signe de l'Ascendant, puis à 24, 36, 48 ans.",
-      "Le maître du signe de l'année devient le <b>maître de l'année</b>, le « chronocrator » : ses transits et son état dans le thème natal comptent particulièrement pendant ces douze mois. Les thèmes de la maison activée sont mis en avant : à 6 ans, 18 ans, 30 ans, la maison VII, le couple et les associations.",
+      "Le maître du signe de l'année devient le <b>maître de l'année</b>, le « chronocrator » : ses transits et son état dans le thème natal comptent particulièrement pendant ces douze mois. Les thèmes de la maison activée sont mis en avant : à 6 ans, 18 ans, 30 ans, la maison VII, donc le couple et les associations.",
       "Arcanes calcule ta profection de l'année et son maître dans l'onglet Tradition de ton thème."],
       ret:["Chaque année, l'Ascendant avance d'un signe","Âge 0, 12, 24, 36… = maison I","Le maître du signe est le maître de l'année"]},
     {t:"Les cycles du monde", p:[
@@ -568,6 +575,52 @@ const ASTRO_COURS = [
       ret:["Grandes conjonctions ♃♄ tous les 20 ans","Indice cyclique de Barbault"]}
   ]}
 ];
+
+
+/* ===== Les mots difficiles : une bulle au toucher, dans les leçons ===== */
+const ASTRO_GLOSS = [
+  ["écliptique","L'écliptique","La route que le Soleil semble suivre parmi les étoiles en un an. En réalité, c'est le plan dans lequel la Terre tourne autour de lui."],
+  ["zodiaque","Le zodiaque","La bande de ciel de part et d'autre de la route du Soleil, découpée en douze signes de 30°."],
+  ["équinoxes?","L'équinoxe","Les deux jours de l'année où le jour et la nuit ont la même durée : vers le 20 mars et le 22 septembre."],
+  ["solstices?","Le solstice","Le jour le plus long de l'année (vers le 21 juin) ou le plus court (vers le 21 décembre)."],
+  ["précession(?: des équinoxes)?","La précession","L'axe de la Terre tourne lentement, comme une toupie, en 26 000 ans environ. Le point du printemps recule donc peu à peu devant les étoiles."],
+  ["luminaires?","Les luminaires","Le Soleil et la Lune, les deux grandes lumières du ciel."],
+  ["secte","La secte","Un camp : celui du jour (Soleil, Jupiter, Saturne) ou celui de la nuit (Lune, Vénus, Mars). Rien à voir avec les sectes d'aujourd'hui."],
+  ["diurnes?","Diurne","Du jour. Un thème est diurne quand le Soleil est au-dessus de l'horizon à la naissance."],
+  ["nocturnes?","Nocturne","De la nuit. Un thème est nocturne quand le Soleil est sous l'horizon à la naissance."],
+  ["bénéfiques?","Bénéfique","Une planète qui aide : Jupiter et Vénus."],
+  ["maléfiques?","Maléfique","Une planète qui éprouve : Saturne et Mars. Ce n'est pas une planète « méchante »."],
+  ["dignités?","La dignité","La force d'une planète selon le signe où elle se trouve : chez elle, honorée, ou au contraire loin de tout appui."],
+  ["domiciles?","Le domicile","Le signe où une planète est chez elle. Mars, par exemple, est chez lui en Bélier et en Scorpion."],
+  ["exil","L'exil","Le signe d'en face du domicile : la planète est loin de chez elle."],
+  ["exaltation","L'exaltation","Le signe où une planète est reçue comme un invité de marque."],
+  ["maîtres?","Le maître","La planète qui gouverne un signe parce qu'elle y a son domicile. Le maître du Lion est le Soleil."],
+  ["maîtrises?","La maîtrise","Le fait, pour une planète, de gouverner un signe."],
+  ["Ascendant","L'Ascendant","Le signe et le degré qui se lèvent à l'est au moment de la naissance. Il change de signe toutes les deux heures environ."],
+  ["MC|Milieu du Ciel","Le Milieu du Ciel","Le point le plus haut de la route du Soleil à cet instant, au sud. En abrégé, MC."],
+  ["Descendant","Le Descendant","Le point qui se couche à l'ouest, juste en face de l'Ascendant."],
+  ["angulaires?","Angulaire","Qui touche un des quatre angles du thème : l'est, le haut, l'ouest ou le bas. La place la plus forte."],
+  ["cuspides?","La cuspide","Le début d'une maison, le trait qui l'ouvre."],
+  ["méridien","Le méridien","La ligne imaginaire qui va du nord au sud en passant au-dessus de ta tête. Les astres y sont au plus haut."],
+  ["éphémérides?","Les éphémérides","Des tables qui donnent la position des planètes jour par jour."],
+  ["orbes?","L'orbe","La marge, en degrés, dans laquelle on accepte de compter un aspect."],
+  ["conjonctions?","La conjonction","Deux planètes au même endroit du zodiaque."],
+  ["carrés?","Le carré","Deux planètes à 90° l'une de l'autre : une tension."],
+  ["trigones?","Le trigone","Deux planètes à 120° l'une de l'autre : un accord facile."],
+  ["sextiles?","Le sextile","Deux planètes à 60° l'une de l'autre : une entente à saisir."],
+  ["oppositions?","L'opposition","Deux planètes face à face, à 180°."],
+  ["stelliums?","Le stellium","Trois planètes ou plus réunies dans un même signe ou une même maison."],
+  ["dispositeurs?","Le dispositeur","La planète maîtresse du signe où une autre planète est posée : son hôte."],
+  ["polarité","La polarité","Chaque signe est soit « masculin » (tourné vers l'extérieur), soit « féminin » (tourné vers l'intérieur). Les signes alternent."],
+  ["hellénistiques?","Hellénistique","De l'époque où l'on parlait grec autour de la Méditerranée, après Alexandre le Grand. L'astrologie des thèmes de naissance y est née."],
+  ["ordre chaldéen","L'ordre chaldéen","Les sept astres rangés du plus lent au plus rapide : Saturne, Jupiter, Mars, Soleil, Vénus, Mercure, Lune."],
+  ["natale?","Natal","De la naissance. Le thème natal est la carte du ciel au moment où l'on naît."],
+  ["Ptolémée","Claude Ptolémée","Savant grec d'Alexandrie, au IIe siècle. Son Tétrabiblos est resté le grand manuel d'astrologie pendant plus de mille ans."],
+  ["Vettius Valens","Vettius Valens","Astrologue grec du IIe siècle. Son livre contient plus d'une centaine de thèmes réels."],
+  ["William Lilly|Lilly","William Lilly","Astrologue anglais du XVIIe siècle, auteur du premier grand manuel en anglais, Christian Astrology (1647)."],
+  ["Morin(?: de Villefranche)?","Morin de Villefranche","Médecin, mathématicien et astrologue français (1583-1656), auteur de l'Astrologia Gallica."],
+  ["Abu Ma'shar","Abu Ma'shar","Astrologue persan du IXe siècle, à Bagdad. L'Europe médiévale l'a beaucoup lu sous le nom d'Albumasar."]
+].map(([re, t, d], i) => ({k:"as" + i, t, d, rx:new RegExp(`(?<![\\p{L}])(?:${re})(?![\\p{L}])`, "u")}));
 
 /* ===== L'histoire de l'astrologie ===== */
 const ASTRO_HIST = [
@@ -1016,130 +1069,260 @@ const ASTRO_SCHEMAS = (() => {
   const S = {};
 
   /* ---------- LES BASES ---------- */
+  /* ---------- outils communs des schémas animés ---------- */
+  const lire = (label, txtOn = "Lancer") => `<button type="button" class="sc-play" data-play aria-label="${label}"><i aria-hidden="true"></i><span>${txtOn}</span></button>`;
+  /* le bouton lecture fait avancer le curseur ; auto : il part seul la première fois qu'on le voit */
+  function lecteur(fig, R, o){
+    const b = q1("[data-play]", fig), lab = b && q1("span", b), max = +R.max, min = +R.min; let on = false, t0 = 0, v0 = 0, vu = false; if(!b) return {stop(){}};
+    const etat = () => { b.classList.toggle("on", on); lab.textContent = on ? "Pause" : +R.value >= max ? "Revoir" : (o.txt || "Lancer"); };
+    const pas = t => { if(!on || !fig.isConnected) return; if(!t0){ t0 = t; v0 = +R.value; } const v = v0 + (t - t0)/1000*(max - min)/o.dur; R.value = Math.min(max, v); o.up(); if(v >= max){ on = false; etat(); return; } requestAnimationFrame(pas); };
+    const go = () => { if(+R.value >= max) R.value = min; on = true; t0 = 0; etat(); requestAnimationFrame(pas); }, stop = () => { on = false; etat(); };
+    b.onclick = () => { vu = true; on ? stop() : go(); };
+    R.addEventListener("pointerdown", () => { vu = true; stop(); });
+    if(o.auto && "IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){
+      const io = new IntersectionObserver(E => E.forEach(e => { if(e.isIntersecting && !vu){ vu = true; io.disconnect(); if(fig.isConnected){ R.value = min; go(); } } }), {threshold:.55}); io.observe(q1("svg", fig)); }
+    etat(); return {stop, etat};
+  }
+  const tabs = (fig, name, cb) => qa(`[data-${name}]`, fig).forEach(b => b.onclick = () => { press(fig, name, b.dataset[name]); cb(b.dataset[name]); });
+
+  /* les étoiles du zodiaque : ascension droite (heures) et déclinaison (degrés), J2000 */
+  const ETO = [
+    ["Bélier", [2.8331,27.26, 2.1196,23.46, 1.9107,20.81, 1.8922,19.29], [[0,1,2,3]]],
+    ["Taureau", [5.4382,28.61, 4.4769,19.18, 4.3823,17.54, 4.3299,15.63, 4.4777,15.87, 4.5987,16.51, 5.6274,21.14, 4.0113,12.49, 3.7914,24.11], [[0,1,2,3,4,5,6],[3,7]]],
+    ["Gémeaux", [7.5767,31.89, 7.1857,30.25, 6.7322,25.13, 6.3827,22.51, 6.248,22.51, 7.7553,28.03, 7.741,24.4, 7.3354,21.98, 7.0685,20.57, 6.6285,16.4, 6.7548,12.9], [[0,1,2,3,4],[5,6,7,8,9],[7,10],[0,5]]],
+    ["Cancer", [8.7783,28.76, 8.7214,21.47, 8.7448,18.15, 8.9748,11.86, 8.2753,9.19], [[0,1,2,3],[2,4]]],
+    ["Lion", [9.7642,23.77, 9.8794,26.01, 10.2782,23.42, 10.3329,19.84, 10.1222,16.76, 10.1395,11.97, 11.2373,15.43, 11.8177,14.57, 11.2351,20.52], [[0,1,2,3,4,5,6,7,8,3],[6,8]]],
+    ["Vierge", [11.8449,1.76, 12.3318,-.67, 12.6943,-1.45, 12.9267,3.4, 13.0363,10.96, 13.1658,-5.54, 13.4199,-11.16, 13.5782,-.6, 14.0274,1.54, 14.7708,1.89, 14.2669,-6, 14.7177,-5.66], [[0,1,2,3,4],[2,5,6],[3,7,8,9],[6,10,11]]],
+    ["Balance", [15.0678,-25.28, 14.848,-16.04, 15.2835,-9.38, 15.5921,-14.79, 15.6171,-28.14], [[0,1,2,3,4],[1,3]]],
+    ["Scorpion", [16.0906,-19.81, 16.0056,-22.62, 15.9809,-26.11, 16.3531,-25.59, 16.4901,-26.43, 16.5981,-28.22, 16.8361,-34.29, 16.8645,-38.05, 16.9097,-42.36, 17.2026,-43.24, 17.622,-43, 17.7931,-40.13, 17.7081,-39.03, 17.5601,-37.1], [[0,1,2],[1,3,4,5,6,7,8,9,10,11,12,13]]],
+    ["Sagittaire", [18.0968,-30.42, 18.3499,-29.83, 18.4029,-34.38, 18.4662,-25.42, 18.761,-26.99, 18.9211,-26.3, 19.1157,-27.67, 19.0435,-29.88], [[0,1,2,0],[1,3,4,5,6,7,2],[1,4,7]]],
+    ["Capricorne", [20.3009,-12.54, 20.3502,-14.78, 20.7682,-25.27, 20.8637,-26.92, 21.4445,-22.41, 21.784,-16.13, 21.6682,-16.66, 21.3708,-16.83, 21.0991,-17.23], [[0,1,2,3,4,5,6,7,8,1]]],
+    ["Verseau", [20.7946,-9.5, 21.526,-5.57, 22.0964,-.32, 22.3609,-1.39, 22.4805,-.02, 22.5892,-.12, 22.8769,-7.58, 22.9108,-15.82, 22.2805,-7.78, 22.1073,-13.87], [[0,1,2,3,4,5,6,7],[2,8,9]]],
+    ["Poissons", [23.2861,3.28, 23.4661,6.38, 23.6658,5.63, 23.7008,1.78, 23.4488,1.26, 23.9885,6.86, .8114,7.59, 1.0491,7.89, 1.7565,9.16, 2.0341,2.76, 1.5247,15.35, 1.2291,24.58, 1.3244,27.26, 1.1943,30.09], [[0,1,2,3,4,0],[2,5,6,7,9,8,10,11,12,13,11]]]
+  ].map(([n, c, l]) => { const e = 23.4393*rad, P = []; for(let i = 0; i < c.length; i += 2){ const a = c[i]*15*rad, d = c[i + 1]*rad;
+      P.push([C.norm(Math.atan2(Math.sin(a)*Math.cos(e) + Math.tan(d)*Math.sin(e), Math.cos(a))/rad), Math.asin(Math.sin(d)*Math.cos(e) - Math.cos(d)*Math.sin(e)*Math.sin(a))/rad]); } return {n, P, l}; });
+  /* où la route du Soleil entre dans chaque constellation (frontières officielles, J2000) */
+  const FRONT = [[28.7,"du Bélier"],[53.4,"du Taureau"],[90.1,"des Gémeaux"],[117.9,"du Cancer"],[138,"du Lion"],[173.9,"de la Vierge"],[217.8,"de la Balance"],[241.1,"du Scorpion"],[247.6,"du Serpentaire"],[266.2,"du Sagittaire"],[299.7,"du Capricorne"],[327.5,"du Verseau"],[351.6,"des Poissons"]];
+  const devant = l => { let r = FRONT[12][1]; for(const [a, n] of FRONT) if(l >= a) r = n; return r; };
+  const enSigne = k => "le signe " + SG[k].du;
+  const eclip = (id, d) => { const A = window.Astronomy, b = {soleil:"Sun", lune:"Moon", mercure:"Mercury", venus:"Venus", mars:"Mars", jupiter:"Jupiter", saturne:"Saturn"}[id]; const lon = C.lonOf(id, d); let lat = 0; if(id !== "soleil") try{ lat = A.Ecliptic(A.GeoVector(b, d, true)).elat; }catch(e){} return [lon, lat]; };
+
   S.carte = {html(){ const ch = C.chart({date:new Date(), lat:48.857, lon:2.352, system:"placidus"}), id = "venus", p = ch.P[id], k = C.si(p.lon);
       return `<div class="sc-two"><div class="sc-mini">${W().wheel(ch, {small:true, aspects:false, prefix:"cp", label:"Le ciel en ce moment"})}</div>
         <div class="sc-keys"><p class="sc-k"><b>La planète</b><span>dit <i>quoi</i> : une fonction, un besoin.</span><em>${g(PL[id].gl)} ${PL[id].court} : l'amour, le goût, l'accord</em></p>
           <p class="sc-k"><b>Le signe</b><span>dit <i>comment</i> : un style, une couleur.</span><em>${g(SG[k].gl)} en ${SG[k].nom} : ${SG[k].mots.slice(0, 2).join(", ")}</em></p>
           <p class="sc-k"><b>La maison</b><span>dit <i>où</i> : le domaine de vie.</span><em>maison ${ROM[p.house]} : ${D.HOUSES[p.house - 1].nom.toLowerCase()}</em></p></div></div>`; },
-    cap:"Le ciel de cet instant, vu de Paris. Une phrase d'astrologie se lit toujours en trois mots : une planète, dans un signe, dans une maison."};
+    bind(fig){ const v = q1('[data-afiche="cp:venus"], [data-afiche="p:venus"]', fig); if(v) v.classList.add("sc-hl"); },
+    cap:"Le ciel de cet instant, vu de Paris. L'exemple suit Vénus, entourée en rouge. Autour de la roue, AS, MC, DS et FC sont les quatre angles : l'est, le haut, l'ouest et le bas du ciel. Ils ont leur leçon dans le module « Les maisons »."};
 
-  S.ecliptique = {html(){ return svg("-170 -170 340 340", `<circle r="150" class="sc-faint"/>${zring(124, 150)}<circle r="86" class="sc-orbit"/>
-        <g class="sc-earth"><circle r="13"/>${txt(0, 0, "♁" + T, "sc-eg")}</g><line class="sc-ray" data-ray x1="0" y1="0" x2="0" y2="0"/><g data-sun><circle r="11" class="sc-sun"/></g>`, "Le Soleil parcourt l'écliptique en un an")
-        + slider("d", 0, 364, Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 1))/864e5), 1, "Jour de l'année") + `<p class="sc-read" data-read></p>`; },
-    bind(fig){ const y = new Date().getFullYear(), R = q1("[data-r=d]", fig), out = q1("[data-o=d]", fig), sun = q1("[data-sun]", fig), ray = q1("[data-ray]", fig), read = q1("[data-read]", fig);
-      const up = () => { const d = new Date(y, 0, 1 + +R.value, 12), l = C.planets(d).soleil.lon, [x, yy] = xy(l, 86), [rx, ry] = xy(l, 124), k = C.si(l);
-        sun.setAttribute("transform", `translate(${f1(x)} ${f1(yy)})`); ray.setAttribute("x2", f1(rx)); ray.setAttribute("y2", f1(ry));
-        qa(".sc-z", fig).forEach(z => z.classList.toggle("on", +z.dataset.k === k)); out.textContent = fmtDay(d);
-        read.innerHTML = `Ce jour-là, vu de la Terre, le Soleil est à <b>${Math.floor(l % 30)}° ${SG[k].nom}</b>.`; };
-      R.oninput = up; up(); },
-    cap:"Vu de la Terre, le Soleil semble faire le tour du ciel en un an, sur un chemin appelé l'écliptique. Le zodiaque, c'est cette route découpée en douze parts de 30°."};
+  S.ecliptique = {html(){
+      const corps = [["soleil","Soleil"],["lune","Lune"],["mercure","Mercure"],["venus","Vénus"],["mars","Mars"],["jupiter","Jupiter"],["saturne","Saturne"]];
+      return seg("vue", [["ciel","Devant les étoiles"],["haut","Vu d'en haut"],["sol","Depuis le sol"]], "ciel")
+        + `<div data-corps>${`<div class="sc-seg petit" role="group">${corps.map(([v, l]) => `<button type="button" data-astre="${v}" aria-pressed="${v === "soleil"}">${PL[v].gl}${T} ${l}</button>`).join("")}</div>`}</div><div data-scene></div>`
+        + `<div class="sc-cmd">${lire("Lancer l'animation de l'année")}${slider("d", 0, 100, 0, .1, "Une année")}</div><p class="sc-read" data-read></p><p class="help sc-hint" data-note></p>`; },
+    bind(fig){
+      const R = q1("[data-r=d]", fig), out = q1("[data-o=d]", fig), lab = q1(".sc-ctl span", fig), read = q1("[data-read]", fig), note = q1("[data-note]", fig), sc = q1("[data-scene]", fig), y = new Date().getFullYear(), Z = 4.3;
+      let vue = "ciel", astre = "soleil", dessine = () => {}; const DUR = {soleil:365, lune:28, mercure:365, venus:330, mars:420, jupiter:500, saturne:500};
+      const DEB = {}; /* pour les planètes, on part un peu avant la prochaine boucle, afin de la voir */
+      const debut = () => { if(astre === "lune") return new Date(); if(astre === "soleil") return new Date(y, 2, 20, 12); if(DEB[astre]) return DEB[astre]; let t = Date.now(); for(let i = 0; i < 170 && C.posOf(astre, new Date(t)).speed >= 0; i++) t += 5*864e5; return DEB[astre] = new Date(t - DUR[astre]*.3*864e5); }, jour = v => new Date(debut().getTime() + v/100*DUR[astre]*864e5);
+      const NOTE = {ciel:{soleil:"Le trait doré est l'écliptique : la route du Soleil. En vrai, la lumière du jour cache ces étoiles, mais elles sont bien là, derrière lui.",
+          lune:"La Lune suit presque la même route, en 27 jours seulement. Elle s'en écarte un peu, au-dessus ou au-dessous : 5° au plus.",
+          mercure:"Mercure ne quitte jamais la route de loin, et fait demi-tour trois ou quatre fois par an.", venus:"Vénus suit la même route, avec une grande boucle tous les dix-neuf mois.",
+          mars:"Mars avance, puis revient sur ses pas et repart : c'est sa prochaine rétrogradation. La leçon suivante explique pourquoi.", jupiter:"Jupiter est lent : un signe par an environ, avec une petite boucle chaque année.", saturne:"Saturne est encore plus lent : deux ans et demi par signe, une boucle chaque année."},
+        haut:"C'est la Terre qui tourne, pas le Soleil. Comme nous changeons de place, le Soleil passe devant un signe, puis un autre.",
+        sol:"Voilà ce que tu peux vraiment voir, en regardant vers le sud depuis la France. L'écliptique est penché : l'été, le Soleil est sur sa partie haute ; l'hiver, sur sa partie basse."};
+      const scenes = {
+        ciel(){ const N = 200, pts = Array.from({length:N + 1}, (_, i) => eclip(astre, jour(i/N*100))); for(let i = 1; i <= N; i++){ while(pts[i][0] - pts[i - 1][0] > 180) pts[i][0] -= 360; while(pts[i][0] - pts[i - 1][0] < -180) pts[i][0] += 360; }
+          const X = l => -l*Z, Y = b => -b*Z, l0 = Math.floor((Math.min(...pts.map(p => p[0])) - 60)/360)*360, l1 = Math.max(...pts.map(p => p[0])) + 60; let s = "";
+          for(let o = l0; o < l1; o += 360){ s += ETO.map(c => { const u = c.P.map(p => { let l = p[0]; if(c.n === "Poissons" && l < 60) l += 360; return [l + o - (c.n === "Poissons" ? 360 : 0), p[1]]; }), cx = u.reduce((a, p) => a + p[0], 0)/u.length, hy = Math.max(...u.map(p => p[1]));
+              return `<g class="sc-cst">${c.l.map(L => `<path d="M${L.map(i => f1(X(u[i][0])) + " " + f1(Y(u[i][1]))).join("L")}"/>`).join("")}${u.map(p => `<circle cx="${f1(X(p[0]))}" cy="${f1(Y(p[1]))}" r="1.9"/>`).join("")}<text x="${f1(X(cx))}" y="${f1(Math.max(-72, Math.min(62, Y(hy) - 9)))}">${c.n}</text></g>`; }).join("");
+            s += SG.map((g2, k) => `<line x1="${f1(X(30*k + o))}" x2="${f1(X(30*k + o))}" y1="84" y2="112" class="sc-bsep"/><text x="${f1(X(30*k + 15 + o))}" y="99" class="sc-bsig el-${g2.el}">${g2.gl}${T}</text>`).join(""); }
+          sc.innerHTML = svg("-180 -92 360 208", `<rect x="-180" y="-92" width="360" height="176" class="sc-nuit"/><g data-ciel><line x1="${f1(X(l1 + 60))}" x2="${f1(X(l0 - 60))}" y1="0" y2="0" class="sc-ecl"/>${s}<path data-tr class="sc-trace fine"/></g><g data-ast><circle r="${astre === "soleil" ? 11 : astre === "lune" ? 9 : 6}" class="${astre === "soleil" ? "sc-sun" : "sc-errant"}"/><text x="0" y="-17" class="sc-nomast">${PL[astre].court}</text></g><text x="-172" y="-79" class="sc-bord" text-anchor="start">est</text><text x="172" y="-79" class="sc-bord" text-anchor="end">ouest</text>`, `${PL[astre].court} devant les constellations`, "clip");
+          const cg = q1("[data-ciel]", sc), ag = q1("[data-ast]", sc), tr = q1("[data-tr]", sc);
+          dessine = v => { const i = v/100*N, a = Math.floor(i), f = i - a, p = pts[a], q = pts[Math.min(N, a + 1)], l = p[0] + (q[0] - p[0])*f, b = p[1] + (q[1] - p[1])*f;
+            cg.setAttribute("transform", `translate(${f1(l*Z)} 0)`); ag.setAttribute("transform", `translate(0 ${f1(Y(b))})`);
+            tr.setAttribute("d", "M" + pts.slice(0, a + 1).map(z => f1(X(z[0])) + " " + f1(Y(z[1]))).join("L") + `L${f1(X(l))} ${f1(Y(b))}`);
+            const L = C.norm(l), k = C.si(L), recule = q[0] < p[0];
+            read.innerHTML = `${astre === "soleil" ? "Le Soleil" : astre === "lune" ? "La Lune" : PL[astre].court} passe devant les étoiles <b>${devant(L)}</b>, dans <b>${enSigne(k)}</b>.${recule ? ` <b class="sc-bad">${astre === "venus" ? "Elle" : "Il"} recule en ce moment.</b>` : ""}`; }; },
+        haut(){ sc.innerHTML = svg("-170 -170 340 340", `<circle r="150" class="sc-faint"/>${zring(124, 150)}<circle r="78" class="sc-orbit"/><line data-ray class="sc-ray"/><circle r="15" class="sc-sun"/><text x="0" y="32" class="sc-lab">Soleil</text><g data-e><circle r="9" class="sc-earthdot"/><text data-el class="sc-lab" y="22">Terre</text></g><g data-oeil><circle r="4.5" class="sc-proj"/></g>`, "La Terre tourne autour du Soleil");
+          const E = q1("[data-e]", sc), ray = q1("[data-ray]", sc), oe = q1("[data-oeil]", sc);
+          dessine = v => { const l = C.lonOf("soleil", jour(v)), [ex, ey] = xy(l + 180, 78), [rx, ry] = xy(l, 124), k = C.si(l);
+            E.setAttribute("transform", `translate(${f1(ex)} ${f1(ey)})`); ray.setAttribute("x1", f1(ex)); ray.setAttribute("y1", f1(ey)); ray.setAttribute("x2", f1(rx)); ray.setAttribute("y2", f1(ry)); oe.setAttribute("transform", `translate(${f1(rx)} ${f1(ry)})`);
+            qa(".sc-z", sc).forEach(z => z.classList.toggle("on", +z.dataset.k === k)); read.innerHTML = `Depuis la Terre, on regarde le Soleil : derrière lui, il y a <b>${enSigne(k)}</b>.`; }; },
+        sol(){ const phi = 47*rad, X = az => (az - 180)*1.34, Y = h2 => -h2*2.05, dec = l => Math.asin(Math.sin(23.44*rad)*Math.sin(l*rad));
+          const arcS = de => { const c = -Math.tan(phi)*Math.tan(de), H0 = Math.acos(Math.max(-1, Math.min(1, c))), P = []; for(let i = 0; i <= 48; i++){ const H = -H0 + 2*H0*i/48, h2 = Math.asin(Math.sin(phi)*Math.sin(de) + Math.cos(phi)*Math.cos(de)*Math.cos(H)); let az = Math.atan2(Math.sin(H), Math.cos(H)*Math.sin(phi) - Math.tan(de)*Math.cos(phi))/rad + 180; P.push([X(az), Y(h2/rad)]); } return {P, d:"M" + P.map(p => f1(p[0]) + " " + f1(p[1])).join("L"), H0}; };
+          const ref = [[90,"21 juin"],[0,"équinoxes"],[270,"21 décembre"]].map(([l, n]) => { const a = arcS(dec(l)); return `<path d="${a.d}" class="sc-arcref"/><text x="0" y="${f1(a.P[24][1] - 7)}" class="sc-small">${n}</text>`; }).join("");
+          sc.innerHTML = svg("-180 -160 360 200", `<rect x="-180" y="-160" width="360" height="160" class="sc-day"/><rect x="-180" y="0" width="360" height="40" class="sc-ground"/>${ref}<path data-a class="sc-arcjour"/><g data-s><circle r="10" class="sc-sun"/></g><circle data-l r="4" class="sc-dot"/><circle data-c r="4" class="sc-dot"/><line x1="-180" x2="180" y1="0" y2="0" class="sc-line"/><text x="${X(90)}" y="22" class="sc-lab">est</text><text x="0" y="22" class="sc-lab">sud</text><text x="${X(270)}" y="22" class="sc-lab">ouest</text>`, "La course du Soleil dans le ciel selon la saison", "clip");
+          const A = q1("[data-a]", sc), Sg = q1("[data-s]", sc), Lg = q1("[data-l]", sc), Cg = q1("[data-c]", sc);
+          dessine = v => { const de = dec(C.lonOf("soleil", jour(v))), a = arcS(de), m = a.P[24], h2 = Math.round(90 - 47 + de/rad), n = 2*a.H0/rad/15; A.setAttribute("d", a.d); Sg.setAttribute("transform", `translate(${f1(m[0])} ${f1(m[1])})`);
+            [[Lg, a.P[0]], [Cg, a.P[48]]].forEach(([g2, p]) => { g2.setAttribute("cx", f1(p[0])); g2.setAttribute("cy", f1(p[1])); });
+            read.innerHTML = `À midi, le Soleil est à <b>${h2}° de haut</b>. Le jour dure <b>${Math.floor(n)} h ${String(Math.round((n % 1)*60) % 60).padStart(2, "0")}</b>.`; }; }
+      };
+      const up = () => { dessine(+R.value); const d = jour(+R.value); out.textContent = astre !== "soleil" && astre !== "lune" ? d.toLocaleDateString("fr-FR", {month:"short", year:"numeric"}) : fmtDay(d); };
+      const monte = () => { if(vue !== "ciel" && astre !== "soleil"){ astre = "soleil"; press(fig, "astre", "soleil"); } q1("[data-corps]", fig).hidden = vue !== "ciel"; scenes[vue](); lab.textContent = astre === "lune" ? "Un mois" : astre === "soleil" ? "Une année" : Math.round(DUR[astre]/30.4) + " mois"; note.textContent = vue === "ciel" ? NOTE.ciel[astre] : NOTE[vue]; up(); };
+      monte(); const L = lecteur(fig, R, {dur:18, up, auto:true, txt:"Lancer"});
+      tabs(fig, "vue", v => { vue = v; monte(); }); tabs(fig, "astre", v => { astre = v; R.value = 0; L.stop(); monte(); }); R.oninput = () => { up(); L.etat && L.etat(); }; },
+    cap:"Trois façons de voir la même année. Les signes (en bas) et les étoiles qui portent le même nom ne coïncident plus : la suite de la leçon explique pourquoi."};
 
-  S.retro = {html(){ return svg("-170 -170 340 340", `<circle r="155" class="sc-faint"/><circle r="62" class="sc-orbit"/><circle r="104" class="sc-orbit"/>
-        <circle r="10" class="sc-sun"/><path data-trace class="sc-trace" d=""/><line data-sight class="sc-ray"/><g data-e><circle r="6" class="sc-earthdot"/></g><g data-m><circle r="5.5" class="sc-mars"/></g><g data-p><circle r="4" class="sc-proj"/></g>`, "La boucle de rétrogradation de Mars")
-        + slider("t", 0, 100, 0, 1, "Le temps (deux ans)") + `<p class="sc-read" data-read></p>`; },
-    bind(fig){ const R = q1("[data-r=t]", fig), read = q1("[data-read]", fig), out = q1("[data-o=t]", fig);
-      const pos = t => { const ae = t*2*Math.PI*2 + 2.2, am = t*2*Math.PI*2/1.881 + 2.2 + .35; const E = [62*Math.cos(ae), -62*Math.sin(ae)], M = [104*Math.cos(am), -104*Math.sin(am)];
-        const dx = M[0] - E[0], dy = M[1] - E[1], n = Math.hypot(dx, dy), ang = Math.atan2(dy, dx); // projection sur la sphère des fixes
-        const k = (() => { const b = 2*(E[0]*dx + E[1]*dy)/n, c = E[0]*E[0] + E[1]*E[1] - 155*155; return (-b + Math.sqrt(b*b - 4*c))/2; })();
-        return {E, M, P:[E[0] + dx/n*k, E[1] + dy/n*k], ang}; };
-      const up = () => { const t = +R.value/100, A = pos(t), B = pos(Math.max(0, t - .004)), tr = [];
-        for(let i = 0; i <= +R.value; i++){ const p = pos(i/100).P; tr.push(`${f1(p[0])} ${f1(p[1])}`); }
-        q1("[data-trace]", fig).setAttribute("d", tr.length > 1 ? "M" + tr.join("L") : "");
-        q1("[data-e]", fig).setAttribute("transform", `translate(${f1(A.E[0])} ${f1(A.E[1])})`); q1("[data-m]", fig).setAttribute("transform", `translate(${f1(A.M[0])} ${f1(A.M[1])})`); q1("[data-p]", fig).setAttribute("transform", `translate(${f1(A.P[0])} ${f1(A.P[1])})`);
-        const s = q1("[data-sight]", fig); s.setAttribute("x1", f1(A.E[0])); s.setAttribute("y1", f1(A.E[1])); s.setAttribute("x2", f1(A.P[0])); s.setAttribute("y2", f1(A.P[1]));
-        let d = Math.atan2(A.P[1], A.P[0]) - Math.atan2(B.P[1], B.P[0]); if(d > Math.PI) d -= 2*Math.PI; if(d < -Math.PI) d += 2*Math.PI;
-        const retro = t > 0 && d > 0; out.textContent = Math.round(t*24) + " mois";
-        read.innerHTML = retro ? `<b class="sc-bad">Mars rétrograde</b> : la Terre, plus rapide, le double ; vu d'ici, il semble reculer.` : `<b>Mars en marche directe</b> : vu de la Terre, il avance dans le zodiaque.`; };
-      R.oninput = up; up(); },
-    cap:"Mars ne recule jamais vraiment. Quand la Terre, sur une orbite plus courte, le dépasse, la ligne de visée balaie le ciel à rebours : la planète dessine une boucle sur le fond des étoiles."};
+  S.retro = {html(){ return seg("ra", [["mars","Mars"],["mercure","Mercure"]], "mars") + svg("-170 -170 340 340", `<circle r="158" class="sc-faint"/><circle data-oe r="66" class="sc-orbit"/><circle data-op class="sc-orbit"/><text x="0" y="-146" class="sc-small">le fond des étoiles</text>
+        <circle r="12" class="sc-sun"/><text x="0" y="27" class="sc-lab">Soleil</text><line data-sight class="sc-ray"/><g data-e><circle r="7.5" class="sc-earthdot"/><text class="sc-lab" data-te>Terre</text></g><g data-m><circle r="6.5" class="sc-mars"/><text class="sc-lab" data-tm>Mars</text></g><g data-p><circle r="5" class="sc-proj"/></g>`, "La Terre et une planète tournent autour du Soleil")
+        + `<div class="sc-cmd">${lire("Lancer le mouvement")}${slider("t", 0, 100, 0, .2, "Le temps")}</div><p class="sc-read" data-read></p><h4 class="sc-h4">Ce qu'on voit depuis la Terre</h4>`
+        + svg("0 0 340 96", `<rect width="340" height="96" class="sc-nuit"/><path data-fond class="sc-bfond"/><path data-dir class="sc-trace dir"/><path data-ret class="sc-trace"/><g data-pt><circle r="5" class="sc-errant"/></g><text x="8" y="16" class="sc-bord" text-anchor="start">est</text><text x="332" y="16" class="sc-bord" text-anchor="end">ouest</text>`, "La boucle dans le ciel", "clip"); },
+    bind(fig){ const R = q1("[data-r=t]", fig), read = q1("[data-read]", fig), out = q1("[data-o=t]", fig); let W2, pos, mois;
+      const P = {mars:{e:66, r:100, T:1.8809, i:9, d:[-.36, .36], n:"Mars"}, mercure:{e:110, r:43, T:.2408, i:14, d:[-.11, .11], n:"Mercure"}};
+      let id = "mars";
+      const monte = () => { const p = P[id]; mois = (p.d[1] - p.d[0])*12; q1("[data-op]", fig).setAttribute("r", p.r); q1("[data-oe]", fig).setAttribute("r", p.e); q1("[data-tm]", fig).textContent = p.n;
+        pos = t => { const y = p.d[0] + (p.d[1] - p.d[0])*t, ae = y*2*Math.PI + 1.2, am = y*2*Math.PI/p.T + 1.2, E = [p.e*Math.cos(ae), p.e*Math.sin(ae)], M = [p.r*Math.cos(am), p.r*Math.sin(am)], z = p.r*Math.sin(p.i*rad)*Math.cos(am - 1.2), dx = M[0] - E[0], dy = M[1] - E[1], n = Math.hypot(dx, dy); return {E, M, a:Math.atan2(dy, dx), b:z/n, n, dx, dy}; };
+        const N = 160, A = Array.from({length:N + 1}, (_, i) => pos(i/N)); for(let i = 1; i <= N; i++){ while(A[i].a - A[i - 1].a > Math.PI) A[i].a -= 2*Math.PI; while(A[i].a - A[i - 1].a < -Math.PI) A[i].a += 2*Math.PI; }
+        const lo = Math.min(...A.map(q => q.a)), hi = Math.max(...A.map(q => q.a)), bm = (Math.min(...A.map(q => q.b)) + Math.max(...A.map(q => q.b)))/2, k = 290/(hi - lo), kb = Math.min(k, 56/Math.max(.001, Math.max(...A.map(q => q.b)) - Math.min(...A.map(q => q.b))));
+        W2 = A.map((q, i) => ({x:315 - (q.a - lo)*k, y:54 - (q.b - bm)*kb, ret:i > 0 && q.a < A[i - 1].a})); q1("[data-fond]", fig).setAttribute("d", "M" + W2.map(q => f1(q.x) + " " + f1(q.y)).join("L")); };
+      const lab = (el, x, y, d) => { const n = Math.hypot(x, y) || 1; el.setAttribute("x", f1(x/n*d)); el.setAttribute("y", f1(-y/n*d + 4)); };
+      const up = () => { const t = +R.value/100, A = pos(t), i = Math.round(t*160), tr = (s, x, y) => q1(s, fig).setAttribute("transform", `translate(${f1(x)} ${f1(-y)})`);
+        const b = 2*(A.E[0]*A.dx + A.E[1]*A.dy)/A.n, c = A.E[0]**2 + A.E[1]**2 - 158*158, k = (-b + Math.sqrt(b*b - 4*c))/2, px = A.E[0] + A.dx/A.n*k, py = A.E[1] + A.dy/A.n*k;
+        tr("[data-e]", ...A.E); tr("[data-m]", ...A.M); tr("[data-p]", px, py); lab(q1("[data-te]", fig), A.E[0], A.E[1], id === "mars" ? -24 : 26); lab(q1("[data-tm]", fig), A.M[0], A.M[1], id === "mars" ? 24 : 22);
+        const s = q1("[data-sight]", fig); s.setAttribute("x1", f1(A.E[0])); s.setAttribute("y1", f1(-A.E[1])); s.setAttribute("x2", f1(px)); s.setAttribute("y2", f1(-py));
+        const seg2 = r => { let d = "", on = false; for(let j = 1; j <= i; j++){ if(W2[j].ret === r){ d += (on ? "L" : `M${f1(W2[j - 1].x)} ${f1(W2[j - 1].y)}L`) + f1(W2[j].x) + " " + f1(W2[j].y); on = true; } else on = false; } return d; };
+        q1("[data-dir]", fig).setAttribute("d", seg2(false)); q1("[data-ret]", fig).setAttribute("d", seg2(true)); q1("[data-pt]", fig).setAttribute("transform", `translate(${f1(W2[i].x)} ${f1(W2[i].y)})`);
+        const m = t*mois; out.textContent = m < 1.95 && mois < 3 ? Math.round(m*30.4) + " jours" : m.toFixed(0) + " mois"; const ret = W2[Math.max(1, i)].ret, n = P[id].n;
+        read.innerHTML = ret ? `<b class="sc-bad">${n} rétrograde.</b> ${id === "mars" ? "La Terre, plus rapide, est en train de le doubler." : "Mercure, plus rapide, est en train de nous doubler."} Vu d'ici, il recule.` : `<b>${n} est direct.</b> Vu de la Terre, il avance vers l'est, comme d'habitude.`; };
+      monte(); const L = lecteur(fig, R, {dur:14, up, auto:true}); up(); tabs(fig, "ra", v => { id = v; R.value = 0; L.stop(); monte(); up(); }); R.oninput = up; },
+    cap:"En haut, la réalité : personne ne recule. Suis la ligne pointillée, elle part de la Terre, passe par la planète et touche le fond du ciel. En bas, la trace de ce point rouge : une boucle. Les tailles et les inclinaisons sont forcées pour être lisibles."};
 
-  S.ecoles = {html(){ const row = ids => ids.map(id => `<span class="sc-pl${PL[id].moderne ? " new" : ""}">${g(PL[id].gl)}<small>${PL[id].court}</small></span>`).join("");
-      return `<div class="sc-cols"><div class="sc-col"><h4>La tradition</h4><p class="help">Sept astres visibles à l'œil nu</p><div class="sc-pls">${row(C.TRAD7)}</div></div>
-        <div class="sc-col"><h4>L'astrologie moderne</h4><p class="help">Dix planètes, dont trois découvertes au télescope</p><div class="sc-pls">${row(C.MOD10)}</div></div></div>
-        <table class="sc-tab"><thead><tr><th>Signe</th><th>Maître traditionnel</th><th>Maître moderne</th></tr></thead><tbody>${SG.filter(s => s.maitreMod !== s.maitre).map(s => `<tr><th>${g(s.gl, "el-" + s.el)} ${s.nom}</th><td>${g(PL[s.maitre].gl)} ${PL[s.maitre].court}</td><td>${g(PL[s.maitreMod].gl)} ${PL[s.maitreMod].court}</td></tr>`).join("")}</tbody></table>`; },
-    cap:"Même ciel, même carte : les deux écoles diffèrent par les astres qu'elles comptent et par quelques maîtrises."};
+  /* ---------- les symboles des astres : ce qu'ils veulent dire, et d'où vient leur dessin ---------- */
+  const DES = {
+    soleil:[["M24 10a13 13 0 1 0 .1 0M24 23V4","papyrus grecs : un cercle et un rayon"],["M24 10a14 14 0 1 0 .1 0M24 23a1 1 0 1 0 .1 0","depuis la Renaissance : un cercle et un point"]],
+    lune:[["M31 8A17 17 0 1 0 31 40A20 20 0 0 1 31 8Z","un croissant, depuis l'Antiquité"]],
+    mercure:[["M24 6V44M24 12C10 14 10 22 24 24S38 34 24 38M24 12C38 14 38 22 24 24S10 34 24 38M14 7c4 5 16 5 20 0","le caducée : le bâton d'Hermès et ses deux serpents"],["M14 7c0 8 20 8 20 0M24 13a8 8 0 1 0 .1 0M24 29V42","les serpents réduits à un rond et deux cornes"],["M14 5c0 8 20 8 20 0M24 11a8 8 0 1 0 .1 0M24 27V43M17 36H31","vers 1500 : on ajoute une croix"]],
+    venus:[["M24 8a10 10 0 1 0 .1 0M24 28V42","au Moyen Âge : un rond et une tige"],["M24 6a10 10 0 1 0 .1 0M24 26V43M16 35H32","vers 1500 : on ajoute une croix"]],
+    mars:[["M24 12a12 12 0 1 0 .1 0M7 41L42 6M42 6h-9M42 6v9","XIIe siècle : un bouclier traversé par une lance"],["M20 18a11 11 0 1 0 .1 0M28 21L41 8M41 8h-10M41 8v10","la lance passe derrière le bouclier"]],
+    jupiter:[["M13 10H35L13 38H35","Z, l'initiale de Zeus"],["M13 10H33L13 36H35M27 27V43","le Z est barré : c'est une abréviation"],["M12 14c4-9 16-6 13 5C23 27 17 32 11 34H38M31 8V43","la forme d'aujourd'hui"]],
+    saturne:[["M9 10V38M23 10L9 25L23 38M30 38V10h5a6.500 6.500 0 0 1 0 14h-5","Κ et Ρ, les premières lettres de Kronos"],["M18 8V40M10 14H28M18 25c4-7 14-7 14 1 0 6-6 9-5 15","les deux lettres liées, puis barrées"],["M17 6V34M10 12H25M17 23c4-7 14-6 14 1 0 7-7 9-5 15 1 3 4 3 6 1","la forme d'aujourd'hui"]],
+    uranus:[["M14 8V34M34 8V34M14 21H34","H, l'initiale de William Herschel"],["M13 6V26M35 6V26M13 16H35M24 6V32M24 32a5 5 0 1 0 .1 0","la lettre posée sur un globe"]],
+    neptune:[["M10 8c0 18 28 18 28 0M24 6V43M16 34H32M6 12l4-5 4 5M20 10l4-5 4 5M34 12l4-5 4 5","le trident de Neptune"]],
+    pluton:[["M9 40V8h6a7 7 0 0 1 0 15H9M28 8V40H40","P et L : Pluton, et Percival Lowell"],["M18 41V7h8a9 9 0 0 1 0 18h-8M18 41H34","les deux lettres liées"]]};
+  const SYM = {
+    soleil:{r:"La vie, la volonté, l'autorité : le roi, le père, le cœur.", p:"Il fait le jour et les saisons, et tous les autres astres pâlissent devant lui. À Babylone, c'est Shamash, le dieu qui voit tout et rend la justice ; chez les Grecs, Hélios.", s:"Un simple cercle, avec un rayon dans l'Antiquité, avec un point au centre aujourd'hui."},
+    lune:{r:"Le corps, les émotions, la mémoire, la mère, tout ce qui change.", p:"Elle change de visage chaque nuit, elle donne le mois et les marées. À Babylone, c'est Sîn ; chez les Grecs, Séléné. Son mois proche du cycle féminin l'a liée à la fécondité.", s:"Un croissant : le seul des dix à n'avoir presque pas changé."},
+    mercure:{r:"La parole, l'écriture, le calcul, le commerce, les messagers et les voleurs.", p:"C'est le plus rapide des cinq, jamais loin du Soleil : on l'a vu comme un messager. À Babylone, c'est Nabû, le dieu des scribes ; chez les Grecs, Hermès, qui porte les messages des dieux.", s:"Le caducée d'Hermès, très simplifié."},
+    venus:{r:"L'amour, la beauté, le plaisir, l'art, la paix.", p:"Rien ne brille autant qu'elle dans la nuit, à part la Lune. À Babylone, c'est Ishtar, déesse de l'amour et de la guerre ; chez les Grecs, Aphrodite.", s:"Son origine est discutée. On raconte partout que c'est un miroir à main. Les images antiques montrent plutôt la déesse avec un collier, et la croix du bas n'arrive que vers 1500."},
+    mars:{r:"L'action, le courage, la colère, la guerre, le fer.", p:"Il est rouge, la couleur du sang et du feu, et son éclat change beaucoup d'une année à l'autre. À Babylone, c'est Nergal, dieu de la guerre et des épidémies ; chez les Grecs, Arès.", s:"Le bouclier et la lance du guerrier."},
+    jupiter:{r:"La chance, la loi, la générosité, la croissance, la religion.", p:"Il est très brillant, son pas est régulier, et il peut éclairer toute la nuit : un roi. À Babylone, c'est Marduk, le chef des dieux ; chez les Grecs, Zeus.", s:"La lettre Z de Zeus, barrée comme une abréviation. Ce n'est pas un 4, même si la forme y fait penser."},
+    saturne:{r:"Le temps, les limites, la vieillesse, la patience, la solitude.", p:"C'est le plus lent et le plus terne des sept : on y a vu un vieillard. À Babylone, c'est Ninurta ; chez les Grecs, Cronos, que l'on a vite confondu avec Chronos, le temps.", s:"Les premières lettres de Kronos, liées et barrées. On y voit souvent une faux, son outil dans les images, mais le dessin vient des lettres."},
+    uranus:{r:"La liberté, la rupture, l'invention.", p:"Il a été découvert en 1781, entre les révolutions américaine et française : les astrologues modernes l'ont lu à la lumière de son époque. Ouranos est le ciel des Grecs.", s:"Le H de son découvreur, William Herschel, posé sur un globe. L'idée est de l'astronome Lalande."},
+    neptune:{r:"Le rêve, l'idéal, la compassion, l'illusion.", p:"Trouvé en 1846, au temps du romantisme. On lui a donné un dieu de la mer pour sa teinte bleue, et l'astrologie en a tiré l'océan, le flou, ce qui n'a pas de bords.", s:"Le trident du dieu de la mer, proposé par Le Verrier."},
+    pluton:{r:"Le pouvoir, la crise, la mort et la renaissance.", p:"Découvert en 1930, à l'époque de la psychanalyse et de l'atome. Loin et invisible, il a reçu le nom du dieu des enfers, proposé par une écolière anglaise de onze ans, Venetia Burney.", s:"P et L : les deux premières lettres de Pluton, et les initiales de Percival Lowell, qui l'avait cherché."}};
+  const pas = id => `<ol class="sc-pas">${DES[id].map(([d, t]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}"/></svg><small>${t}</small></li>`).join("")}</ol>`;
+  const fichePL = id => `<div class="sc-det"><h4>${g(PL[id].gl)} ${PL[id].court}</h4><dl><dt>Ce qu'il représente</dt><dd>${SYM[id].r}</dd><dt>Pourquoi lui</dt><dd>${SYM[id].p}</dd><dt>D'où vient son signe</dt><dd>${SYM[id].s}</dd></dl>${pas(id)}<button type="button" class="linkbtn" data-afiche="p:${id}">Lire la fiche complète</button></div>`.replace("Ce qu'il", PL[id].genre === "f" ? "Ce qu'elle" : "Ce qu'il").replace("Pourquoi lui", PL[id].genre === "f" ? "Pourquoi elle" : "Pourquoi lui");
+
+  S.ecoles = {html(){ const row = ids => ids.map(id => `<button type="button" class="sc-pl${PL[id].moderne ? " new" : ""}" data-sy="${id}">${g(PL[id].gl)}<small>${PL[id].court}</small></button>`).join("");
+      return `<h4 class="sc-h4">La tradition : sept astres visibles à l'œil nu</h4><div class="sc-pls">${row(C.TRAD7)}</div><h4 class="sc-h4">L'astrologie moderne ajoute trois planètes, vues au télescope</h4><div class="sc-pls">${row(["uranus","neptune","pluton"])}</div>
+        <p class="help sc-hint">Touche un astre : ce qu'il représente, pourquoi, et d'où vient son dessin.</p><div data-det aria-live="polite"></div>
+        <h4 class="sc-h4">Trois signes changent de maître</h4><table class="sc-tab"><thead><tr><th>Signe</th><th>Tradition</th><th>Moderne</th></tr></thead><tbody>${SG.filter(s => s.maitreMod !== s.maitre).map(s => `<tr><th>${g(s.gl, "el-" + s.el)} ${s.nom}</th><td>${g(PL[s.maitre].gl)} ${PL[s.maitre].court}</td><td>${g(PL[s.maitreMod].gl)} ${PL[s.maitreMod].court}</td></tr>`).join("")}</tbody></table>`; },
+    bind(fig){ const up = id => { qa("[data-sy]", fig).forEach(b => b.setAttribute("aria-pressed", b.dataset.sy === id)); q1("[data-det]", fig).innerHTML = fichePL(id); }; qa("[data-sy]", fig).forEach(b => b.onclick = () => up(b.dataset.sy)); up("soleil"); },
+    cap:"Les liens avec les dieux viennent de Babylone, puis les Grecs ont traduit chaque dieu par le leur. Aucun texte n'explique ces choix : l'éclat, la couleur et la vitesse sont l'explication la plus probable. Le « maître » d'un signe est la planète qui s'y trouve chez elle."};
 
   /* ---------- LES PLANÈTES ---------- */
   const PH = ["Nouvelle lune","Premier croissant","Premier quartier","Gibbeuse croissante","Pleine lune","Gibbeuse décroissante","Dernier quartier","Dernier croissant"];
-  S.luminaires = {html(){ return `<div class="sc-two">${svg("-170 -130 340 260", `<g class="sc-rays">${[-90,-45,0,45,90].map(y => `<line x1="-168" y1="${y}" x2="-120" y2="${y}"/>`).join("")}</g>${txt(-150, -112, "Lumière du Soleil", "sc-small")}
-        <circle r="92" class="sc-orbit"/><circle r="16" class="sc-earthdot"/>${txt(0, 0, "♁" + T, "sc-eg")}<g data-moon><circle r="11" class="sc-moonlit"/><path data-dark class="sc-moondark"/></g>`, "La Lune autour de la Terre")}
-        <div class="sc-moonview"><div data-mv></div><p class="sc-read" data-read></p></div></div>` + slider("f", 0, 100, 0, 1, "Le mois lunaire"); },
-    bind(fig){ const R = q1("[data-r=f]", fig), out = q1("[data-o=f]", fig);
-      const up = () => { const f = +R.value/100, a = Math.PI - f*2*Math.PI, x = 92*Math.cos(a), y = -92*Math.sin(a);   // pleine lune à droite (opposée au Soleil)
-        q1("[data-moon]", fig).setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); q1("[data-dark]", fig).setAttribute("d", "M0 -11A11 11 0 0 1 0 11Z");
-        const mv = q1("[data-mv]", fig); mv.innerHTML = typeof moonSVG === "function" ? moonSVG(f) : "";
-        out.textContent = Math.round(f*29.5) + " j"; q1("[data-read]", fig).innerHTML = `<b>${PH[Math.round(f*8) % 8]}</b><br>${Math.round((1 - Math.cos(f*2*Math.PI))/2*100)} % éclairée`; };
-      R.oninput = up; up(); },
-    cap:"La Lune est toujours à moitié éclairée par le Soleil ; c'est notre point de vue qui change. En 29 jours et demi, elle passe de la nouvelle lune (entre la Terre et le Soleil) à la pleine lune (à l'opposé)."};
+  const PHT = ["La Lune est entre le Soleil et nous. Le Soleil éclaire son dos : le côté tourné vers nous est dans le noir.", "Elle s'est décalée. On commence à apercevoir le bord de sa moitié éclairée.", "On la voit de profil : la moitié éclairée, à droite, et la moitié sombre, à gauche.", "Presque toute sa moitié éclairée est tournée vers nous.",
+    "La Terre est entre le Soleil et la Lune. Le Soleil brille dans notre dos et éclaire la Lune de face : on voit toute sa moitié éclairée.", "Elle continue son tour. Un bout de sa moitié sombre revient, à droite.", "De nouveau de profil : cette fois, c'est la moitié gauche qui est éclairée.", "Il ne reste qu'un fin croissant, visible à l'aube."];
+  /* la Lune telle qu'on la voit, f de 0 (nouvelle) à 1 */
+  const luneVue = (f, r) => { const c = Math.cos(2*Math.PI*f), rx = Math.abs(c)*r, cr = f < .5, big = c < 0; const lim = cr ? 1 : 0;
+    return `<circle r="${r}" class="sc-moondark"/><path d="M0 ${-r}A${r} ${r} 0 0 ${lim} 0 ${r}A${f1(rx)} ${r} 0 0 ${big ? lim : 1 - lim} 0 ${-r}Z" class="sc-moonface"/><circle r="${r}" class="sc-moonrim"/>`; };
+  S.luminaires = {html(){ return seg("lu", [["haut","Vu d'en haut"],["cote","Et l'ombre de la Terre ?"]], "haut") + `<div data-scene></div><div data-duo class="sc-duo"><svg viewBox="-60 -60 120 120" class="sc-lunevue" role="img" aria-label="La Lune vue de la Terre"><g data-mv></g></svg><div><h4 class="sc-h4">Vue de la Terre</h4><p class="sc-duo-t" data-read></p></div></div><div class="sc-cmd">${lire("Faire tourner la Lune")}${slider("f", 0, 100, 0, .2, "Le mois lunaire")}</div><p class="help sc-hint" data-note></p>`; },
+    bind(fig){ const R = q1("[data-r=f]", fig), out = q1("[data-o=f]", fig), sc = q1("[data-scene]", fig), read = q1("[data-read]", fig), mv = q1("[data-mv]", fig), lab = q1(".sc-ctl span", fig), note = q1("[data-note]", fig); let vue = "haut", up;
+      const rayons = ys => `<g class="sc-rays2">${ys.map(y => `<path d="M-142 ${y}H-112m-7 -4l7 4l-7 4"/>`).join("")}</g>`;
+      const V = {
+        haut(){ sc.innerHTML = svg("-180 -132 360 264", `<path d="M-180 -92A110 110 0 0 1 -180 92Z" class="sc-sun plat"/><text x="-168" y="0" class="sc-lab inv" transform="rotate(-90 -164 0)">Soleil</text>${rayons([-88, -44, 0, 44, 88])}
+            <circle cx="30" r="92" class="sc-orbit"/><path data-cone class="sc-cone"/><g transform="translate(30 0)"><circle r="17" class="sc-earthnuit"/><path d="M0 -17A17 17 0 0 0 0 17Z" class="sc-earthjour"/><text y="31" class="sc-lab">Terre</text></g>
+            <g data-moon><circle r="14" class="sc-moondark"/><path d="M0 -14A14 14 0 0 0 0 14Z" class="sc-moonface"/><circle r="14" class="sc-moonrim"/><path data-face class="sc-face"/></g><text data-lm class="sc-lab">Lune</text>`, "La Lune tourne autour de la Terre, éclairée par le Soleil à gauche", "clip");
+          note.innerHTML = "Le Soleil éclaire toujours la même moitié : celle qui est de son côté. Le <b>trait bleu</b>, c'est la moitié tournée vers nous, celle qu'on voit. Tout se joue entre les deux."; lab.textContent = "Le mois lunaire";
+          up = () => { const f = +R.value/100, a = Math.PI + f*2*Math.PI, x = 30 + 92*Math.cos(a), y = -92*Math.sin(a), u = [(30 - x)/92, -y/92], n = [-u[1], u[0]], k = Math.round(f*8) % 8;
+            q1("[data-moon]", sc).setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); q1("[data-face]", sc).setAttribute("d", `M${f1(n[0]*17)} ${f1(n[1]*17)}A17 17 0 0 0 ${f1(-n[0]*17)} ${f1(-n[1]*17)}`);
+            q1("[data-cone]", sc).setAttribute("d", `M30 0L${f1(x + n[0]*16)} ${f1(y + n[1]*16)}L${f1(x - n[0]*16)} ${f1(y - n[1]*16)}Z`); const lm = q1("[data-lm]", sc); lm.setAttribute("x", f1(Math.max(-90, Math.min(140, x - u[0]*4)))); lm.setAttribute("y", f1(y + (y > 40 ? 30 : -24)));
+            mv.innerHTML = luneVue(f, 50); out.textContent = "jour " + Math.round(f*29.5); read.innerHTML = `<b>${PH[k]}</b>, éclairée à ${Math.round((1 - Math.cos(f*2*Math.PI))/2*100)} %. ${PHT[k]}`; }; },
+        cote(){ sc.innerHTML = svg("-180 -100 360 200", `<path d="M-180 -70A84 84 0 0 1 -180 70Z" class="sc-sun plat"/><text x="-170" y="0" class="sc-lab inv" transform="rotate(-90 -167 0)">Soleil</text>${rayons([-60, -20, 20, 60])}<path d="M-20 -17L180 -11V11L-20 17Z" class="sc-ombre"/><text x="66" y="4" class="sc-lab inv">ombre</text>
+            <g transform="translate(-20 0)"><circle r="17" class="sc-earthnuit"/><path d="M0 -17A17 17 0 0 0 0 17Z" class="sc-earthjour"/><text y="32" class="sc-lab">Terre</text></g><g data-moon><circle r="9" class="sc-moondark"/><path data-l d="M0 -9A9 9 0 0 0 0 9Z" class="sc-moonface"/><circle r="9" class="sc-moonrim" data-rim/></g><text data-lm class="sc-lab" x="140">pleine lune</text>`, "La pleine lune passe au-dessus ou au-dessous de l'ombre de la Terre", "clip");
+          note.innerHTML = "Sa route est penchée de 5° : à la pleine lune, elle passe presque toujours au-dessus ou au-dessous de l'ombre de la Terre. Voilà pourquoi le Soleil peut l'éclairer alors que nous sommes entre les deux."; lab.textContent = "La hauteur de la pleine lune, au fil de l'année";
+          up = () => { const v = +R.value/100, h2 = Math.cos(v*2*Math.PI)*5, y = -h2*13, om = Math.abs(y) < 13; q1("[data-moon]", sc).setAttribute("transform", `translate(140 ${f1(y)})`); q1("[data-moon]", sc).classList.toggle("ecl", om); q1("[data-lm]", sc).setAttribute("y", f1(y + (y > 0 ? 24 : -17)));
+            mv.innerHTML = luneVue(.5, 50); mv.classList.toggle("ecl", om); out.textContent = om ? "dans l'ombre" : Math.abs(h2).toFixed(1).replace(".", ",") + "° " + (h2 > 0 ? "au-dessus" : "au-dessous");
+            read.innerHTML = om ? "<b>Éclipse de Lune.</b> Pour une fois, elle traverse l'ombre. Elle devient rouge sombre : seule la lumière filtrée par notre atmosphère l'atteint." : `<b>Pleine lune ordinaire.</b> Elle passe ${h2 > 0 ? "au-dessus" : "au-dessous"} de l'ombre : le Soleil l'éclaire de face.`; }; } };
+      const monte = () => { mv.classList.remove("ecl"); V[vue](); up(); };
+      monte(); const L = lecteur(fig, R, {dur:16, up:() => up(), auto:true}); tabs(fig, "lu", v => { vue = v; R.value = 0; L.stop(); monte(); }); R.oninput = () => up(); },
+    cap:"La « face cachée » n'est pas la face sombre : c'est le dos de la Lune, celui qu'on ne voit jamais d'ici. À la nouvelle lune, il est en plein soleil. Distances et tailles ne sont pas à l'échelle."};
 
-  S.elongation = {html(){ return seg("pl", [["mercure","Mercure · 28°"],["venus","Vénus · 47°"]], "venus") + svg("-200 -130 400 260", `<circle r="13" class="sc-sun" cx="-40"/>${txt(-40, 26, "Soleil", "sc-small")}
-        <circle data-orb cx="-40" r="70" class="sc-orbit"/><circle cx="120" r="7" class="sc-earthdot"/>${txt(120, 20, "Terre", "sc-small")}
-        <line data-t1 class="sc-ray"/><line data-t2 class="sc-ray"/><line x1="120" y1="0" x2="-40" y2="0" class="sc-faint"/><path data-ang class="sc-angle"/><text data-lab class="sc-big" x="70" y="-6" text-anchor="middle"></text>`, "Écart maximal de Mercure et Vénus au Soleil")
-        + `<p class="sc-read" data-read></p>`; },
-    bind(fig){ const up = id => { const r = id === "venus" ? 116 : 62, E = [120, 0], Sx = -40, d = E[0] - Sx, a = Math.asin(r/d), L = Math.sqrt(d*d - r*r);
-        const tx = E[0] - L*Math.cos(a), ty = L*Math.sin(a);
-        q1("[data-orb]", fig).setAttribute("r", r);
-        [["[data-t1]", -1], ["[data-t2]", 1]].forEach(([s, k]) => { const l = q1(s, fig); l.setAttribute("x1", 120); l.setAttribute("y1", 0); l.setAttribute("x2", f1(tx)); l.setAttribute("y2", f1(k*ty)); });
-        q1("[data-ang]", fig).setAttribute("d", `M${120 - 34} 0A34 34 0 0 1 ${f1(120 - 34*Math.cos(a))} ${f1(-34*Math.sin(a))}`);
-        q1("[data-lab]", fig).textContent = Math.round(a/rad) + "°"; q1("[data-lab]", fig).setAttribute("y", -8 - 10*Math.sin(a));
-        press(fig, "pl", id);
-        q1("[data-read]", fig).innerHTML = id === "venus" ? "Vénus ne s'écarte jamais de plus de <b>47°</b> du Soleil : étoile du soir ou du matin, jamais en pleine nuit." : "Mercure reste à moins de <b>28°</b> du Soleil : on ne le voit qu'à l'aube ou au crépuscule, bas sur l'horizon."; };
-      qa("[data-pl]", fig).forEach(b => b.onclick = () => up(b.dataset.pl)); up("venus"); },
+  S.elongation = {html(){ return seg("pl", [["mercure","Mercure"],["venus","Vénus"]], "venus") + svg("-190 -132 380 264", `<circle r="13" class="sc-sun" cx="-50"/><text x="-50" y="30" class="sc-lab">Soleil</text>
+        <circle data-orb cx="-50" r="70" class="sc-orbit"/><line data-t1 class="sc-ray"/><line data-t2 class="sc-ray"/><line x1="130" y1="0" x2="-50" y2="0" class="sc-faint"/><path data-ang class="sc-angle"/><circle cx="130" r="8" class="sc-earthdot"/><text x="130" y="28" class="sc-lab">Terre</text>
+        <g data-p1><circle r="7" class="sc-errant fonce"/><text y="-13" class="sc-lab" data-n></text></g><text data-lab class="sc-gros" text-anchor="middle"></text>`, "Écart maximal de Mercure et Vénus au Soleil") + `<p class="sc-read" data-read></p>`; },
+    bind(fig){ const up = id => { const A = {venus:47, mercure:28}[id], a = A*rad, d = 180, r = d*Math.sin(a), L = Math.sqrt(d*d - r*r), tx = 130 - L*Math.cos(a), ty = L*Math.sin(a);
+        q1("[data-orb]", fig).setAttribute("r", f1(r)); [["[data-t1]", -1], ["[data-t2]", 1]].forEach(([s, k]) => { const l = q1(s, fig); l.setAttribute("x1", 130); l.setAttribute("y1", 0); l.setAttribute("x2", f1(tx)); l.setAttribute("y2", f1(k*ty)); });
+        q1("[data-p1]", fig).setAttribute("transform", `translate(${f1(tx)} ${f1(-ty)})`); q1("[data-n]", fig).textContent = PL[id].court; q1("[data-ang]", fig).setAttribute("d", `M86 0A44 44 0 0 1 ${f1(130 - 44*Math.cos(a))} ${f1(-44*Math.sin(a))}`);
+        const lb = q1("[data-lab]", fig); lb.textContent = A + "°"; lb.setAttribute("x", f1(130 - 66*Math.cos(a/2))); lb.setAttribute("y", f1(-66*Math.sin(a/2) + 6)); press(fig, "pl", id);
+        q1("[data-read]", fig).innerHTML = id === "venus" ? "Vénus ne s'écarte jamais de plus de <b>47°</b> du Soleil : on la voit le soir ou le matin, jamais en pleine nuit." : "Mercure reste à moins de <b>28°</b> du Soleil : on ne le voit qu'à l'aube ou au crépuscule, bas sur l'horizon."; };
+      tabs(fig, "pl", up); up("venus"); },
     cap:"Mercure et Vénus tournent plus près du Soleil que la Terre : vus d'ici, ils restent toujours dans son voisinage. Mars, Jupiter et Saturne, plus lointains, peuvent lui faire face."};
 
-  S.cycles = {html(){ const Y = 90, X = a => 20 + a/Y*560, P = [["jupiter", 11.86], ["saturne", 29.46]];
-      const rows = P.map(([id, per], i) => { const y = 50 + i*58; let s = `<text x="16" y="${y - 18}" class="sc-small" text-anchor="start">${PL[id].court} · tous les ${String(per).replace(".", ",")} ans</text><line x1="20" y1="${y}" x2="580" y2="${y}" class="sc-faint"/>`;
-        for(let a = per; a < Y; a += per) s += `<circle cx="${f1(X(a))}" cy="${y}" r="6" class="sc-dot"/><text x="${f1(X(a))}" y="${y + 18}" class="sc-small">${Math.round(a)}</text>`; return s; }).join("");
-      return svg("0 0 600 180", `${rows}<line data-age x1="0" y1="20" x2="0" y2="160" class="sc-cursor"/>${[0,10,20,30,40,50,60,70,80,90].map(a => `<text x="${f1(X(a))}" y="170" class="sc-tick">${a}</text>`).join("")}`, "Les retours de Jupiter et de Saturne dans une vie")
-        + slider("a", 0, 90, 29, 1, "Ton âge") + `<p class="sc-read" data-read></p>`; },
-    bind(fig){ const R = q1("[data-r=a]", fig), X = a => 20 + a/90*560;
-      const up = () => { const a = +R.value, l = q1("[data-age]", fig); l.setAttribute("x1", f1(X(a))); l.setAttribute("x2", f1(X(a))); q1("[data-o=a]", fig).textContent = a + " ans";
-        const jr = a % 11.86, sr = a % 29.46; q1("[data-read]", fig).innerHTML = (sr < 1.2 || sr > 28.3) ? "<b>Retour de Saturne</b> : un bilan, une maturité nouvelle." : (jr < .8 || jr > 11.06) ? "<b>Retour de Jupiter</b> : un nouveau cycle de croissance." : `Prochain retour de Jupiter vers ${Math.round(Math.ceil((a + .5)/11.86)*11.86)} ans, de Saturne vers ${Math.round(Math.ceil((a + .5)/29.46)*29.46)} ans.`; };
+  S.cycles = {html(){ const X = a => 14 + a/90*312, P = [["jupiter", 11.86, "tous les 12 ans"], ["saturne", 29.46, "tous les 29 ans et demi"]];
+      return svg("0 0 340 168", `${P.map(([id, per, t], i) => { const y = 42 + i*62; let s = `<text x="14" y="${y - 20}" class="sc-t" text-anchor="start">${PL[id].court}, ${t}</text><line x1="14" y1="${y}" x2="326" y2="${y}" class="sc-line"/>`; for(let a = per; a < 90; a += per) s += `<circle cx="${f1(X(a))}" cy="${y}" r="6.5" class="sc-dot" data-ret="${id}"/><text x="${f1(X(a))}" y="${y + 21}" class="sc-t">${Math.round(a)}</text>`; return s; }).join("")}<line data-age y1="26" y2="140" class="sc-cursor"/><text data-tx y="160" class="sc-t fort"></text>`, "Les retours de Jupiter et de Saturne dans une vie") + slider("a", 0, 90, 29, 1, "Ton âge") + `<p class="sc-read" data-read></p>`; },
+    bind(fig){ const R = q1("[data-r=a]", fig), X = a => 14 + a/90*312; const up = () => { const a = +R.value, l = q1("[data-age]", fig), tx = q1("[data-tx]", fig), x = f1(X(a)); l.setAttribute("x1", x); l.setAttribute("x2", x); tx.setAttribute("x", f1(Math.max(28, Math.min(312, X(a))))); tx.textContent = a + " ans"; q1("[data-o=a]", fig).textContent = a + " ans";
+        const jr = a % 11.86, sr = a % 29.46; q1("[data-read]", fig).innerHTML = a > 2 && (sr < 1.2 || sr > 28.3) ? "<b>Retour de Saturne</b> : un bilan, une maturité nouvelle." : a > 2 && (jr < .8 || jr > 11.06) ? "<b>Retour de Jupiter</b> : un nouveau cycle de croissance." : `Prochain retour de Jupiter vers ${Math.round(Math.ceil((a + .5)/11.86)*11.86)} ans, de Saturne vers ${Math.round(Math.ceil((a + .5)/29.46)*29.46)} ans.`; };
       R.oninput = up; up(); },
-    cap:"Jupiter revient à sa place de naissance tous les douze ans, Saturne tous les vingt-neuf ans et demi : les grands rendez-vous d'une vie."};
+    cap:"Chaque point est un « retour » : la planète repasse à l'endroit exact du zodiaque où elle se trouvait à ta naissance."};
 
-  S.lentes = {html(){ const P = [["uranus", 84, 1781], ["neptune", 164.8, 1846], ["pluton", 248, 1930]], X = y => 20 + y/250*560;
-      return svg("0 0 600 200", `${P.map(([id, per, dec], i) => { const y = 40 + i*52; return `<text x="20" y="${y - 14}" class="sc-small" text-anchor="start">${g(PL[id].gl)} ${PL[id].court} · découvert en ${dec}</text><rect x="20" y="${y - 6}" width="${f1(X(per) - 20)}" height="12" rx="6" class="sc-bar"/><text x="${f1(X(per) + 8)}" y="${y}" class="sc-small" text-anchor="start">${String(per).replace(".", ",")} ans</text>`; }).join("")}
-        <rect x="20" y="168" width="${f1(X(80) - 20)}" height="10" rx="5" class="sc-bar life"/><text x="${f1(X(80) + 8)}" y="173" class="sc-small" text-anchor="start">une vie humaine</text>`, "Les cycles des planètes lentes"); },
-    cap:"Uranus, Neptune et Pluton tournent si lentement qu'elles marquent des générations plutôt que des individus : Pluton ne fait même pas le tiers de son tour en une vie."};
+  S.lentes = {html(){ const P = [["uranus", 84, "84 ans", 1781], ["neptune", 164.8, "165 ans", 1846], ["pluton", 248, "248 ans", 1930]], W3 = y => y/250*262;
+      return svg("0 0 340 214", `${P.map(([id, per, t, dec], i) => { const y = 34 + i*50; return `<text x="8" y="${y - 12}" class="sc-t" text-anchor="start">${PL[id].court}, découvert en ${dec}</text><rect x="8" y="${y}" width="${f1(W3(per))}" height="13" rx="6.5" class="sc-bar"/><text x="${f1(16 + W3(per))}" y="${y + 7}" class="sc-t" text-anchor="start">${t}</text>`; }).join("")}<rect x="8" y="190" width="${f1(W3(80))}" height="13" rx="6.5" class="sc-bar life"/><text x="${f1(16 + W3(80))}" y="197" class="sc-t" text-anchor="start">une vie humaine</text>`, "Le temps mis par les planètes lentes pour faire le tour du zodiaque"); },
+    cap:"La longueur de chaque barre est le temps qu'il faut à la planète pour faire le tour du zodiaque. En une vie, Pluton n'en fait même pas le tiers : tous les gens d'une génération l'ont dans le même signe."};
 
-  S.secte = {html(){ return seg("sx", [["jour","Thème de jour"],["nuit","Thème de nuit"]], "jour") + svg("-170 -110 340 220", `<rect x="-170" y="-110" width="340" height="110" class="sc-day" data-sky/><rect x="-170" y="0" width="340" height="110" class="sc-ground"/><line x1="-170" y1="0" x2="170" y2="0" class="sc-line"/>
-        ${txt(140, -10, "horizon", "sc-small")}<g data-sun><circle r="14" class="sc-sun"/></g>`, "Thème diurne ou nocturne") + `<div class="sc-cols" data-cols></div>`; },
-    bind(fig){ const up = m => { const day = m === "jour"; press(fig, "sx", m); q1("[data-sun]", fig).setAttribute("transform", `translate(-60 ${day ? -58 : 58})`); q1("[data-sky]", fig).classList.toggle("night", !day);
-        const L = day ? [["soleil","jupiter","saturne"], "Saturne s'adoucit, Jupiter rayonne", "mars", "Mars, de la nuit, devient le plus délicat"] : [["lune","venus","mars"], "Mars s'adoucit, Vénus rayonne", "saturne", "Saturne, du jour, devient le plus lourd"];
-        q1("[data-cols]", fig).innerHTML = `<div class="sc-col"><h4>Planètes de la secte</h4><div class="sc-pls">${L[0].map(id => `<span class="sc-pl">${g(PL[id].gl)}<small>${PL[id].court}</small></span>`).join("")}</div><p class="help">${L[1]}.</p></div><div class="sc-col"><h4>Le maléfique contraire</h4><div class="sc-pls"><span class="sc-pl bad">${g(PL[L[2]].gl)}<small>${PL[L[2]].court}</small></span></div><p class="help">${L[3]}.</p></div>`; };
-      qa("[data-sx]", fig).forEach(b => b.onclick = () => up(b.dataset.sx)); up("jour"); },
-    cap:"Le Soleil au-dessus de l'horizon fait un thème diurne ; en dessous, un thème nocturne. Chaque camp a ses planètes, qui s'y trouvent plus à l'aise."};
+  const BM = {
+    jupiter:["Le grand bénéfique", "la chance, l'abondance, la justice, la protection, les études, la foi", "Chaud et humide, sans excès : ce qui fait pousser. C'est la chaleur d'un printemps.", "L'excès, le gaspillage, la promesse trop grande."],
+    venus:["La petite bénéfique", "l'amour, l'amitié, la beauté, les fêtes, la musique, la paix", "Humide et douce : ce qui unit et ce qui plaît. C'est une rosée.", "La paresse, la vanité, la dépendance au plaisir."],
+    mars:["Le petit maléfique", "les disputes, les blessures, le feu, les ruptures, la hâte", "Trop chaud et trop sec : ce qui brûle et ce qui coupe. C'est la canicule.", "Bien placé, il donne le courage, la chirurgie qui sauve, la force de dire non."],
+    saturne:["Le grand maléfique", "les retards, les pertes, la solitude, la maladie longue, la pauvreté", "Trop froid et trop sec : ce qui gèle et ce qui se vide. C'est l'hiver.", "Bien placé, il donne la patience, la rigueur, la sagesse, ce qui dure."]};
+  S.benef = {html(){ return `<div class="sc-pls centre">${["jupiter","venus","mars","saturne"].map(id => `<button type="button" class="sc-pl ${id === "mars" || id === "saturne" ? "bad" : "bon"}" data-bm="${id}">${g(PL[id].gl)}<small>${PL[id].court}</small></button>`).join("")}</div><div data-det aria-live="polite"></div>`; },
+    bind(fig){ const up = id => { qa("[data-bm]", fig).forEach(b => b.setAttribute("aria-pressed", b.dataset.bm === id)); const B = BM[id], ben = id === "jupiter" || id === "venus"; q1("[data-det]", fig).innerHTML = `<div class="sc-det"><h4>${g(PL[id].gl)} ${PL[id].court}, ${B[0].toLowerCase()}</h4><dl><dt>Ce qu'on lui associe</dt><dd>${B[1][0].toUpperCase() + B[1].slice(1)}.</dd><dt>Pourquoi</dt><dd>${B[2]}</dd><dt>${ben ? "Son mauvais côté" : "Son bon côté"}</dt><dd>${B[3]}</dd></dl></div>`; }; qa("[data-bm]", fig).forEach(b => b.onclick = () => up(b.dataset.bm)); up("jupiter"); },
+    cap:"Bénéfique et maléfique ne veulent pas dire « gentil » et « méchant ». Pour les anciens, la vie a besoin de chaleur et d'humidité, sans excès : ce qui en apporte est bénéfique, ce qui en retire est maléfique."};
 
-  S.noeuds = {html(){ return svg("-180 -110 360 220", `<ellipse rx="160" ry="44" class="sc-orbit"/>${txt(0, 58, "écliptique (route du Soleil)", "sc-small")}
-        <g transform="rotate(-10)"><ellipse rx="160" ry="62" class="sc-orbit moon"/></g>
-        <g transform="translate(-157 -6)"><circle r="8" class="sc-node"/>${txt(0, -20, "☊" + T + " Nœud Nord", "sc-small")}</g><g transform="translate(157 6)"><circle r="8" class="sc-node"/>${txt(0, 22, "☋" + T + " Nœud Sud", "sc-small")}</g>
-        <circle r="12" class="sc-earthdot"/><g data-moon><circle r="7" class="sc-moonlit"/></g>`, "Les nœuds de la Lune") + slider("m", 0, 100, 20, 1, "La Lune sur son orbite") + `<p class="sc-read" data-read></p>`; },
-    bind(fig){ const R = q1("[data-r=m]", fig);
-      const up = () => { const a = +R.value/100*2*Math.PI, c = Math.cos(-10*rad), s = Math.sin(-10*rad), x0 = -160*Math.cos(a), y0 = 62*Math.sin(a), x = x0*c - y0*s, y = x0*s + y0*c;
-        q1("[data-moon]", fig).setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); q1("[data-o=m]", fig).textContent = "";
-        const near = Math.min(Math.abs(Math.sin(a)), 1) < .2; q1("[data-read]", fig).innerHTML = near ? "<b>Près d'un nœud</b> : si la lunaison tombe ici, une éclipse est possible." : "Loin des nœuds : la Lune passe au-dessus ou au-dessous de la route du Soleil, pas d'éclipse."; };
-      R.oninput = up; up(); },
-    cap:"L'orbite de la Lune est inclinée de 5° sur celle du Soleil. Elle la coupe en deux points, les nœuds : c'est là, et seulement là, que les éclipses peuvent se produire."};
+  S.secte = {html(){ return seg("sx", [["jour","Né de jour"],["nuit","Né de nuit"]], "jour") + svg("-180 -112 360 206", `<rect x="-180" y="-112" width="360" height="112" class="sc-day" data-sky/><rect x="-180" y="0" width="360" height="94" class="sc-ground"/><line x1="-180" y1="0" x2="180" y2="0" class="sc-line"/><text x="172" y="14" class="sc-lab" text-anchor="end">horizon</text><g data-sun><circle r="15" class="sc-sun"/><text y="32" class="sc-lab" data-sl>Soleil</text></g><g data-lune><circle r="13" class="sc-moonface"/><circle r="13" class="sc-moonrim"/><text y="30" class="sc-lab" data-ll>Lune</text></g>`, "Naissance de jour ou de nuit", "clip") + `<div data-cols></div>`; },
+    bind(fig){ const pl = (id, c = "") => `<span class="sc-pl ${c}">${g(PL[id].gl)}<small>${PL[id].court}</small></span>`;
+      const up = m => { const j = m === "jour"; q1("[data-sun]", fig).setAttribute("transform", `translate(-70 ${j ? -66 : 40})`); q1("[data-lune]", fig).setAttribute("transform", `translate(70 ${j ? 40 : -66})`); q1("[data-sky]", fig).classList.toggle("night", !j); fig.classList.toggle("nuit", !j);
+        const eq = (jour, on) => `<div class="sc-camp${on ? " on" : ""}"><h4 class="sc-h4">Le camp ${jour ? "du jour" : "de la nuit"}${on ? "<em>à l'aise</em>" : ""}</h4><div class="sc-pls">${(jour ? ["soleil","jupiter","saturne"] : ["lune","venus","mars"]).map(id => pl(id, !on && (id === "saturne" || id === "mars") ? "bad" : "")).join("")}</div></div>`;
+        q1("[data-cols]", fig).innerHTML = `<div class="sc-camps">${eq(true, j)}${eq(false, !j)}</div><p class="sc-read">${j ? "Le Soleil mène le thème. Saturne, trop froid, est réchauffé par le jour : il pèse moins. <b class=\"sc-bad\">Mars</b>, déjà brûlant, est le plus difficile." : "La Lune mène le thème. Mars, trop chaud, est rafraîchi par la nuit : il pèse moins. <b class=\"sc-bad\">Saturne</b>, déjà glacé, est le plus difficile."}</p>`; };
+      tabs(fig, "sx", up); up("jour"); },
+    cap:"Mercure n'a pas de camp fixe : il est du jour s'il se lève avant le Soleil, de la nuit s'il se couche après lui."};
+
+  S.noeuds = {html(){ return svg("-180 -112 360 224", `<path data-ecl class="sc-planecl"/><path data-bas class="sc-orbit moon bas"/><path data-haut class="sc-orbit moon"/><text x="0" y="66" class="sc-lab">la route du Soleil</text><text x="0" y="-84" class="sc-lab azur">la route de la Lune</text><circle r="12" class="sc-earthdot"/><text y="27" class="sc-lab">Terre</text>
+        <line x1="-150" x2="150" y1="0" y2="0" class="sc-axis"/><g transform="translate(150 0)"><circle r="8" class="sc-node"/><text y="-17" class="sc-lab" x="4">☊${T} nord</text></g><g transform="translate(-150 0)"><circle r="8" class="sc-node"/><text y="27" class="sc-lab" x="-4">☋${T} sud</text></g><g data-moon><circle r="8" class="sc-moonface"/><circle r="8" class="sc-moonrim"/></g>`, "Les nœuds de la Lune") + `<div class="sc-cmd">${lire("Faire tourner la Lune")}${slider("m", 0, 100, 12, .2, "La Lune sur sa route")}</div><p class="sc-read" data-read></p>`; },
+    bind(fig){ const R = q1("[data-r=m]", fig), e = 17*rad, i = 24*rad, Pm = t => [150*Math.cos(t), -(Math.sin(t)*Math.cos(i)*Math.sin(e) + Math.sin(t)*Math.sin(i)*Math.cos(e))*150], Pe = t => [150*Math.cos(t), -Math.sin(t)*Math.sin(e)*150], tr = (f, a, b) => "M" + Array.from({length:41}, (_, k) => f(a + (b - a)*k/40).map(f1).join(" ")).join("L");
+      q1("[data-ecl]", fig).setAttribute("d", tr(Pe, 0, 2*Math.PI) + "Z"); q1("[data-haut]", fig).setAttribute("d", tr(Pm, 0, Math.PI)); q1("[data-bas]", fig).setAttribute("d", tr(Pm, Math.PI, 2*Math.PI));
+      const up = () => { const t = +R.value/100*2*Math.PI, [x, y] = Pm(t), s = Math.sin(t); q1("[data-moon]", fig).setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); q1("[data-o=m]", fig).textContent = "jour " + Math.round(+R.value/100*27.2);
+        q1("[data-read]", fig).innerHTML = Math.abs(s) < .2 ? `<b>Elle traverse la route du Soleil, au nœud ${Math.cos(t) > 0 ? "nord : elle monte" : "sud : elle descend"}.</b> Une nouvelle ou une pleine lune ici, et il y a éclipse.` : `Elle est ${s > 0 ? "au-dessus" : "au-dessous"} de la route du Soleil : pas d'éclipse possible.`; };
+      R.oninput = up; up(); lecteur(fig, R, {dur:12, up}); },
+    cap:"Les deux routes sont deux cerceaux penchés l'un sur l'autre : ils ne se touchent qu'en deux points, les nœuds. L'angle réel est de 5°, il est agrandi ici pour qu'on le voie."};
 
   /* ---------- LES SIGNES ---------- */
   const wheelZ = (on, extra = "") => svg("-160 -160 320 320", `<circle r="150" class="sc-faint"/>${zring(108, 150, {on, click:true})}<circle r="108" class="sc-faint"/><g data-extra>${extra}</g>`, "Le zodiaque");
   const poly = ks => `<path class="sc-poly" d="M${ks.map(k => xy(30*k + 15, 100).map(f1).join(" ")).join("L")}Z"/>`;
-  S.elements = {html(){ return seg("el", Object.entries(D.ELEMENTS).map(([k, E]) => [k, E.nom.replace(/^L[ae]s? |^L'/, "")]), "feu") + `<div class="sc-two">${wheelZ(() => false)}<div class="sc-keys" data-txt></div></div>`; },
-    bind(fig){ const up = e => { press(fig, "el", e); const ks = SG.map((s, k) => s.el === e ? k : -1).filter(k => k >= 0);
-        qa(".sc-z", fig).forEach(z => z.classList.toggle("on", ks.includes(+z.dataset.k))); q1("[data-extra]", fig).innerHTML = poly(ks);
-        const E = D.ELEMENTS[e]; q1("[data-txt]", fig).innerHTML = `<p class="sc-k"><b class="el-${e}">${E.nom}</b><span>${E.qual}</span><em>${ks.map(k => SG[k].nom).join(", ")}</em></p><p>${E.txt}</p><p class="help">Les trois signes d'un même élément forment un triangle : ils sont en trigone, à 120° les uns des autres.</p>`; };
-      qa("[data-el]", fig).forEach(b => b.onclick = () => up(b.dataset.el)); up("feu"); },
-    cap:"Feu, terre, air, eau : chaque élément revient trois fois dans le zodiaque, tous les quatre signes."};
+  /* chaque élément a trois états : celui qui commence (cardinal), celui qui tient (fixe), celui qui se transforme (mutable) */
+  const ETATS = {
+    feu:[[0,"L'étincelle","Le feu qui prend. Il jaillit, il démarre, il ne calcule pas."],[4,"Le foyer","Le feu qui dure. Il brûle au centre de la maison, il éclaire et réchauffe tout le monde."],[8,"La torche","Le feu qu'on emporte. Il voyage, il transmet, il cherche plus loin."]],
+    terre:[[9,"La montagne","La terre qui se dresse. Elle bâtit, elle grimpe, elle pose les fondations."],[1,"La prairie","La terre qui nourrit. Elle est riche, lente, stable, on s'y enracine."],[5,"Le champ moissonné","La terre qu'on travaille. On trie le grain, on range, on améliore."]],
+    air:[[6,"La brise","L'air qui rapproche. Elle circule entre deux personnes, elle équilibre."],[10,"Le ciel d'altitude","L'air clair et immobile. De là-haut, on voit l'ensemble : les idées, le groupe."],[2,"Le vent qui tourne","L'air qui change sans cesse. Il passe d'un sujet à l'autre et répand les nouvelles."]],
+    eau:[[3,"La source","L'eau qui jaillit. Elle abreuve, elle protège, elle est à l'origine."],[7,"L'eau profonde","L'eau qui dort. Un lac noir : la surface est calme, tout se passe au fond."],[11,"L'océan","L'eau sans bords. Tout s'y mêle et s'y dissout, avant de recommencer."]]};
+  S.elements = {html(){ return seg("el", Object.entries(D.ELEMENTS).map(([k, E]) => [k, E.nom.replace(/^L[ae]s? |^L'/, "").replace(/^./, m => m.toUpperCase())]), "feu") + `${wheelZ(() => false)}<div data-txt aria-live="polite"></div>`; },
+    bind(fig){ const up = e => { press(fig, "el", e); const ks = ETATS[e].map(x => x[0]); qa(".sc-z", fig).forEach(z => z.classList.toggle("on", ks.includes(+z.dataset.k)));
+        q1("[data-extra]", fig).innerHTML = poly([...ks].sort((a, b) => a - b)) + ETATS[e].map(([k, n]) => { const [x, y] = xy(30*k + 15, 66); return `<text x="${f1(x)}" y="${f1(y)}" class="sc-lab">${D.MODES[SG[k].mode].nom}</text>`; }).join("");
+        const E = D.ELEMENTS[e]; q1("[data-txt]", fig).innerHTML = `<p class="sc-k"><b class="el-${e}">${E.nom}</b><span>${E.qual[0].toUpperCase() + E.qual.slice(1)}. ${E.txt}</span></p><h4 class="sc-h4">Ses trois états</h4><div class="sc-etats">${ETATS[e].map(([k, n, t]) => `<button type="button" class="sc-etat" data-afiche="s:${k}"><span class="sc-etat-g el-${e}">${SG[k].gl}${T}</span><span><b>${n}</b><small>${SG[k].nom}, ${SG[k].mode}</small><em>${t}</em></span></button>`).join("")}</div>`; };
+      tabs(fig, "el", up); qa(".sc-z", fig).forEach(z => z.onclick = () => up(SG[+z.dataset.k].el)); up("feu"); },
+    cap:"Cardinal : l'élément commence. Fixe : il tient. Mutable : il se transforme. Ces trois rythmes sont antiques, c'est le sujet de la leçon suivante ; les images (l'étincelle, le foyer…) sont une aide moderne pour s'en souvenir."};
 
-  S.modes = {html(){ return seg("mo", Object.entries(D.MODES).map(([k, M]) => [k, M.nom]), "cardinal") + `<div class="sc-two">${wheelZ(() => false)}<div class="sc-keys" data-txt></div></div>`; },
-    bind(fig){ const up = m => { press(fig, "mo", m); const ks = SG.map((s, k) => s.mode === m ? k : -1).filter(k => k >= 0);
-        qa(".sc-z", fig).forEach(z => z.classList.toggle("on", ks.includes(+z.dataset.k))); q1("[data-extra]", fig).innerHTML = poly(ks);
-        q1("[data-txt]", fig).innerHTML = `<p class="sc-k"><b>${D.MODES[m].nom}</b><em>${ks.map(k => SG[k].nom).join(", ")}</em></p><p>${D.MODES[m].txt}</p><p class="help">Les quatre signes d'un même mode forment une croix : ils sont en carré ou en opposition, d'où leur énergie commune et leur tension.</p>`; };
-      qa("[data-mo]", fig).forEach(b => b.onclick = () => up(b.dataset.mo)); up("cardinal"); },
+  const MODEI = {cardinal:["ouvre", ["Bélier : le printemps commence","Cancer : l'été commence","Balance : l'automne commence","Capricorne : l'hiver commence"]], fixe:["installe", ["Taureau : le plein printemps","Lion : le plein été","Scorpion : le plein automne","Verseau : le plein hiver"]], mutable:["termine", ["Gémeaux : le printemps devient l'été","Vierge : l'été devient l'automne","Sagittaire : l'automne devient l'hiver","Poissons : l'hiver devient le printemps"]]};
+  S.modes = {html(){ return seg("mo", Object.entries(D.MODES).map(([k, M]) => [k, M.nom]), "cardinal") + `${wheelZ(() => false)}<div data-txt aria-live="polite"></div>`; },
+    bind(fig){ const sais = ["printemps","été","automne","hiver"].map((s, i) => { const [x, y] = xy(90*i + 45, 44); return `<text x="${f1(x)}" y="${f1(y)}" class="sc-lab">${s}</text>`; }).join("");
+      const up = m => { press(fig, "mo", m); const ks = SG.map((s, k) => s.mode === m ? k : -1).filter(k => k >= 0); qa(".sc-z", fig).forEach(z => z.classList.toggle("on", ks.includes(+z.dataset.k))); q1("[data-extra]", fig).innerHTML = poly(ks) + sais;
+        q1("[data-txt]", fig).innerHTML = `<p class="sc-k"><b>${D.MODES[m].nom}</b><span>Il ${MODEI[m][0]} la saison.</span></p><ul class="sc-ul">${MODEI[m][1].map(x => `<li>${x}</li>`).join("")}</ul><p class="help">Ces quatre signes forment une croix. Ils ont le même rythme mais des éléments différents : d'où une énergie commune, et des frottements.</p>`; };
+      tabs(fig, "mo", up); qa(".sc-z", fig).forEach(z => z.onclick = () => up(SG[+z.dataset.k].mode)); up("cardinal"); },
     cap:"Chaque saison compte trois signes : celui qui l'ouvre (cardinal), celui qui l'installe (fixe), celui qui la prépare à finir (mutable)."};
 
-  const AXES = ["moi et l'autre : s'affirmer, s'accorder", "avoir et partager : mes ressources, celles des autres", "apprendre et comprendre : le proche et le lointain", "racines et sommet : le foyer, la carrière", "créer et servir : le plaisir, le travail", "le service, le rêve : ordonner ou dissoudre"];
+  const AXES = ["moi et l'autre : s'affirmer, s'accorder", "avoir et partager : mes ressources, celles des autres", "apprendre et comprendre : le proche et le lointain", "racines et sommet : le foyer, la carrière", "briller et partager : l'individu, le groupe", "le service, le rêve : ordonner ou dissoudre"];
   S.axes = {html(){ return `<div class="sc-two">${wheelZ(k => k === 0 || k === 6)}<div class="sc-keys" data-txt></div></div><p class="help sc-hint">Touche un signe.</p>`; },
     bind(fig){ const up = k => { const o = (k + 6) % 12, a = Math.min(k, o); qa(".sc-z", fig).forEach(z => z.classList.toggle("on", [k, o].includes(+z.dataset.k)));
         const [x1, y1] = xy(30*k + 15, 104), [x2, y2] = xy(30*o + 15, 104); q1("[data-extra]", fig).innerHTML = `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" class="sc-axis"/>`;
@@ -1166,16 +1349,17 @@ const ASTRO_SCHEMAS = (() => {
       qa("[data-ty]", fig).forEach(b => b.onclick = () => up(b.dataset.ty)); up("angulaire"); },
     cap:"Les douze maisons, l'Ascendant à gauche et le Milieu du Ciel en haut."};
 
-  S.systemes = {html(){ const date = new Date(), sys = [["signes","Signes entiers"],["egal","Maisons égales"],["placidus","Placidus"]];
-      return `<div class="sc-3w">${sys.map(([k, n]) => { const ch = C.chart({date, lat:48.857, lon:2.352, system:k}); return `<figure>${W().wheel(ch, {small:true, aspects:false, ids:[], prefix:"pv", label:n})}<figcaption>${n}</figcaption></figure>`; }).join("")}</div>`; },
-    cap:"Le même instant à Paris, trois façons de découper le ciel en maisons. Les planètes ne bougent pas ; ce sont les frontières des maisons qui changent."};
+  const SYS = {signes:["Signes entiers", "La plus ancienne. Le signe qui se lève est toute la maison I, le suivant toute la maison II, et ainsi de suite. Les maisons ont la même taille que les signes."], egal:["Maisons égales", "Des parts de 30° elles aussi, mais comptées à partir du degré exact de l'Ascendant. Le Milieu du Ciel peut tomber en maison IX ou XI."], placidus:["Placidus", "On partage le temps que met chaque degré à monter dans le ciel. Les maisons sont inégales, et les quatre angles sont toujours des débuts de maison."]};
+  S.systemes = {html(){ return seg("sy2", Object.entries(SYS).map(([k, v]) => [k, v[0]]), "signes") + `<div class="sc-mini big" data-w></div><p class="sc-read" data-read></p>`; },
+    bind(fig){ const date = new Date(), up = k => { press(fig, "sy2", k); q1("[data-w]", fig).innerHTML = W().wheel(C.chart({date, lat:48.857, lon:2.352, system:k}), {aspects:false, ids:["soleil","lune"], prefix:"pv", label:SYS[k][0]}); q1("[data-read]", fig).innerHTML = SYS[k][1]; }; tabs(fig, "sy2", up); up("signes"); },
+    cap:"Le ciel de Paris à cet instant, découpé de trois façons. Le Soleil et la Lune ne bougent pas ; ce sont les traits des maisons qui changent de place."};
 
   S.joies = {html(){ const J = C.TRAD7.map(id => [id, PL[id].joie]);
       return `<div class="sc-two"><div class="sc-mini">${svg("-160 -160 320 320", `<circle r="150" class="sc-faint"/><circle r="70" class="sc-faint"/>${Array.from({length:12}, (_, i) => line(i*30, 70, 150, i % 3 ? "sc-faint" : "sc-line")).join("")}
         ${Array.from({length:12}, (_, i) => { const [x, y] = xy(i*30 + 15, 58); return txt(x, y, ROM[i + 1], "sc-small"); }).join("")}
         ${J.map(([id, n]) => { const [x, y] = xy((n - 1)*30 + 15, 112); return `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="17" class="sc-plbg"/>${txt(0, 1, PL[id].gl + T, "sc-plg")}</g>`; }).join("")}
-        <line x1="-160" y1="0" x2="160" y2="0" class="sc-axis"/>`, "Les joies des planètes")}</div>
-        <div class="sc-keys">${J.map(([id, n]) => `<p class="sc-k row"><b>${g(PL[id].gl)} ${PL[id].court}</b><em>maison ${ROM[n]}</em></p>`).join("")}</div></div>`; },
+        <line x1="-160" y1="0" x2="160" y2="0" class="sc-axis"/><text x="0" y="-12" class="sc-small">au-dessus : le jour</text><text x="0" y="14" class="sc-small">en dessous : la nuit</text>`, "Les joies des planètes")}</div>
+        <div class="sc-keys">${J.map(([id, n]) => `<p class="sc-k row"><b>${g(PL[id].gl)} ${PL[id].court}</b><em>maison ${ROM[n]}, ${ {1:"la vie",3:"la Déesse",5:"la Bonne Fortune",6:"la Mauvaise Fortune",9:"le Dieu",11:"le Bon Génie",12:"le Mauvais Génie"}[n]}</em></p>`).join("")}</div></div>`; },
     cap:"Chaque astre a sa maison préférée, sa « joie ». Les astres du jour se réjouissent au-dessus de l'horizon (Soleil en IX, Jupiter en XI, Saturne en XII), ceux de la nuit en dessous (Lune en III, Vénus en V, Mars en VI), Mercure à l'Ascendant."};
 
   /* ---------- LES ASPECTS ---------- */
@@ -1191,11 +1375,11 @@ const ASTRO_SCHEMAS = (() => {
       R.oninput = up; up(); },
     cap:"Un aspect est un angle particulier entre deux planètes, mesuré sur le zodiaque. Fais glisser la Lune : quand l'écart approche 0°, 60°, 90°, 120° ou 180°, un aspect se forme, avec une marge appelée orbe."};
 
-  S.orbes = {html(){ return svg("-170 -90 340 180", `<path d="M-160 40A260 260 0 0 1 160 40" class="sc-orbit"/><g transform="translate(0 -1)"><circle cx="0" cy="-19" r="15" class="sc-plbg"/>${txt(0, -18, "♄" + T, "sc-plg")}</g>
-        <g data-m><circle r="13" class="sc-plbg"/>${txt(0, 1, "☽" + T, "sc-plg")}</g><text data-t class="sc-small" x="0" y="70" text-anchor="middle"></text>`, "Un aspect qui se forme puis se défait") + slider("t", -10, 10, -6, .5, "Écart de la Lune à Saturne") + `<p class="sc-read" data-read></p>`; },
+  S.orbes = {html(){ return svg("-170 -90 340 180", `<path d="M-160 40A260 260 0 0 1 160 40" class="sc-orbit"/><g transform="translate(0 3)"><circle cx="0" cy="-18" r="17" class="sc-plbg"/>${txt(0, -18, "♄" + T, "sc-plg")}</g>
+        <g data-m><circle r="13" class="sc-plbg"/>${txt(0, 1, "☽" + T, "sc-plg")}</g><text x="0" y="-52" class="sc-lab">Saturne</text><text x="0" y="62" class="sc-lab">la Lune va vers la droite</text>`, "Un aspect qui se forme puis se défait") + slider("t", -10, 10, -6, .5, "Écart de la Lune à Saturne") + `<p class="sc-read" data-read></p>`; },
     bind(fig){ const R = q1("[data-r=t]", fig);
-      const up = () => { const d = +R.value, a = (d*7)*rad, x = 260*Math.sin(a), y = 241 - 260*Math.cos(a) - 222;
-        q1("[data-m]", fig).setAttribute("transform", `translate(${f1(x)} ${f1(y - 19)})`); q1("[data-o=t]", fig).textContent = (d > 0 ? "+" : "") + String(d).replace(".", ",") + "°";
+      const up = () => { const d = +R.value, a = (d*3.5)*rad, x = 260*Math.sin(a), y = 245 - 260*Math.cos(a);
+        q1("[data-m]", fig).setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); q1("[data-o=t]", fig).textContent = d === 0 ? "exact" : String(Math.abs(d)).replace(".", ",") + (d < 0 ? "° avant" : "° après");
         q1("[data-read]", fig).innerHTML = Math.abs(d) < .5 ? "<b>Exact</b> : la conjonction est à son sommet." : d < 0 ? `<b>Appliquant</b> : la Lune, plus rapide, s'approche. L'aspect est à venir, il monte en puissance.` : `<b>Séparant</b> : la Lune s'éloigne. L'aspect est passé, son effet décroît.`; };
       R.oninput = up; up(); },
     cap:"La planète la plus rapide fait l'aspect. Avant l'exactitude, il est appliquant ; après, séparant. L'orbe est la marge, en degrés, dans laquelle on le compte encore."};
@@ -1228,10 +1412,10 @@ const ASTRO_SCHEMAS = (() => {
     cap:"Le schéma des domiciles, symétrique de part et d'autre de l'axe Cancer-Lion."};
 
   S.exaltations = {html(){ const E = SG.map((s, k) => s.exalt ? [s.exalt[0], k, s.exalt[1]] : null).filter(Boolean);
-      return svg("-160 -160 320 320", `<circle r="150" class="sc-faint"/>${zring(116, 150, {})}${E.map(([id, k, d]) => { const l = 30*k + d, [x, y] = xy(l, 92), [cx, cy] = xy(l + 180, 92);
-        return `${line(l, 104, 116, "sc-line")}<g transform="translate(${f1(x)} ${f1(y)})"><circle r="13" class="sc-plbg good"/>${txt(0, 1, PL[id].gl + T, "sc-plg")}</g><g transform="translate(${f1(cx)} ${f1(cy)})" class="sc-fall"><circle r="9" class="sc-plbg bad"/>${txt(0, 1, PL[id].gl + T, "sc-plg small")}</g>`; }).join("")}`, "Exaltations et chutes")
+      return svg("-160 -160 320 320", `<circle r="150" class="sc-faint"/>${zring(116, 150, {})}${E.map(([id, k, d]) => { const l = 30*k + d, [x, y] = xy(l, 95), [cx, cy] = xy(l + 180, 58);
+        return `${line(l, 104, 116, "sc-line")}<g transform="translate(${f1(x)} ${f1(y)})"><circle r="13" class="sc-plbg good"/>${txt(0, 1, PL[id].gl + T, "sc-plg")}</g><g transform="translate(${f1(cx)} ${f1(cy)})" class="sc-fall"><circle r="10" class="sc-plbg bad"/>${txt(0, 1, PL[id].gl + T, "sc-plg small")}</g>`; }).join("")}`, "Exaltations et chutes")
         + `<table class="sc-tab"><thead><tr><th></th><th>Exaltation</th><th>Chute</th></tr></thead><tbody>${E.map(([id, k, d]) => `<tr><th>${g(PL[id].gl)} ${PL[id].court}</th><td>${d}° ${SG[k].nom}</td><td>${SG[(k + 6) % 12].nom}</td></tr>`).join("")}</tbody></table>`; },
-    cap:"Chaque astre a un degré d'honneur, son exaltation (grands cercles), et en face, sa chute (petits cercles)."};
+    cap:"Chaque astre a un degré d'honneur, son exaltation (en vert, au bord de la roue), et en face, sa chute (en rouge, vers le centre)."};
 
   S.receptions = {html(){ return svg("-180 -100 360 200", `<g transform="translate(-95 0)"><circle r="62" class="sc-faint"/>${txt(0, -76, "♈" + T + " Bélier · domicile de Mars", "sc-small")}<circle r="20" class="sc-plbg"/>${txt(0, 1, "♀" + T, "sc-plg")}</g>
         <g transform="translate(95 0)"><circle r="62" class="sc-faint"/>${txt(0, -76, "♉" + T + " Taureau · domicile de Vénus", "sc-small")}<circle r="20" class="sc-plbg"/>${txt(0, 1, "♂" + T, "sc-plg")}</g>
@@ -1240,7 +1424,7 @@ const ASTRO_SCHEMAS = (() => {
     cap:"Une planète posée dans le domicile d'une autre dépend d'elle : cette autre est son dispositeur, son hôte."};
 
   S.fortune = {html(){ return seg("fs", [["jour","De jour"],["nuit","De nuit"]], "jour") + svg("-160 -160 320 320", `<circle r="140" class="sc-faint"/>${zring(124, 150, {})}<line x1="-150" y1="0" x2="150" y2="0" class="sc-line"/>${txt(-150, -12, "AS", "sc-small")}
-        <path data-arc1 class="sc-arcA"/><path data-arc2 class="sc-arcA b"/><g data-sun><circle r="12" class="sc-plbg"/>${txt(0, 1, "☉" + T, "sc-plg")}</g><g data-moon><circle r="12" class="sc-plbg"/>${txt(0, 1, "☽" + T, "sc-plg")}</g><g data-pf><circle r="12" class="sc-plbg good"/>${txt(0, 1, "⊗" + T, "sc-plg")}</g>`, "La part de Fortune")
+        <path data-arc1 class="sc-arcA"/><path data-arc2 class="sc-arcA b"/><g data-sun><circle r="12" class="sc-plbg"/>${txt(0, 1, "☉" + T, "sc-plg")}</g><g data-moon><circle r="12" class="sc-plbg"/>${txt(0, 1, "☽" + T, "sc-plg")}</g><g data-pf><circle r="12" class="sc-plbg good"/>${txt(0, 1, "⊗" + T, "sc-plg")}</g><text class="sc-lab" x="0" y="-6">en doré : du Soleil à la Lune</text><text class="sc-lab" x="0" y="20">en vert : le même écart</text>`, "La part de Fortune")
         + slider("m", 10, 170, 70, 1, "Distance du Soleil à la Lune") + `<p class="sc-read" data-read></p>`; },
     bind(fig){ let mode = "jour"; const R = q1("[data-r=m]", fig);
       const up = () => { press(fig, "fs", mode); const asc = 0, sun = mode === "jour" ? 240 : 120, d = +R.value, moon = sun + d, pf = mode === "jour" ? asc + d : asc - d;
@@ -1250,7 +1434,7 @@ const ASTRO_SCHEMAS = (() => {
         q1("[data-arc1]", fig).setAttribute("d", arcP(sun, moon, 76)); q1("[data-arc2]", fig).setAttribute("d", arcP(asc, pf, 76)); q1("[data-o=m]", fig).textContent = d + "°";
         q1("[data-read]", fig).innerHTML = mode === "jour" ? "De jour : <b>Ascendant + Lune − Soleil</b>. On reporte depuis l'Ascendant la distance qui va du Soleil à la Lune." : "De nuit : <b>Ascendant + Soleil − Lune</b>. On reporte la même distance, mais dans l'autre sens."; };
       qa("[data-fs]", fig).forEach(b => b.onclick = () => { mode = b.dataset.fs; up(); }); R.oninput = up; up(); },
-    cap:"La part de Fortune est à l'Ascendant ce que la Lune est au Soleil : le même écart, reporté depuis l'horizon."};
+    cap:"Le signe ⊗ marque la part de Fortune. Elle est à l'Ascendant ce que la Lune est au Soleil : le même écart, reporté depuis l'horizon."};
 
   /* ---------- LIRE UN THÈME ---------- */
   S.dominantes = {html(){ const ch = C.chart({date:new Date(), lat:48.857, lon:2.352, system:"placidus"}), B = C.balance(ch), mx = o => Math.max(...Object.values(o), 1);
@@ -1258,7 +1442,7 @@ const ASTRO_SCHEMAS = (() => {
       return `<div class="sc-cols"><div class="sc-col"><h4>Les éléments</h4>${bars(B.el, k => k)}</div><div class="sc-col"><h4>Les modes</h4>${bars(B.mo, k => k)}</div></div>`; },
     cap:"La répartition du ciel de cet instant : on compte chaque planète une fois, les luminaires et l'Ascendant deux fois. Ce qui domine colore tout le thème."};
 
-  S.methode = {html(){ const st = [["Jour ou nuit","La secte : qui mène le thème ?"],["Le maître de l'Ascendant","Où est-il, en quel état ?"],["Les dignités","Qui est fort, qui est faible ?"],["Les angles et les maisons","Qui est visible, où se joue la vie ?"],["Les aspects et réceptions","Qui aide, qui gêne ?"]];
+  S.methode = {html(){ const st = [["Jour ou nuit","La secte : qui mène le thème ?"],["L'état de chaque planète","Ses dignités : qui est fort, qui est faible ?"],["Le maître de l'Ascendant","Il représente la personne. Où est-il ?"],["Les maisons, une par une","Argent, couple, métier : qui les gouverne ?"],["Les aspects et réceptions","Qui aide, qui gêne ?"]];
       return `<ol class="sc-flow">${st.map(([a, b], i) => `<li><span>${i + 1}</span><b>${a}</b><small>${b}</small></li>`).join("")}</ol>`; },
     cap:"La lecture traditionnelle avance par étapes, du général au particulier : chaque réponse oriente la suivante."};
 
@@ -1277,25 +1461,27 @@ const ASTRO_SCHEMAS = (() => {
         q1("[data-o=d]", fig).textContent = +R.value ? fmtDay(dt) : "aujourd'hui";
         q1("[data-read]", fig).innerHTML = list.length ? list.map(x => `<b>${PL[x.t].court}</b> ${D.ASPECTS.find(a => a.id === x.asp).nom.toLowerCase()} ${PL[x.n] ? PL[x.n].court : x.n} natal`).join(" · ") : "Aucun transit serré à cette date."; };
       R.oninput = up; up(); },
-    cap:`Au centre, un thème natal (le tien si tu l'as marqué comme tel, sinon celui du 1er janvier 2000) ; dehors, quatre planètes du ciel à la date choisie. Quand elles forment un aspect à une planète natale, c'est un transit.`};
+    cap:`Les pastilles rouges, dehors, sont les planètes du ciel ; celles de l'intérieur ne bougent plus depuis la naissance. Le thème est le tien si tu l'as enregistré, sinon celui du 1er janvier 2000. Quand une planète du ciel forme un aspect à une planète natale, c'est un transit.`};
 
-  S.revolution = {html(){ return svg("-160 -160 320 320", `<circle r="150" class="sc-faint"/>${zring(120, 150, {})}<circle r="92" class="sc-orbit"/><path d="M-92 0A92 92 0 1 1 -91.9 -6" class="sc-arrow"/>
-        <g transform="translate(-92 0)"><circle r="14" class="sc-plbg good"/>${txt(0, 1, "☉" + T, "sc-plg")}</g>${txt(-20, 0, "Soleil natal", "sc-small")}${txt(0, 30, "≈ 365,25 jours", "sc-small")}`, "La révolution solaire"); },
-    cap:"Chaque année, autour de l'anniversaire, le Soleil revient au degré exact qu'il occupait à la naissance. Le thème dressé pour cet instant décrit l'année qui s'ouvre."};
+  S.revolution = {html(){ return svg("-160 -160 320 320", `<circle r="150" class="sc-faint"/>${zring(120, 150, {})}<circle r="92" class="sc-orbit"/><path data-arc class="sc-arcA"/><g data-nat><circle r="15" class="sc-plbg good"/></g><g data-sun><circle r="12" class="sc-sun"/></g><text x="0" y="-6" class="sc-gros" data-j></text><text x="0" y="20" class="sc-lab" data-t></text>`, "La révolution solaire") + `<div class="sc-cmd">${lire("Lancer l'année")}${slider("d", 0, 365.25, 0, .25, "Jours depuis l'anniversaire")}</div><p class="sc-read" data-read></p>`; },
+    bind(fig){ const A = W().state ? W().state() : null, me = A && A.themes && A.themes.find(x => x.moi), d0 = me ? new Date(Date.UTC(new Date().getFullYear() - 1, me.m - 1, me.d, 12)) : new Date(Date.UTC(new Date().getFullYear() - 1, 7, 5, 12)), l0 = C.lonOf("soleil", d0), R = q1("[data-r=d]", fig), at = (s, l, r) => { const [x, y] = xy(l, r); q1(s, fig).setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); };
+      const up = () => { const v = +R.value, l = v >= 365.2 ? l0 : C.lonOf("soleil", new Date(d0.getTime() + v*864e5)), av = v >= 365.2 ? 359.9 : C.norm(l - l0); at("[data-nat]", l0, 92); at("[data-sun]", l, 92); const [x1, y1] = xy(l0, 72), [x2, y2] = xy(l0 + av, 72);
+        q1("[data-arc]", fig).setAttribute("d", v < 1 ? "" : `M${f1(x1)} ${f1(y1)}A72 72 0 ${av > 180 ? 1 : 0} 0 ${f1(x2)} ${f1(y2)}`); q1("[data-j]", fig).textContent = Math.floor(v); q1("[data-t]", fig).textContent = "jours"; q1("[data-o=d]", fig).textContent = Math.floor(v) + " j";
+        q1("[data-read]", fig).innerHTML = v >= 365.2 ? "<b>Le Soleil est revenu à sa place exacte.</b> On dresse un nouveau thème pour cet instant : c'est celui de l'année qui commence." : `Le Soleil de naissance est à <b>${Math.floor(l0 % 30)}° ${SG[C.si(l0)].nom}</b>${me ? "" : " (exemple)"}. Le Soleil du ciel est à ${Math.floor(l % 30)}° ${SG[C.si(l)].nom}.`; };
+      R.oninput = up; up(); lecteur(fig, R, {dur:9, up}); },
+    cap:"Le rond vert est le Soleil de naissance, il ne bouge pas. Le tour complet dure 365 jours et un quart : c'est ce quart qui décale l'heure de ton vrai anniversaire d'année en année."};
 
-  S.progressions = {html(){ return svg("0 0 600 150", `<text x="20" y="22" class="sc-small" text-anchor="start">Jours après la naissance</text><line x1="20" y1="40" x2="580" y2="40" class="sc-line"/>
-        <text x="20" y="128" class="sc-small" text-anchor="start">Années de vie</text><line x1="20" y1="110" x2="580" y2="110" class="sc-line"/>
-        ${Array.from({length:10}, (_, i) => { const x = 20 + i*62; return `<line x1="${x}" y1="40" x2="${x}" y2="110" class="sc-faint"/><circle cx="${x}" cy="40" r="3" class="sc-dot"/><circle cx="${x}" cy="110" r="3" class="sc-dot"/><text x="${x}" y="56" class="sc-tick">${i*10}</text><text x="${x}" y="98" class="sc-tick">${i*10}</text>`; }).join("")}
-        <line data-c x1="0" y1="40" x2="0" y2="110" class="sc-cursor"/>`, "Un jour pour un an") + slider("a", 0, 90, 30, 1, "Âge") + `<p class="sc-read" data-read></p>`; },
-    bind(fig){ const R = q1("[data-r=a]", fig); const up = () => { const a = +R.value, x = f1(20 + a*6.2), c = q1("[data-c]", fig); c.setAttribute("x1", x); c.setAttribute("x2", x); q1("[data-o=a]", fig).textContent = a + " ans";
-        q1("[data-read]", fig).innerHTML = `À ${a} ans, on regarde le ciel du <b>${a}<sup>e</sup> jour</b> après la naissance. La Lune y a avancé d'environ ${Math.round(a*13.2) % 360}° : elle change de signe tous les deux ans et demi.`; };
+  S.progressions = {html(){ const X = a => 16 + a/90*308; return svg("0 0 340 150", `<text x="14" y="16" class="sc-t" text-anchor="start">Jours après la naissance</text><line x1="16" y1="38" x2="324" y2="38" class="sc-line"/><line x1="16" y1="104" x2="324" y2="104" class="sc-line"/><text x="14" y="142" class="sc-t" text-anchor="start">Années de vie</text>
+        ${Array.from({length:10}, (_, i) => `<line x1="${f1(X(i*10))}" y1="38" x2="${f1(X(i*10))}" y2="104" class="sc-faint"/><circle cx="${f1(X(i*10))}" cy="38" r="3.5" class="sc-dot"/><circle cx="${f1(X(i*10))}" cy="104" r="3.5" class="sc-dot"/>${i % 3 ? "" : `<text x="${f1(X(i*10))}" y="56" class="sc-t">${i*10}</text><text x="${f1(X(i*10))}" y="122" class="sc-t">${i*10}</text>`}`).join("")}<line data-c y1="32" y2="110" class="sc-cursor"/>`, "Un jour pour un an") + slider("a", 0, 90, 30, 1, "Âge") + `<p class="sc-read" data-read></p>`; },
+    bind(fig){ const R = q1("[data-r=a]", fig), up = () => { const a = +R.value, x = f1(16 + a/90*308), c = q1("[data-c]", fig), t = a*13.18, n = Math.floor(t/360); c.setAttribute("x1", x); c.setAttribute("x2", x); q1("[data-o=a]", fig).textContent = a + " ans";
+        q1("[data-read]", fig).innerHTML = a === 0 ? "À la naissance, les deux règles partent du même point." : `Pour tes ${a} ans, on lit le ciel du <b>${a}${a === 1 ? "er" : "e"} jour</b> après ta naissance. Ce jour-là, la Lune a fait ${n ? `${n} tour${n > 1 ? "s" : ""} complet${n > 1 ? "s" : ""} et ` : ""}${Math.round(t % 360)}°.`; };
       R.oninput = up; up(); },
-    cap:"Les progressions secondaires assimilent chaque jour qui suit la naissance à une année de vie."};
+    cap:"Un jour de ciel raconte une année de vie. Le trait rouge relie les deux règles : le 30e jour en haut, les 30 ans en bas."};
 
   S.profections = {html(){ return `<div class="sc-two">${svg("-160 -160 320 320", `${Array.from({length:12}, (_, i) => `<path d="${arc(i*30, i*30 + 30, 70, 150)}" class="sc-house" data-h="${i + 1}"/>`).join("")}
         ${Array.from({length:12}, (_, i) => { const [x, y] = xy(i*30 + 15, 110); return txt(x, y, ROM[i + 1], "sc-hn"); }).join("")}<text data-age class="sc-big" x="0" y="0" text-anchor="middle" dominant-baseline="central"></text>`, "Les profections annuelles")}<div class="sc-keys" data-txt></div></div>` + slider("a", 0, 96, 30, 1, "Âge"); },
     bind(fig){ const R = q1("[data-r=a]", fig); const up = () => { const a = +R.value, n = a % 12 + 1; qa("[data-h]", fig).forEach(p => p.classList.toggle("on", +p.dataset.h === n)); q1("[data-age]", fig).textContent = a; q1("[data-o=a]", fig).textContent = a + " ans";
-        q1("[data-txt]", fig).innerHTML = `<p class="sc-k"><b>Maison ${ROM[n]}</b><em>${D.HOUSES[n - 1].nom}</em></p><p>À ${a} ans, l'Ascendant a avancé de ${a % 12} signe${a % 12 > 1 ? "s" : ""} : l'année active la maison ${ROM[n]}, et son maître devient le maître de l'année.</p>`; };
+        q1("[data-txt]", fig).innerHTML = `<p class="sc-k"><b>Maison ${ROM[n]}</b><em>${D.HOUSES[n - 1].mots.join(", ")}</em></p><p>À ${a} ans, l'Ascendant a avancé de ${a % 12} signe${a % 12 > 1 ? "s" : ""} : l'année active la maison ${ROM[n]}, et son maître devient le maître de l'année.</p>`; };
       R.oninput = up; up(); },
     cap:"Un signe par an : à 0 an la maison I, à 1 an la II, à 12 ans de nouveau la I, et ainsi de suite."};
 
@@ -1309,9 +1495,23 @@ const ASTRO_SCHEMAS = (() => {
     cap:"Jupiter et Saturne se rejoignent tous les vingt ans environ. Reliées, leurs conjonctions dessinent un triangle qui tourne lentement : le « trigone » de Kepler et d'Abu Ma'shar."};
 
   /* La place de chaque schéma dans le cours */
+  /* une règle de 30 degrés par signe : cinq termes inégaux au-dessus, trois faces égales au-dessous */
+  const TEINTE = {soleil:"#c98a1c", lune:"#7f8ea3", mercure:"#b08a2e", venus:"#4f8a63", mars:"#b0412e", jupiter:"#4a68a8", saturne:"#55505f"};
+  S.termes = {html(){ return seg("ts", SG.map((s, k) => [String(k), s.gl + T]), "0") + `<div data-host></div>` + slider("td", 0, 29, 9, 1, "Degré") + `<div data-txt aria-live="polite"></div>`; },
+    bind(fig){ let k = 0; const R = q1("[data-r=td]", fig), X = d => 10 + d*340/30, le = p => (/^(Lune)$/.test(PL[p].nom) ? "de la " : PL[p].nom === "Soleil" ? "du " : "de ") + PL[p].nom;
+      const up = () => { const d = +R.value, s = SG[k], TM = D.TERMS[s.id], fi = Math.floor(d/10); let a = 0;
+        const bar = (x0, x1, y, p, on) => `<rect x="${f1(X(x0) + 1)}" y="${y}" width="${f1(X(x1) - X(x0) - 2)}" height="44" rx="4" fill="${TEINTE[p] || "#888"}" opacity="${on ? 1 : .34}"/><text x="${f1((X(x0) + X(x1))/2)}" y="${y + 29}" class="sc-zg" style="fill:${on ? "#fff" : "var(--ink)"};font-size:20px">${PL[p].gl}${T}</text>`;
+        const t = TM.map(([p, u]) => { const o = bar(a, u, 34, p, d >= a && d < u); a = u; return o; }).join(""), fc = [0, 1, 2].map(i => bar(i*10, i*10 + 10, 122, D.CHALD[(2 + k*3 + i) % 7], i === fi)).join("");
+        let b = 0; const lim = [0].concat(TM.map(x => x[1])).map(u => `<text x="${f1(X(u))}" y="96" class="sc-lab" style="font-size:13px">${u}°</text>`).join("");
+        q1("[data-host]", fig).innerHTML = svg("0 0 360 196", `<text x="10" y="24" class="sc-lab" style="text-anchor:start">Les cinq termes</text>${t}${lim}<text x="10" y="114" class="sc-lab" style="text-anchor:start">Les trois faces</text>${fc}${[0, 10, 20, 30].map(u => `<text x="${f1(X(u))}" y="184" class="sc-lab" style="font-size:13px">${u}°</text>`).join("")}<path d="M${f1(X(d + .5))} 30V170" stroke="var(--ink)" stroke-width="2.500"/><circle cx="${f1(X(d + .5))}" cy="30" r="5" fill="var(--ink)"/>`, `Termes et faces : ${s.nom}`);
+        q1("[data-o=td]", fig).textContent = `${d}° ${s.nom}`; const tp = TM.find(x => d < x[1])[0], fp = D.CHALD[(2 + k*3 + fi) % 7];
+        q1("[data-txt]", fig).innerHTML = `<p class="sc-k"><b>À ${d}° ${s.nom}</b><span>Terme ${le(tp)}, face ${le(fp)}.</span></p><p class="help">Si ${tp === fp ? `${PL[tp].nom} s'y trouve, elle gagne 2 points pour le terme et 1 pour la face` : `${PL[tp].nom} est ici, elle gagne 2 points. Si c'est ${PL[fp].nom}, 1 point`}.</p>`; };
+      R.oninput = up; tabs(fig, "ts", v => { k = +v; up(); }); up(); },
+    cap:"Choisis un signe, puis fais glisser le curseur. Les termes sont inégaux et changent d'un signe à l'autre. Les faces font toujours 10 degrés."};
+
   const MAP = {
     "bases:0":"carte", "bases:1":"ecliptique", "bases:2":"retro", "bases:3":"ecoles",
-    "planetes:0":"luminaires", "planetes:1":"elongation", "planetes:2":"cycles", "planetes:3":"lentes", "planetes:4":"secte", "planetes:5":"noeuds",
+    "planetes:0":"luminaires", "planetes:1":"elongation", "planetes:2":"cycles", "planetes:3":"lentes", "planetes:4":"benef", "planetes:5":"noeuds",
     "signes:0":"elements", "signes:1":"modes", "signes:2":"axes", "signes:3":"tour",
     "maisons:0":"angles", "maisons:1":"maisons", "maisons:2":"systemes", "maisons:3":"joies",
     "aspects:0":"aspects", "aspects:1":"orbes", "aspects:2":"configs",
@@ -1327,6 +1527,8 @@ const ASTRO_SCHEMAS = (() => {
       let inner = ""; try{ inner = s.html(); }catch(e){ console.warn("schéma", s.key, e); return ""; }
       return `<figure class="sc" data-sc="${s.key}">${inner}${s.cap ? `<figcaption class="sc-cap">${s.cap}</figcaption>` : ""}</figure>`;
     },
+    /* un paragraphe « @clé » dans une leçon appelle un second schéma */
+    un(k){ const s = S[k]; if(!s) return ""; let inner = ""; try{ inner = s.html(); }catch(e){ console.warn("schéma", k, e); return ""; } return `<figure class="sc" data-sc="${k}">${inner}${s.cap ? `<figcaption class="sc-cap">${s.cap}</figcaption>` : ""}</figure>`; },
     bind(root){ qa("figure.sc[data-sc]", root).forEach(fig => { const s = S[fig.dataset.sc]; if(s && s.bind) try{ s.bind(fig); }catch(e){ console.warn("schéma", fig.dataset.sc, e); } }); },
     MAP, S
   };

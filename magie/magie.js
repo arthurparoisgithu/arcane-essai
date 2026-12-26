@@ -101,7 +101,7 @@
   function heptaSVG(o = {}){
     const R = o.R || 112, cls = o.cls || "";
     const P = id => { const [x, y] = HPOS(D.CHALD.indexOf(id)); return [x*R, y*R]; };
-    let s = `<svg class="m-hepta ${cls}" viewBox="-160 -160 320 320" role="img" aria-label="${h(o.label || "L'heptagramme des jours et des heures")}">`;
+    let s = `<svg class="m-hepta ${cls}" viewBox="${o.ring ? "-160 -160 320 320" : "-176 -160 352 320"}" role="img" aria-label="${h(o.label || "L'heptagramme des jours et des heures")}">`;
     if(o.ring){ // les 24 heures du jour planétaire
       const H = o.ring.hours, total = o.ring.next - o.ring.rise, a = t => -90 + (t - o.ring.rise)/total*360;
       const arc = (a0, a1, r0, r1) => { const p = (aa, r) => [r*Math.cos(aa*rad), r*Math.sin(aa*rad)], [x0, y0] = p(a0, r1), [x1, y1] = p(a1, r1), [x2, y2] = p(a1, r0), [x3, y3] = p(a0, r0), big = a1 - a0 > 180 ? 1 : 0;
@@ -247,7 +247,7 @@
       s += `<g class="m-t-path${on ? " on" : ""}" data-mpath="${p.n}" role="button" tabindex="0" aria-label="Sentier ${p.n}, ${p.lettre}, ${p.lameNom}">
         <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="m-t-hit"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="m-t-line ${p.type}"/></g>`; });
     D.PATHS.forEach(p => { const a = SEP[p.a], b = SEP[p.b]; let t = .5;
-      if(p.n === 13) t = .62; if(p.n === 25) t = .45; if(p.n === 32) t = .5;
+      if(p.n === 13) t = .62; if(p.n === 25) t = .45; if(p.n === 32) t = .56;
       const x = a.x + (b.x - a.x)*t, y = a.y + (b.y - a.y)*t;
       const lab = mode === "lettres" ? `<text x="${f1(x)}" y="${f1(y + 1)}" class="m-t-heb">${p.heb}</text>` : mode === "lames" ? `<text x="${f1(x)}" y="${f1(y + 1)}" class="m-t-num">${p.num}</text>` : `<text x="${f1(x)}" y="${f1(y + 1)}" class="m-t-num">${p.n}</text>`;
       s += `<g class="m-t-tag" data-mpath="${p.n}" pointer-events="none"><circle cx="${f1(x)}" cy="${f1(y)}" r="9.5" class="m-t-tagbg"/>${lab}</g>`; });
@@ -259,7 +259,7 @@
       if(x.hex === "quart"){ s += `<g class="m-t-quart"><path d="M${x.x} ${x.y}L${x.x - 16} ${x.y - 16}A22.6 22.6 0 0 1 ${x.x + 16} ${x.y - 16}Z" fill="#c9b037"/><path d="M${x.x} ${x.y}L${x.x + 16} ${x.y - 16}A22.6 22.6 0 0 1 ${x.x + 16} ${x.y + 16}Z" fill="#6b7a2e"/><path d="M${x.x} ${x.y}L${x.x + 16} ${x.y + 16}A22.6 22.6 0 0 1 ${x.x - 16} ${x.y + 16}Z" fill="#1c1a17"/><path d="M${x.x} ${x.y}L${x.x - 16} ${x.y + 16}A22.6 22.6 0 0 1 ${x.x - 16} ${x.y - 16}Z" fill="#8a4b2a"/></g><circle cx="${x.x}" cy="${x.y}" r="22.6" class="m-t-disc ring"/>`; fill = ""; }
       else s += `<circle cx="${x.x}" cy="${x.y}" r="22.6" class="m-t-disc" ${fill}/>`;
       s += `<text x="${x.x}" y="${x.y - 3}" class="m-t-n" fill="${x.txt}">${x.n}</text><text x="${x.x}" y="${x.y + 9}" class="m-t-sheb" fill="${x.txt}">${x.heb}</text>`;
-      s += `<text x="${x.x}" y="${x.y + (x.n === 10 ? 36 : 35)}" class="m-t-name">${x.nom}</text></g>`; });
+      s += `<text x="${x.x + (x.n === 9 ? 46 : 0)}" y="${x.y + (x.n === 10 ? 36 : x.n === 9 ? 31 : 35)}" class="m-t-name${x.n === 9 ? " halo" : ""}">${x.nom}</text></g>`; });
     if(CQ.serpent){ const P = [SEP[10]]; for(let n = 32; n >= 11; n--){ const pp = D.PATHS.find(x => x.n === n); P.push({x:(SEP[pp.a].x + SEP[pp.b].x)/2, y:(SEP[pp.a].y + SEP[pp.b].y)/2}); } P.push(SEP[1]);
       let d = `M${P[0].x} ${P[0].y}`; for(let i = 1; i < P.length - 1; i++){ const mx = (P[i].x + P[i + 1].x)/2, my = (P[i].y + P[i + 1].y)/2; d += ` Q${f1(P[i].x)} ${f1(P[i].y)} ${f1(mx)} ${f1(my)}`; } d += ` L${P[P.length - 1].x} ${P[P.length - 1].y}`;
       s += `<g pointer-events="none"><line x1="150" y1="500" x2="150" y2="42" class="m-t-fleche"/><path d="${d}" class="m-t-serpent" pathLength="1"/></g>`; }
@@ -680,6 +680,7 @@
     if(fb) fb.onclick = () => { st.fiches = st.fiches || []; const on = st.fiches.includes(l.id); st.fiches = on ? st.fiches.filter(x => x !== l.id) : [l.id, ...st.fiches]; save();
       fb.textContent = on ? "Garder la fiche" : "Fiche gardée ✓"; fb.classList.toggle("ghost", !on); fb.setAttribute("aria-pressed", String(!on)); fb.closest(".m-fiche").classList.toggle("kept", !on); };
     const fig = q1(".m-schema", root); if(schemas[l.schema]) schemas[l.schema](fig, {}); else fig.remove();
+    if(typeof applyGloss === "function" && window.MAGIE_GLOSS) try{ applyGloss(q1(".m-lesson", root), window.MAGIE_GLOSS, ", b, .m-marge, .m-fiche, .m-schema, .m-lede"); }catch(e){}
     bindLinks(root);
   }
   let qz = null;
@@ -814,7 +815,7 @@
     },
     echelle(fig){
       const draw = m => m === "frazer"
-        ? `<svg viewBox="0 0 320 170" class="m-sv" role="img" aria-label="L'échelle de Frazer"><path d="M20 150h90v-40h90v-40h90" class="m-sv-l"/><text x="65" y="138" class="m-sv-t">Magie</text><text x="155" y="98" class="m-sv-t">Religion</text><text x="245" y="58" class="m-sv-t">Science</text><path d="M30 40 L280 20" class="m-sv-a" marker-end="url(#m-arr)"/><text x="40" y="30" class="m-sv-s">le « progrès » selon Frazer</text><defs><marker id="m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="m-sv-af"/></marker></defs></svg>`
+        ? `<svg viewBox="0 0 320 170" class="m-sv" role="img" aria-label="L'échelle de Frazer"><path d="M20 150h90v-40h90v-40h90" class="m-sv-l"/><text x="65" y="138" class="m-sv-t">Magie</text><text x="155" y="98" class="m-sv-t">Religion</text><text x="245" y="58" class="m-sv-t">Science</text><path d="M30 52 L170 34" class="m-sv-a" marker-end="url(#m-arr)"/><text x="104" y="24" class="m-sv-s">le « progrès » selon Frazer</text><defs><marker id="m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="m-sv-af"/></marker></defs></svg>`
         : `<svg viewBox="0 0 320 170" class="m-sv" role="img" aria-label="La lagune et la haute mer selon Malinowski"><rect x="12" y="30" width="140" height="120" rx="8" class="m-sv-box"/><rect x="168" y="30" width="140" height="120" rx="8" class="m-sv-box dark"/><text x="82" y="54" class="m-sv-t">La lagune</text><text x="238" y="54" class="m-sv-t lt">La haute mer</text><path d="M30 110 q15 -8 30 0 t30 0 t30 0 t30 0" class="m-sv-w"/><path d="M186 110 q15 -22 30 0 t30 0 t30 0 t30 0" class="m-sv-w lt"/><text x="82" y="138" class="m-sv-s">technique seule</text><text x="238" y="138" class="m-sv-s lt">technique + rite</text></svg>`;
       fig.innerHTML = `<div class="sc-seg m-seg" role="group"><button type="button" data-em="frazer" aria-pressed="true">Frazer, 1890</button><button type="button" data-em="mali" aria-pressed="false">Malinowski, 1925</button></div><div class="m-sv-host">${draw("frazer")}</div><figcaption></figcaption>`;
       const cap1 = {frazer:"Une échelle : la magie serait un premier stade, dépassé par la religion puis par la science. On ne pense plus ainsi.", mali:"Un partage des tâches : là où la technique suffit, pas de rite ; là où l'on risque sa vie, la magie prend le relais."};
@@ -906,7 +907,7 @@
         ["chret","1486","Pic de la Mirandole","900 thèses, dont des thèses magiques et kabbalistiques."],["chret","1517","Reuchlin","De arte cabalistica."],["chret","1652","Kircher","L'Arbre de vie dans l'Œdipe égyptien, avec la disposition reprise ensuite."],
         ["herm","1856","Éliphas Lévi","Relie les 22 atouts du tarot aux 22 lettres."],["herm","1888","Golden Dawn","Un système de correspondances universel."],["herm","1935","Dion Fortune","La Kabbale mystique."]];
       fig.innerHTML = `<div class="m-frise">${F.map(([k, d, t, x], i) => `<button type="button" class="m-fr ${k}" data-fr="${i}"><span class="d">${d}</span><b>${t}</b></button>`).join("")}</div><div class="m-fr-l"><span class="juive">Kabbale juive</span><span class="chret">Kabbale chrétienne</span><span class="herm">Kabbale hermétique</span></div><p class="m-fr-d"></p>`;
-      const set = i => { q1(".m-fr-d", fig).innerHTML = `<b>${F[i][2]}, ${F[i][1]}.</b> ${F[i][3]}`; qa("[data-fr]", fig).forEach(b => b.classList.toggle("on", +b.dataset.fr === i)); };
+      const set = i => { q1(".m-fr-d", fig).innerHTML = `<b>${F[i][2]}, ${F[i][1].replace(/\.$/, "")}.</b> ${F[i][3]}`; qa("[data-fr]", fig).forEach(b => b.classList.toggle("on", +b.dataset.fr === i)); };
       qa("[data-fr]", fig).forEach(b => b.onclick = () => set(+b.dataset.fr)); set(0);
     },
     arbre(fig, o = {}){

@@ -1676,3 +1676,4 @@ body.m-riting .nav{visibility:hidden}
 .x3-tmsg{margin:0;padding:10px 12px;border-left:3px solid var(--rub);background:color-mix(in srgb,var(--rub) 5%,transparent);line-height:1.5}
 .x3-nuit svg{display:block;margin:0 auto}
 @media (max-width:520px){.x3-macc,.x3-macc.vrai{grid-column:span 6}}
+.m-t-name.halo{paint-order:stroke;stroke:var(--panel-solid);stroke-width:4px;stroke-linejoin:round}

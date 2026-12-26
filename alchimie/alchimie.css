@@ -602,3 +602,30 @@ button.al-tcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,
   .al-px-in,.al-bt-fire,.al-bt-sparks circle,.al-ml-page img{transition:none;animation:none!important}
   .al-te-fig.draw path{animation:none;stroke-dashoffset:0}
 }
+/* la pilule à six arts */
+@media (max-width:460px){ .u-pill.six button{padding:0 5.5px;letter-spacing:.01em;font-size:10.5px} .brand-grp:has(.u-pill.six){gap:5px} .brand-grp:has(.u-pill.six) .brand b{display:none} }
+@media (max-width:374px){ .u-pill.six button{padding:0 4px;letter-spacing:0;font-size:9.8px} }
+@media (min-width:721px){ .top:has(.u-pill.six){flex-wrap:wrap} .top:has(.u-pill.six) .nav{flex:1 1 100%;justify-content:flex-start} }
+@media (min-width:721px){ .u-pill.six button{padding:0 7px;letter-spacing:.05em} }
+/* ---------- les schémas des leçons ---------- */
+.al-sch{margin:26px 0;padding:16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel-solid)}
+.al-sch figcaption{font:400 14px/1.45 var(--f-ui);color:var(--ink-soft);margin-top:12px}
+.aq-svg{display:block;width:100%;max-width:470px;height:auto;margin:0 auto;overflow:visible}
+.aq-t{font:600 14px var(--f-ui);fill:var(--ink)}.aq-t.s{font-weight:400;fill:var(--ink-soft)}.aq-t.on,.aq-z.on .aq-t{fill:var(--al-acc)}.aq-t.v{font-size:13px}
+.aq-g path{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.aq-g.on path,.aq-z.on .aq-g path{stroke:var(--al-acc);stroke-width:8}
+.aq-c{fill:none;stroke:var(--line);stroke-width:2}.aq-n{fill:var(--panel-solid);stroke:var(--line);stroke-width:2}.aq-n.on{fill:color-mix(in srgb,var(--al-acc) 16%,var(--panel-solid));stroke:var(--al-acc);stroke-width:3}
+.aq-b{display:flex;gap:10px;justify-content:center;margin:12px 0 0}
+.aq-f{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);min-height:108px}.aq-f h4{font:400 23px/1.15 var(--f-display);margin:0 0 6px}.aq-f p{margin:0;font-size:16.5px;line-height:1.55}
+.aq-z{cursor:pointer;-webkit-tap-highlight-color:transparent}.aq-z:focus{outline:none}.aq-z:focus-visible .aq-t{text-decoration:underline}
+.aq-hit{fill:transparent;pointer-events:all}.aq-z.on>.aq-hit{fill:color-mix(in srgb,var(--al-acc) 9%,transparent)}
+.aq-l{fill:none;stroke:var(--ink-soft);stroke-width:1.2}.aq-l.o{stroke:#c88a1e;stroke-width:3;stroke-linecap:round}
+.aq-bois{stroke:#6d4a2c;stroke-width:15;stroke-linecap:round}.aq-fum{fill:none;stroke:#8d999b;stroke-width:9;stroke-linecap:round}.aq-fl{fill:#e2852c}.aq-cen{fill:#a9a49a}.aq-s{fill:none;stroke:var(--ink);stroke-width:2.5}.aq-z.on .aq-s{stroke:var(--al-acc);stroke-width:3.5}.aq-z.on .aq-fum{stroke:#66777b}.aq-z.on .aq-fl{stroke:#a4441a;stroke-width:3}.aq-z.on .aq-cen{stroke:var(--ink);stroke-width:2}
+.aq-ma{fill:color-mix(in srgb,var(--mc,#999) 62%,var(--panel-solid));stroke:var(--panel-solid);stroke-width:2}.aq-z.on .aq-ma{fill:var(--mc,#999);stroke:var(--al-acc);stroke-width:3}
+.aq-v{fill:color-mix(in srgb,#8fc0c8 20%,transparent);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}.aq-li{fill:#5c8f86;opacity:.75}.aq-li.o{fill:#d3a23a}.aq-br{fill:color-mix(in srgb,#9a5b3e 55%,var(--panel-solid));stroke:#6d3f2a;stroke-width:2}.aq-ch{fill:#2b2522}.aq-char{fill:#6b615b}.aq-sab{fill:#d9c08d}.aq-go{fill:#fff;stroke:#2f7f8f;stroke-width:2}
+.aq-feu path{fill:#ea8a2c;transform-box:fill-box;transform-origin:50% 100%;animation:aq-feu .8s ease-in-out infinite alternate}@keyframes aq-feu{to{transform:scale(.86,1.16)}}
+.aq-gros path,.aq-gros circle{fill:none;stroke:var(--al-acc);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.aq-gros .pl{fill:var(--al-acc);stroke:none}
+.aq-pc{stroke:var(--line)}
+.aq-at{transition:transform .8s cubic-bezier(.3,.8,.3,1);fill:var(--al-acc)}.aq-at.t1{fill:#8d8577}.aq-at.t2{fill:#c79a34}
+.aq-pl{fill:var(--ink)}.aq-z.on .aq-pl{fill:var(--al-acc)}.aq-ou{fill:none;stroke:color-mix(in srgb,var(--al-acc) 55%,var(--panel-solid));stroke-width:9}.aq-z.on .aq-ou{stroke:var(--al-acc)}.aq-ouh{fill:none;stroke:transparent;stroke-width:26;pointer-events:stroke}.aq-cha{stroke:var(--ink-soft);stroke-width:5;stroke-dasharray:3 7;stroke-linecap:round}.aq-z.on .aq-cha{stroke:var(--al-acc)}.aq-sol{fill:#e6b33a}.aq-ve{fill:#3f8a4e}.aq-ve.f{fill:none;stroke:#3f8a4e;stroke-width:6;stroke-linecap:round}.aq-z.on .aq-ve{fill:#2c6a3a}.aq-z.on .aq-ve.f{fill:none}
+@media (prefers-reduced-motion:reduce){.aq-feu path{animation:none}.aq-at{transition:none}}
+.aq-lion{fill:#7cb96a}
